@@ -1058,7 +1058,7 @@ static void CPE_ExtEntry(cc_uint8* data) {
 			Protocol.Sizes[OPCODE_DEFINE_MODEL_PART] = 167;
 		}
 	} else if (ext == &notifyAction_Ext) {
-		Server.SupportsNotifyAction = true;
+		if (ext->serverVersion == 2) Server.SupportsNotifyAction = true;
 	}
 #ifdef EXTENDED_TEXTURES
 	else if (ext == &extTextures_Ext) {
