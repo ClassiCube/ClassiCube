@@ -86,6 +86,10 @@ CC_VAR extern struct _GfxData {
 	cc_uint8 ScissorAlignment;
 	/* Default index buffer for a triangle list representing quads */
 	GfxResourceID DefaultIb;
+	/* Size of the render target that contents are rendered/drawn to */ 
+	/* Usually the render target drawn to is the back buffer */
+	/* NOTE: Some backends do not allow explicitly setting target width/height (e.g. OpenGL) */
+	int TargetWidth, TargetHeight;
 } Gfx;
 
 /* Backend has no support at all for non power of two textures */

@@ -221,12 +221,14 @@ void Platform_ShareScreenshot(const cc_string* filename) {
     UIImage* img = [UIImage imageWithContentsOfFile:pathStr];
     
     // https://stackoverflow.com/questions/31955140/sharing-image-using-uiactivityviewcontroller
-    UIActivityViewController* act;
-    act = [UIActivityViewController alloc];
-    act = [act initWithActivityItems:@[ @"Share screenshot via", img] applicationActivities:Nil];
-    [cc_controller presentViewController:act animated:true completion:Nil];
+    if ([UIActivityViewController class]) {
+        UIActivityViewController* act;
+        act = [UIActivityViewController alloc];
+        act = [act initWithActivityItems:@[ @"Share screenshot via", img] applicationActivities:Nil];
+        [cc_controller presentViewController:act animated:true completion:Nil];
 	
-	[act autorelease];
+	    [act autorelease];
+    }
 }
 
 void GetDeviceUUID(cc_string* str) {
