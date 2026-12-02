@@ -771,7 +771,7 @@ void Gfx_SetViewport(int x, int y, int w, int h) {
 }
 
 void Gfx_SetScissor(int x, int y, int w, int h) {
-	rs_scissor = x != 0 || y != 0 || w != Game.Width || h != Game.Height;
+	rs_scissor = x != 0 || y != 0 || w != Gfx.TargetWidth || h != Gfx.TargetHeight;
 
 	D3D11_RECT rect;
 	rect.left   = x;
@@ -784,7 +784,7 @@ void Gfx_SetScissor(int x, int y, int w, int h) {
 
 static void RS_Init(void) {
 	RS_CreateRasterState();
-	Gfx_SetViewport(0, 0, Game.Width, Game.Height);
+	Gfx_SetViewport(0, 0, Gfx.TargetWidth, Gfx.TargetHeight);
 	RS_UpdateRasterState();
 }
 
@@ -1265,14 +1265,14 @@ release_device:
 	IDXGIDevice_Release(dxgi_device);
 }
 
-void Gfx_OnWindowResize(int width, int height) {
+void Gfx_OnWindowResize(void) {
 	// https://docs.microsoft.com/en-us/windows/win32/direct3ddxgi/d3d10-graphics-programming-guide-dxgi#handling-window-resizing
 	OM_FreeTargets();
 	HRESULT hr = IDXGISwapChain_ResizeBuffers(swapchain, 0, 0, 0, DXGI_FORMAT_UNKNOWN, 0);
 	if (hr) Process_Abort2(hr, "Failed to resize swapchain");
 
 	OM_InitTargets();
-	Gfx_SetViewport(0, 0, width, height);
+	Gfx_SetViewport(0, 0, Gfx.TargetWidth, Gfx.TargetHeight);
 }
 
 static void InitPipeline(void) {

@@ -565,7 +565,7 @@ void Gfx_GetApiInfo(cc_string* info) {
 	PrintMaxTextureInfo(info);
 }
 
-void Gfx_OnWindowResize(int width, int height) {
+void Gfx_OnWindowResize(void) {
 
 }
 

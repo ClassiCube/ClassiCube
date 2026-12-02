@@ -223,8 +223,8 @@ static void InitGuardband(void) {
 	// Clipping against guardband instead of view frustum reduces the
 	//   number of triangles that go through the slower 'clipping' codepath
 	VU0_vector clip_scale;
-	clip_scale.x = Game.Width  / 2047.0f;
-	clip_scale.y = Game.Height / 2047.0f;
+	clip_scale.x = Gfx.TargetWidth  / 2047.0f;
+	clip_scale.y = Gfx.TargetHeight / 2047.0f;
 	clip_scale.z = 1.0f;
 	clip_scale.w = 1.0f;
 
@@ -261,7 +261,7 @@ void Gfx_Create(void) {
 	formatDirty = true;
 	InitDrawingEnv();
 	InitGuardband();
-	Gfx_OnWindowResize(Game.Width, Game.Height);
+	Gfx_OnWindowResize();
 	
 // TODO maybe Min not actually needed?
 	Gfx.MinTexWidth  = 4;
@@ -1164,9 +1164,9 @@ void Gfx_SetVSync(cc_bool vsync) {
 	gfx_vsync = vsync;
 }
 
-void Gfx_OnWindowResize(int width, int height) {
-	Gfx_SetViewport(0, 0, width, height);
-	Gfx_SetScissor( 0, 0, width, height);
+void Gfx_OnWindowResize(void) {
+	Gfx_SetViewport(0, 0, Gfx.TargetWidth, Gfx.TargetHeight);
+	Gfx_SetScissor( 0, 0, Gfx.TargetWidth, Gfx.TargetHeight);
 }
 
 void Gfx_SetViewport(int x, int y, int w, int h) {

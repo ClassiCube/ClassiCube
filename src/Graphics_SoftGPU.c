@@ -1046,7 +1046,9 @@ void Gfx_SetVSync(cc_bool vsync) {
 	gfx_vsync = vsync;
 }
 
-void Gfx_OnWindowResize(int width, int height) {
+void Gfx_OnWindowResize(void) {
+	int width  = Gfx.TargetWidth;
+	int height = Gfx.TargetHeight;
 	if (depthBuffer) DestroyBuffers();
 
 	fb_width   = width;

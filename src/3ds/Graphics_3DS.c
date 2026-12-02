@@ -599,18 +599,18 @@ void Gfx_EndFrame(void) {
 	CmdBuf_Reset();
 }
 
-void Gfx_OnWindowResize(int width, int height) {
-	Gfx_SetViewport(0, 0, width, height);
+void Gfx_OnWindowResize(void) {
+	Gfx_SetViewport(0, 0, Gfx.TargetWidth, Gfx.TargetHeight);
 }
 
 void Gfx_SetViewport(int x, int y, int w, int h) {
 	// x and y are swapped and start from right/bottom instead of left/top
-	x = Game.Width  - w - x;
-	y = Game.Height - h - y;
+	x = Gfx.TargetWidth  - w - x;
+	y = Gfx.TargetHeight - h - y;
 
 	C3D_SetViewport(y, x, h, w); 
 }
-void Gfx_SetScissor (int x, int y, int w, int h) { }
+void Gfx_SetScissor (int x, int y, int w, int h) { } // TODO: implement if possible
 
 
 /*########################################################################################################################*

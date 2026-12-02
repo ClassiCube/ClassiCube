@@ -86,9 +86,8 @@ CC_VAR extern struct _GfxData {
 	cc_uint8 ScissorAlignment;
 	/* Default index buffer for a triangle list representing quads */
 	GfxResourceID DefaultIb;
-	/* Size of the render target that contents are rendered/drawn to */ 
-	/* Usually the render target drawn to is the back buffer */
-	/* NOTE: Some backends do not allow explicitly setting target width/height (e.g. OpenGL) */
+	/* Size of the render target (usually back buffer) that contents are drawn to */ 
+	/* NOTE: Most backends do not allow setting custom back buffer sizes (e.g. OpenGL) */
 	int TargetWidth, TargetHeight;
 } Gfx;
 
@@ -505,7 +504,7 @@ void Gfx_GetApiInfo(cc_string* info);
 
 /* Updates state when the window's dimensions have changed */
 /* NOTE: This may require recreating the context depending on the backend */
-void Gfx_OnWindowResize(int width, int height);
+void Gfx_OnWindowResize(void);
 
 /* Anaglyph 3D rendering support */
 void Gfx_Set3DLeft( struct Matrix* proj, struct Matrix* view);

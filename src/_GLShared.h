@@ -433,8 +433,8 @@ void Gfx_EndFrame(void) {
 	if (!GLContext_SwapBuffers()) Gfx_LoseContext("GLContext lost");
 }
 
-void Gfx_OnWindowResize(int width, int height) {
-	Gfx_SetViewport(0, 0, width, height);
+void Gfx_OnWindowResize(void) {
+	Gfx_SetViewport(0, 0, Gfx.TargetWidth, Gfx.TargetHeight);
 	/* With cocoa backend, in some cases [NSOpenGLContext update] will actually */
 	/*  call glViewport with the size of the window framebuffer */
 	/*  https://github.com/glfw/glfw/issues/80 */
@@ -446,14 +446,14 @@ void Gfx_OnWindowResize(int width, int height) {
 }
 
 void Gfx_SetViewport(int x, int y, int w, int h) {
-	_glViewport(x, Game.Height - h - y, w, h);
+	_glViewport(x, Gfx.TargetHeight - h - y, w, h);
 }
 
 void Gfx_SetScissor(int x, int y, int w, int h) {
-	cc_bool enabled = x != 0 || y != 0 || w != Game.Width || h != Game.Height;
+	cc_bool enabled = x != 0 || y != 0 || w != Gfx.TargetWidth || h != Gfx.TargetHeight;
 	if (enabled) { _glEnable(GL_SCISSOR_TEST); } else { _glDisable(GL_SCISSOR_TEST); }
 
-	_glScissor(x, Game.Height - h - y, w, h);
+	_glScissor(x, Gfx.TargetHeight - h - y, w, h);
 }
 
 static cc_bool UnlockVb(GfxResourceID vb);

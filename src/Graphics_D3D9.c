@@ -106,8 +106,8 @@ static void FindCompatibleDepthFormat(void) {
 
 static void D3D9_FillPresentArgs(D3DPRESENT_PARAMETERS* args) {
 	args->AutoDepthStencilFormat = depthFormat;
-	args->BackBufferWidth  = Game.Width;
-	args->BackBufferHeight = Game.Height;
+	args->BackBufferWidth  = Gfx.TargetWidth;
+	args->BackBufferHeight = Gfx.TargetHeight;
 	args->BackBufferFormat = viewFormat;
 	args->BackBufferCount  = 1;
 	args->EnableAutoDepthStencil = true;
@@ -130,8 +130,8 @@ static const int D3D9_DepthBufferBits(void) {
 }
 
 static void D3D9_UpdateCachedDimensions(void) {
-	cachedWidth  = Game.Width;
-	cachedHeight = Game.Height;
+	cachedWidth  = Gfx.TargetWidth;
+	cachedHeight = Gfx.TargetHeight;
 }
 
 static cc_bool deviceCreated;
@@ -889,8 +889,8 @@ void Gfx_GetApiInfo(cc_string* info) {
 	String_Format1(info, "Depth buffer bits: %i", &depthBits);
 }
 
-void Gfx_OnWindowResize(int width, int height) {
-	if (Game.Width == cachedWidth && Game.Height == cachedHeight) return;
+void Gfx_OnWindowResize(void) {
+	if (Gfx.TargetWidth == cachedWidth && Gfx.TargetHeight == cachedHeight) return;
 	/* Only resize when necessary */
 	UpdateSwapchain(" (resizing window)");
 }
@@ -907,7 +907,7 @@ void Gfx_SetViewport(int x, int y, int w, int h) {
 }
 
 void Gfx_SetScissor(int x, int y, int w, int h) {
-	cc_bool enabled = x != 0 || y != 0 || w != Game.Width || h != Game.Height;
+	cc_bool enabled = x != 0 || y != 0 || w != Gfx.TargetWidth || h != Gfx.TargetHeight;
 	RECT rect;
 	rect.left   = x;
 	rect.top    = y;

@@ -1070,8 +1070,8 @@ void Gfx_EndFrame(void) {
 	pvr_wait_ready();
 }
 
-void Gfx_OnWindowResize(int width, int height) {
-	Gfx_SetViewport(0, 0, width, height);
+void Gfx_OnWindowResize(void) {
+	Gfx_SetViewport(0, 0, Gfx.TargetWidth, Gfx.TargetHeight);
 }
 
 void Gfx_SetViewport(int x, int y, int w, int h) {
@@ -1089,7 +1089,7 @@ void Gfx_SetViewport(int x, int y, int w, int h) {
 }
 
 void Gfx_SetScissor(int x, int y, int w, int h) {
-	gfx_scissor = x != 0 || y != 0 || w != Game.Width || h != Game.Height;
+	gfx_scissor = x != 0 || y != 0 || w != Gfx.TargetWidth || h != Gfx.TargetHeight;
 	stateDirty  = true;
 
 	struct pvr_clip_command {

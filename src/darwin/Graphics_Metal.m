@@ -704,7 +704,7 @@ void Gfx_SetVSync(cc_bool vsync) {
 #endif
 }
 
-void Gfx_OnWindowResize(int width, int height) {
+void Gfx_OnWindowResize(void) {
     if (gfx_depthTex) { [gfx_depthTex autorelease]; }
     
     // TODO: depth32Float ?
@@ -718,8 +718,8 @@ void Gfx_OnWindowResize(int width, int height) {
     if (gfx_depthTex == nil) Process_Abort("no depth texture");
 
     // TODO: needed?
-    Gfx_SetViewport(0, 0, width, height);
-    Gfx_SetScissor (0, 0, width, height);
+    Gfx_SetViewport(0, 0, Gfx.TargetWidth, Gfx.TargetHeight);
+    Gfx_SetScissor (0, 0, Gfx.TargetWidth, Gfx.TargetHeight);
 }
 
 void Gfx_SetViewport(int x, int y, int w, int h) {

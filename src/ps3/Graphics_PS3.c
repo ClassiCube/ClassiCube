@@ -450,8 +450,8 @@ static void ResetFrameState(void) {
 						GCM_USER_CLIP_PLANE_DISABLE);
         
 	// NOTE: Must be called each frame, otherwise renders upside down at 4x zoom
-	Gfx_SetViewport(0, 0, Game.Width, Game.Height);
-	Gfx_SetScissor (0, 0, Game.Width, Game.Height);
+	Gfx_SetViewport(0, 0, Gfx.TargetWidth, Gfx.TargetHeight);
+	Gfx_SetScissor (0, 0, Gfx.TargetWidth, Gfx.TargetHeight);
 }
 
 // https://github.com/ps3dev/PSL1GHT/blob/master/ppu/include/rsx/rsx.h#L30
@@ -483,9 +483,9 @@ void Gfx_EndFrame(void) {
 	SetRenderTarget(cur_fb);
 }
 
-void Gfx_OnWindowResize(int width, int height) {
-	Gfx_SetViewport(0, 0, width, height);
-	Gfx_SetScissor (0, 0, width, height);
+void Gfx_OnWindowResize(void) {
+	Gfx_SetViewport(0, 0, Gfx.TargetWidth, Gfx.TargetHeight);
+	Gfx_SetScissor (0, 0, Gfx.TargetWidth, Gfx.TargetHeight);
 }
 
 void Gfx_SetViewport(int x, int y, int w, int h) {

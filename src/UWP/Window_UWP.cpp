@@ -216,13 +216,13 @@ void Window_AllocFramebuffer(struct Bitmap* bmp, int width, int height) {
 	bmp->width  = width;
 	bmp->height = height;
 
+	Gfx.TargetWidth  = Window_Main.Width;
+	Gfx.TargetHeight = Window_Main.Height;
 	if (!Gfx.Created) Gfx_Create();
+
 	fb_tex = Gfx_AllocTexture(bmp, bmp->width, TEXTURE_FLAG_NONPOW2, false);
 	AllocateVB();
-
-	Game.Width  = Window_Main.Width;
-	Game.Height = Window_Main.Height;
-	Gfx_OnWindowResize(Game.Width, Game.Height);
+	Gfx_OnWindowResize();
 }
 
 void Window_DrawFramebuffer(Rect2D r, struct Bitmap* bmp) {

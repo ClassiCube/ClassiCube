@@ -305,14 +305,17 @@ cc_bool Game_ValidateBitmapPow2(const cc_string* file, struct Bitmap* bmp) {
 	return true;
 }
 
-void Game_UpdateDimensions(void) {
+static void Game_UpdateDimensions(void) {
 	Game.Width  = max(Window_Main.Width,  1);
 	Game.Height = max(Window_Main.Height, 1);
+
+	Gfx.TargetWidth  = Game.Width;
+	Gfx.TargetHeight = Game.Height;
 }
 
 static void Game_OnResize(void* obj) {
 	Game_UpdateDimensions();
-	Gfx_OnWindowResize(Game.Width, Game.Height);
+	Gfx_OnWindowResize();
 	Camera_UpdateProjection();
 }
 
