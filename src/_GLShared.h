@@ -240,14 +240,6 @@ void Gfx_DeleteTexture(GfxResourceID* texId) {
 	*texId = 0;
 }
 
-
-static void defaultSetTexture(GfxResourceID id) {
-	_glBindTexture(GL_TEXTURE_2D, ptr_to_uint(id));
-}
-
-typedef void (*SetGLTexture)(GfxResourceID id);
-static SetGLTexture setTexture = defaultSetTexture;
-
 void Gfx_EnableMipmaps(void) { }
 void Gfx_DisableMipmaps(void) { }
 

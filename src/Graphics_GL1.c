@@ -297,7 +297,16 @@ void Gfx_DrawIndexedTris_T2fC4b(int verticesCount, int startVertex, DrawHints hi
 /*########################################################################################################################*
 *---------------------------------------------------------Textures--------------------------------------------------------*
 *#########################################################################################################################*/
-void Gfx_BindTexture(GfxResourceID texID) { setTexture(texID); }
+static void defaultSetTexture(GfxResourceID id) {
+	_glBindTexture(GL_TEXTURE_2D, ptr_to_uint(id));
+}
+
+typedef void (*SetGLTexture)(GfxResourceID id);
+static SetGLTexture setTexture = defaultSetTexture;
+
+void Gfx_BindTexture(GfxResourceID texID) { 
+	setTexture(texID); 
+}
 
 
 /*########################################################################################################################*
