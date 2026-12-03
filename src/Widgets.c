@@ -429,14 +429,19 @@ void ScrollbarWidget_Create(struct ScrollbarWidget* w, int width) {
 *------------------------------------------------------HotbarWidget-------------------------------------------------------*
 *#########################################################################################################################*/
 #define HotbarWidget_TileX(w, idx) (int)(w->x + w->slotXOffset + w->slotWidth * (idx))
+#define HotbarWidget_OutlineTex() (Gui.ClassicTexture ? Gui.GuiClassicTex : Gui.GuiTex)
+
+#define HOTBAR_FALLBACK_OUTLINE_COLOR  PackedCol_Make( 70,  70,  70, 255)
+#define HOTBAR_FALLBACK_SELECTED_COLOR PackedCol_Make(130, 130, 130, 255)
 
 static void HotbarWidget_BuildOutlineMesh(struct HotbarWidget* w, struct VertexTextured** vertices) {
+	GfxResourceID tex = HotbarWidget_OutlineTex();
 	int x;
-	Gfx_Make2DQuad(&w->backTex, PACKEDCOL_WHITE, vertices);
+	Gfx_Make2DQuad(&w->backTex, tex ? PACKEDCOL_WHITE : HOTBAR_FALLBACK_OUTLINE_COLOR, vertices);
 
 	x = HotbarWidget_TileX(w, Inventory.SelectedIndex);
 	w->selTex.x = (int)(x - w->selWidth / 2);
-	Gfx_Make2DQuad(&w->selTex, PACKEDCOL_WHITE, vertices);
+	Gfx_Make2DQuad(&w->selTex, tex ? PACKEDCOL_WHITE : HOTBAR_FALLBACK_SELECTED_COLOR, vertices);
 }
 
 static void HotbarWidget_BuildEntriesMesh(struct HotbarWidget* w, struct VertexTextured** vertices) {
@@ -468,10 +473,7 @@ static void HotbarWidget_BuildMesh(void* widget, struct VertexTextured** vertice
 
 
 static void HotbarWidget_RenderOutline(struct HotbarWidget* w, int offset) {
-	GfxResourceID tex;
-	tex = Gui.ClassicTexture ? Gui.GuiClassicTex : Gui.GuiTex;
-
-	Gfx_BindTexture(tex);
+	Gfx_BindTexture(HotbarWidget_OutlineTex());
 	Gfx_DrawVb_IndexedTris_Range(8, offset, DRAW_HINT_SPRITE);
 }
 

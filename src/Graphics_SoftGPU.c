@@ -21,21 +21,13 @@ static float* depthBuffer;
 static int db_stride;
 
 static void* gfx_vertices;
-static GfxResourceID white_square;
 
 static void Gfx_RestoreState(void) {
 	InitDefaultResources();
-
-	// 1x1 dummy white texture
-	struct Bitmap bmp;
-	BitmapCol pixels[1] = { BITMAPCOLOR_WHITE };
-	Bitmap_Init(bmp, 1, 1, pixels);
-	white_square = Gfx_CreateTexture(&bmp, 0, false);
 }
 
 static void Gfx_FreeState(void) {
 	FreeDefaultResources();
-	Gfx_DeleteTexture(&white_square);
 }
 
 void Gfx_Create(void) {
@@ -63,20 +55,24 @@ typedef struct CCTexture {
 	BitmapCol pixels[];
 } CCTexture;
 
-static CCTexture* curTexture;
 static BitmapCol* curTexPixels;
 static int curTexWidth, curTexHeight;
 static int texWidthMask, texHeightMask;
 static int texSinglePixel;
+static cc_bool use_texturing;
+
+static CC_INLINE void UpdateUsesTexturing(void) {
+	use_texturing = gfx_format == VERTEX_FORMAT_TEXTURED && curTexPixels;
+}
 		
 void Gfx_BindTexture(GfxResourceID texId) {
-	if (!texId) texId = white_square;
 	CCTexture* tex = texId;
+	curTexPixels   = tex ? tex->pixels : NULL;
+	curTexWidth    = tex ? tex->width  : 0;
+	curTexHeight   = tex ? tex->height : 0;
 
-	curTexture   = tex;
-	curTexPixels = tex->pixels;
-	curTexWidth  = tex->width;
-	curTexHeight = tex->height;
+	UpdateUsesTexturing();
+	if (!tex) return;
 
 	texWidthMask   = (1 << Math_ilog2(tex->width))  - 1;
 	texHeightMask  = (1 << Math_ilog2(tex->height)) - 1;
@@ -363,7 +359,44 @@ static CC_INLINE int FastFloor(float value) {
 	return valueI > value ? valueI - 1 : valueI;
 }
 
-static void DrawSprite2D(Vertex* V0, Vertex* V1, Vertex* V2) {
+static void DrawSprite2D_Coloured(Vertex* V0, Vertex* V1, Vertex* V2) {
+	PackedCol vColor = V0->c;
+	BitmapCol color;
+
+	int minX = (int)V0->x;
+	int minY = (int)V0->y;
+	int maxX = (int)V1->x;
+	int maxY = (int)V2->y;
+	int R, G, B, A;
+
+	// Reject triangles completely outside
+	if (maxX < 0 || minX > fb_maxX) return;
+	if (maxY < 0 || minY > fb_maxY) return;
+
+	R = PackedCol_R(vColor);
+	G = PackedCol_G(vColor);
+	B = PackedCol_B(vColor);
+	A = PackedCol_A(vColor);
+
+	color = BitmapCol_Make(R, G, B, 0xFF);
+	if (A < 255) return;	
+
+	// Perform scissoring
+	minX = max(minX, 0); maxX = min(maxX, fb_maxX);
+	minY = max(minY, 0); maxY = min(maxY, fb_maxY);
+
+	int x, y;
+	for (y = minY; y <= maxY; y++) 
+	{
+		for (x = minX; x <= maxX; x++) 
+		{
+			int cb_index = y * cb_stride + x;
+			colorBuffer[cb_index] = color;
+		}
+	}
+}
+
+static void DrawSprite2D_Textured(Vertex* V0, Vertex* V1, Vertex* V2) {
 	PackedCol vColor = V0->c;
 	int minX = (int)V0->x;
 	int minY = (int)V0->y;
@@ -493,7 +526,7 @@ static void DrawTriangle2D(Vertex* V0, Vertex* V1, Vertex* V2) {
 			int cb_index = y * cb_stride + x;
 
 			int R, G, B, A;
-			if (gfx_format == VERTEX_FORMAT_TEXTURED) {
+			if (use_texturing) {
 				float u = ic0 * u0 + ic1 * u1 + ic2 * u2;
 				float v = ic0 * v0 + ic1 * v1 + ic2 * v2;
 				int texX = ((int)u) & texWidthMask;
@@ -604,7 +637,7 @@ static void DrawTriangle3D(Vertex* V0, Vertex* V1, Vertex* V2) {
 	int R, G, B, A, x, y;
 	int a1, r1, g1, b1;
 	int a2, r2, g2, b2;
-	cc_bool texturing = gfx_format == VERTEX_FORMAT_TEXTURED;
+	cc_bool texturing = use_texturing;
 
 	if (!texturing) {
 		R = PackedCol_R(color);
@@ -955,7 +988,11 @@ void DrawQuads(int startVertex, int verticesCount, DrawHints hints) {
 			TransformVertex2D(j + 1, &vertices[1]);
 			TransformVertex2D(j + 2, &vertices[2]);
 
-			DrawSprite2D(&vertices[0], &vertices[1], &vertices[2]);
+			if (use_texturing) {
+				DrawSprite2D_Textured(&vertices[0], &vertices[1], &vertices[2]);
+			} else {
+				DrawSprite2D_Coloured(&vertices[0], &vertices[1], &vertices[2]);
+			}
 		}
 	} else if (gfx_rendering2D) {
 		// 4 vertices = 1 quad = 2 triangles
@@ -997,7 +1034,7 @@ void DrawQuads(int startVertex, int verticesCount, DrawHints hints) {
 	}
 }
 
-static void SetVertexFormat(VertexFormat fmt) { }
+static void SetVertexFormat(VertexFormat fmt) { UpdateUsesTexturing(); }
 
 void Gfx_DrawVb_Lines(int verticesCount) { } /* TODO */
 

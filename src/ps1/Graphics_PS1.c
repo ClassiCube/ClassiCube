@@ -162,9 +162,8 @@ static cc_bool cullingEnabled;
 static void Gfx_RestoreState(void) {
 	InitDefaultResources();
 	
-	// dummy texture (grey works better in menus than white)
 	struct Bitmap bmp;
-	BitmapCol pixels[4] = { BitmapColor_RGB(130, 130, 130), BitmapColor_RGB(130, 130, 130), BitmapColor_RGB(130, 130, 130), BitmapColor_RGB(130, 130, 130) };
+	BitmapCol pixels[4] = { BITMAPCOLOR_WHITE, BITMAPCOLOR_WHITE, BITMAPCOLOR_WHITE, BITMAPCOLOR_WHITE };
 	Bitmap_Init(bmp, 2, 2, pixels);
 	white_square = Gfx_CreateTexture(&bmp, 0, false);
 }

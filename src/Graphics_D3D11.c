@@ -925,7 +925,7 @@ static void SetAlphaTest(cc_bool enabled) {
 void Gfx_SetAlphaArgBlend(cc_bool enabled) { }
 
 void Gfx_BindTexture(GfxResourceID texId) {
-	/* defasult texture is otherwise transparent black */
+	/* default texture is otherwise transparent black */
 	if (!texId) texId = white_square;
 
 	ID3D11ShaderResourceView* view = (ID3D11ShaderResourceView*)texId;

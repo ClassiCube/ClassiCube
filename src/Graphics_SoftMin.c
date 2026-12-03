@@ -19,21 +19,13 @@ static cc_bool colWrite = true;
 static int cb_stride;
 
 static void* gfx_vertices;
-static GfxResourceID white_square;
 
 static void Gfx_RestoreState(void) {
 	InitDefaultResources();
-
-	// 1x1 dummy white texture
-	struct Bitmap bmp;
-	BitmapCol pixels[1] = { BITMAPCOLOR_WHITE };
-	Bitmap_Init(bmp, 1, 1, pixels);
-	white_square = Gfx_CreateTexture(&bmp, 0, false);
 }
 
 static void Gfx_FreeState(void) {
 	FreeDefaultResources();
-	Gfx_DeleteTexture(&white_square);
 }
 
 void Gfx_Create(void) {
@@ -97,17 +89,23 @@ static int curTexWidth,  curTexHeight;
 static int texWidthMask, texHeightMask;
 static int texUShift,    texVShift;
 static int texYShift;
+static cc_bool use_texturing;
+
+static CC_INLINE void UpdateUsesTexturing(void) {
+	use_texturing = gfx_format == VERTEX_FORMAT_TEXTURED && curTexPixels;
+}
 		
 void Gfx_BindTexture(GfxResourceID texId) {
-	if (!texId) texId = white_square;
 	CCTexture* tex = texId;
+	curTexPixels   = tex ? tex->pixels : NULL;
+	curTexWidth    = tex ? Texture_Width(tex)  : 0;
+	curTexHeight   = tex ? Texture_Height(tex) : 0;
 
-	curTexPixels = tex->pixels;
-	curTexWidth  = Texture_Width(tex);
-	curTexHeight = Texture_Height(tex);
+	UpdateUsesTexturing();
+	if (!tex) return;
 
-	texWidthMask  = (1 << tex->log2_width)  - 1;
-	texHeightMask = (1 << tex->log2_height) - 1;
+	texWidthMask  = Texture_Width(tex)  - 1;
+	texHeightMask = Texture_Height(tex) - 1;
 	
 	texUShift = FP_SHIFT - tex->log2_width;
 	texVShift = FP_SHIFT - tex->log2_height;
@@ -486,7 +484,17 @@ static CC_FAST_FUNC void DrawSprite2D(Vertex* V0, Vertex* V1, Vertex* V2) {
 	minY = max(minY, 0); maxY = min(maxY, fb_maxY);
 
 	int x, y;
-	if (fast) {
+	if (!use_texturing) {
+		BitmapCol color = BITMAPCOLOR_WHITE;
+
+		for (y = minY; y <= maxY; y++) 
+		{
+			for (x = minX; x <= maxX; x++) 
+			{
+				#include "Graphics_SoftMin.sprite.i"
+			}
+		}
+	} else if (fast) {
 		for (y = minY; y <= maxY; y++) 
 		{
 			int texY = begTY + (y - minY);
@@ -583,12 +591,7 @@ static CC_FAST_FUNC void DrawTriangle3D(Vertex* V0, Vertex* V1, Vertex* V2) {
 	int a1, r1, g1, b1;
 	int a2, r2, g2, b2;
 
-	if (gfx_format != VERTEX_FORMAT_TEXTURED) {
-		R = PackedCol_R(color);
-		G = PackedCol_G(color);
-		B = PackedCol_B(color);
-		A = PackedCol_A(color);
-	} else {
+	if (use_texturing) {
 		/* Always use a single pixel */
 		int rawY0 = V0->v >> texVShift;
 		int rawY1 = V1->v >> texVShift;
@@ -596,6 +599,11 @@ static CC_FAST_FUNC void DrawTriangle3D(Vertex* V0, Vertex* V1, Vertex* V2) {
 		int rawY = min(rawY0, rawY1);
 		int texY = rawY & texHeightMask;
 		MultiplyColors(color, curTexPixels[texY << texYShift]);
+	} else {
+		R = PackedCol_R(color);
+		G = PackedCol_G(color);
+		B = PackedCol_B(color);
+		A = PackedCol_A(color);
 	}
 
 	if (gfx_alphaTest && A == 0) return;
@@ -933,7 +941,7 @@ static void CC_FAST_FUNC DrawQuads(int startVertex, int verticesCount, DrawHints
 	}
 }
 
-static void SetVertexFormat(VertexFormat fmt) { }
+static void SetVertexFormat(VertexFormat fmt) { UpdateUsesTexturing(); }
 
 void Gfx_DrawVb_Lines(int verticesCount) { } /* TODO */
 
