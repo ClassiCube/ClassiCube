@@ -852,12 +852,14 @@ void Gfx_ClearBuffers(GfxBuffers buffers) {
 }
 
 void Gfx_EndFrame(void) {
-	cc_result res;
 	IDirect3DDevice9_EndScene(device);
-	res = IDirect3DDevice9_Present(device, NULL, NULL, NULL, NULL);
+}
+
+void Gfx_PresentFrame(void) {
+	cc_result res = IDirect3DDevice9_Present(device, NULL, NULL, NULL, NULL);
 
 	if (res) {
-		if (res != D3DERR_DEVICELOST) Process_Abort2(res, "D3D9_EndFrame");
+		if (res != D3DERR_DEVICELOST) Process_Abort2(res, "D3D9_Present");
 		/* TODO: Make sure this actually works on all graphics cards. */
 		Gfx_LoseContext(" (Direct3D9 device lost)");
 	}

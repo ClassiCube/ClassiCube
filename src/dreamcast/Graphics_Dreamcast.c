@@ -1067,6 +1067,9 @@ void Gfx_EndFrame(void) {
 	SubmitList(&listPT);
 	SubmitList(&listTR);
 	pvr_scene_finish();
+}
+
+void Gfx_PresentFrame(void) {
 	pvr_wait_ready();
 }
 

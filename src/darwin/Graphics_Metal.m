@@ -686,15 +686,17 @@ void Gfx_EndFrame(void) {
     [ren_enc endEncoding];
     ren_enc = nil;
     
+    // endEncoding resets buffer bindings
+    dirty_bits |= DIRTY_MVP | DIRTY_FOGCOLOR | DIRTY_FOGVALUE;
+}
+ 
+void Gfx_PresentFrame(void) {
     [cmd_buf presentDrawable:drawable];
     [cmd_buf commit];
     
     [cmd_buf autorelease];
     cmd_buf = nil;
     // TODO: implement
-    
-    // endEncoding resets buffer bindings
-    dirty_bits |= DIRTY_MVP | DIRTY_FOGCOLOR | DIRTY_FOGVALUE;
 }
 
 void Gfx_SetVSync(cc_bool vsync) {

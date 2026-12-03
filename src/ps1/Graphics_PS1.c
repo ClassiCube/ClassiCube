@@ -1093,6 +1093,9 @@ void Gfx_EndFrame(void) {
 		Platform_LogConst("OUT OF VERTEX RAM");
 	}
 	WaitUntilFinished();
+}
+
+void Gfx_PresentFrame(void) {
 	Gfx_VSync();
 
 	// Use previous finished frame as display framebuffer

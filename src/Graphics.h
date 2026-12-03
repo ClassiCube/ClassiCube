@@ -210,8 +210,11 @@ USAGE NOTES:
 
 /* Sets up state for rendering a new frame */
 void Gfx_BeginFrame(void);
-/* Finishes rendering a frame, and swaps it with the back buffer */
+/* Finishes rendering a frame */
 void Gfx_EndFrame(void);
+/* Swaps rendered frame with the back buffer (possibly waiting for vsync) */
+void Gfx_PresentFrame(void);
+
 /* Sets whether to synchronise rendering with monitor refresh to avoid tearing */
 /* NOTE: VSync setting may be unsupported or just ignored */
 void Gfx_SetVSync(cc_bool vsync);

@@ -1146,6 +1146,9 @@ void Gfx_EndFrame(void) {
 	//Platform_LogConst("--- EF2 ---");
 		
 	GS_wait_draw_finish();
+}
+
+void Gfx_PresentFrame(void) {
 	//Platform_LogConst("--- EF3 ---");
 	if (gfx_vsync) GS_wait_vsync();
 	

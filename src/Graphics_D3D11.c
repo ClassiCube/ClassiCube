@@ -1205,7 +1205,9 @@ void Gfx_ClearBuffers(GfxBuffers buffers) {
 	OM_Clear(buffers); 
 }
 
-void Gfx_EndFrame(void) {
+void Gfx_EndFrame(void) { }
+
+void Gfx_PresentFrame(void) {
 	// https://docs.microsoft.com/en-us/windows/win32/api/dxgi/nf-dxgi-idxgiswapchain-present
 	// gfx_vsync happens to match SyncInterval parameter
 	HRESULT hr = IDXGISwapChain_Present(swapchain, gfx_vsync, 0);

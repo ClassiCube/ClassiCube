@@ -146,12 +146,15 @@ void Gfx_ClearColor(PackedCol color) {
 	GFX_CLEAR_COLOR = rgb | ((alpha & 0x1F) << 16) | ((polyID & 0x3F) << 24);
 }
 
-void Gfx_EndFrame(void) {
+void Gfx_EndFrame(void) { }
+
+void Gfx_PresentFrame(void) {
 	// W buffering is used for fog
 	// Unfortunately this results in 2D UI clipping into the world
 	//GFX_FLUSH = GL_WBUFFERING;
 
 	GFX_FLUSH = 0;
+
 	// TODO not needed?
 	cothread_yield_irq(IRQ_VBLANK);
 }

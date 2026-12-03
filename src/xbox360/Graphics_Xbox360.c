@@ -424,7 +424,7 @@ void Gfx_BeginFrame(void) {
 		return;
 	}
 
-	xsdk_gpu_set_target(Window_Main.Width, Window_Main.Height);
+	xsdk_gpu_set_target(Gfx.TargetWidth, Gfx.TargetHeight);
 
 	if (gfx_format >= 0) SetVertexFormat(gfx_format);
 	UpdateDepthState();
@@ -437,7 +437,10 @@ void Gfx_ClearBuffers(GfxBuffers buffers) {
 
 void Gfx_EndFrame(void) {
 	// NOTE: resolve also resets other state too (confusingly)
-	xsdk_gpu_resolve(fb_address, Window_Main.Width, Window_Main.Height, clear_color);
+	xsdk_gpu_resolve(fb_address, Gfx.TargetWidth, Gfx.TargetHeight, clear_color);
+}
+
+void Gfx_PresentFrame(void) {
 	xsdk_present_end();
 }
 

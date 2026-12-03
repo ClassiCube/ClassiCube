@@ -416,7 +416,9 @@ void Gfx_ClearBuffers(GfxBuffers buffers) {
 	_glClear(targets); 
 }
 
-void Gfx_EndFrame(void) {
+void Gfx_EndFrame(void) { }
+
+void Gfx_PresentFrame(void) {
 #if CC_GFX_BACKEND == CC_GFX_BACKEND_GL1
 	if (Window_IsObscured()) {
 		TickReducedPerformance();

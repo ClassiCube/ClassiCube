@@ -329,7 +329,9 @@ void Gfx_EndFrame(void) {
 	curFB ^= 1; // swap "front" and "back" buffers
 	GX_CopyDisp(xfbs[curFB], GX_TRUE);
 	GX_DrawDone();
-	
+}
+
+void Gfx_PresentFrame(void) {	
 	VIDEO_SetNextFramebuffer(xfbs[curFB]);
 	VIDEO_Flush();
 	

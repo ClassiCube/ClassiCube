@@ -600,7 +600,9 @@ void Gfx_BeginFrame(void) {
 void Gfx_EndFrame(void) {
 	sceGuFinish();
 	sceGeDrawSync(GU_SYNC_WAIT); // waits until FINISH command is reached
+}
 
+void Gfx_PresentFrame(void) {
 	if (gfx_vsync) sceDisplayWaitVblankStart();
 	sceGuSwapBuffers();
 

@@ -384,7 +384,7 @@ void Window_DrawFramebuffer(Rect2D r, struct Bitmap* bmp) {
 	Gfx_WaitFlip();
 	// TODO: Only transfer dirty region instead of the entire bitmap
 	Gfx_TransferImage(fb_offset, bmp->width, bmp->height);
-	Gfx_EndFrame();
+	Gfx_PresentFrame();
 }
 
 void Window_FreeFramebuffer(struct Bitmap* bmp) {

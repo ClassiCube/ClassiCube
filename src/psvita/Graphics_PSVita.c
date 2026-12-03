@@ -940,7 +940,9 @@ void Gfx_NextFramebuffer(void) {
 void Gfx_EndFrame(void) {
 	in_scene = false;
 	sceGxmEndScene(gxm_context, NULL, NULL);
+}
 
+void Gfx_PresentFrame(void) {
 	Gfx_NextFramebuffer();
 }
 

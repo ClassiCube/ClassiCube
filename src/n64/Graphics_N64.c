@@ -120,7 +120,9 @@ void Gfx_ClearColor(PackedCol color) {
 	//memcpy(&gfx_clearColor, &color, sizeof(color_t)); // TODO maybe use proper conversion from graphics.h ??
 }
 
-void Gfx_EndFrame(void) {
+void Gfx_EndFrame(void) { }
+
+void Gfx_PresentFrame(void) {
     rdpq_detach_show();
 
 	//rspq_profile_dump();

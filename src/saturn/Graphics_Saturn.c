@@ -721,13 +721,15 @@ void Gfx_EndFrame(void) {
 	// cmds.extra is 1 past end of main command array
 	cmd = cmds_cur < &cmds.extra ? cmds_cur : &cmds.extra;
 	cmd->cmd_ctrl  = 0x8000; // end command bit
+}
 
+void Gfx_PresentFrame(void) {
 	int poly_cmds  = (int)(cmds_cur - cmds.list);
 	int cmds_count = HDR_CMDS + poly_cmds + 1; // +1 for end command
 
 	//vdp1_sync_wait();
 	vdp1_sync_cmdt_put(cmds.hdrs, cmds_count, 0);
-	vdp1_sync_render();
+	vdp1_sync_render();  // TODO not working properly (visible in mednafen)
 	vdp1_sync();
 
 	vdp2_sync();

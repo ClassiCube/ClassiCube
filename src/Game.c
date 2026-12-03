@@ -830,6 +830,7 @@ void Game_RenderFrame(void) {
 
 	if (Game_ScreenshotRequested) Game_TakeScreenshot();
 	Gfx_EndFrame();
+	Gfx_PresentFrame();
 	if (gfx_minFrameMs != 0.0f) LimitFPS();
 }
 

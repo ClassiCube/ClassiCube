@@ -1350,8 +1350,9 @@ cc_bool Gfx_WarnIfNecessary(void) { return false; }
 cc_bool Gfx_GetUIOptions(struct MenuOptionsScreen* s) { return false; }
 
 void Gfx_BeginFrame(void) { }
+void Gfx_EndFrame(void)   { }
 
-void Gfx_EndFrame(void) {
+void Gfx_PresentFrame(void) {
     Rect2D r;
 	r.x = 0;
 	r.y = 0; 

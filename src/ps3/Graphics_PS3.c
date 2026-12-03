@@ -474,7 +474,9 @@ void Gfx_ClearBuffers(GfxBuffers buffers) {
 	RSX_clear_buffers(context, buffers & GFX_BUFFER_COLOR, buffers & GFX_BUFFER_DEPTH);
 }
 
-void Gfx_EndFrame(void) {
+void Gfx_EndFrame(void) { }
+
+void Gfx_PresentFrame(void) {
 	gcmSetFlip(context, cur_fb);
 	rsxFlushBuffer(context);
 	gcmSetWaitFlip(context);

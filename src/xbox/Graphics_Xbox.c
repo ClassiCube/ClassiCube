@@ -373,7 +373,10 @@ void Gfx_BeginFrame(void) {
 }
 
 void Gfx_EndFrame(void) {
-	while (pb_busy())     { } // Wait for frame completion
+	while (pb_busy()) { } // Wait for prior commands completion
+}
+
+void Gfx_PresentFrame(void) {
 	while (pb_finished()) { } // Swap when possible
 }
 

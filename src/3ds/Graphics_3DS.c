@@ -591,7 +591,9 @@ void Gfx_EndFrame(void) {
 	GPUBuffers_DeleteUnreferenced();
 	GPUTextures_DeleteUnreferenced();
 	frameCounter1++;
+}
 
+void Gfx_PresentFrame(void) {
 	// wait for vblank for both screens
 	if (gfx_vsync) GSP_wait_for_full_vblank();
 

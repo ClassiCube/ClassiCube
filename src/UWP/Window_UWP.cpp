@@ -247,6 +247,7 @@ void Window_DrawFramebuffer(Rect2D r, struct Bitmap* bmp) {
 	Gfx_BindVb(fb_vb);
 	Gfx_DrawVb_IndexedTris(4);
 	Gfx_EndFrame();
+	Gfx_PresentFrame();
 }
 
 void Window_FreeFramebuffer(struct Bitmap* bmp) {
