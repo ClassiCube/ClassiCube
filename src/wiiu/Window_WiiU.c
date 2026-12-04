@@ -1,4 +1,7 @@
-#include "../Window.h"
+#define CC_ALWAYS_FULLSCREEN
+#define CC_NO_CURSOR
+#define CC_VIRTUAL_KEYBOARD
+#include "../_WindowBase.h"
 #include "../Platform.h"
 #include "../Input.h"
 #include "../Event.h"
@@ -7,11 +10,10 @@
 #include "../Bitmap.h"
 #include "../Errors.h"
 #include "../ExtMath.h"
+#include "../Options.h"
 #include "../Graphics.h"
 #include "../Launcher.h"
 #include "../LBackend.h"
-#include "../Options.h"
-#include "../VirtualKeyboard.h"
 
 #include <coreinit/memheap.h>
 #include <coreinit/cache.h>
@@ -29,8 +31,6 @@
 #include <coreinit/filesystem.h>
 #include <coreinit/memdefaultheap.h>
 
-struct _DisplayData DisplayInfo;
-struct cc_window WindowInfo;
 struct cc_window Window_Alt;
 cc_bool launcherTop;
 
@@ -446,17 +446,8 @@ void Window_FreeFramebuffer(struct Bitmap* bmp) {
 /*########################################################################################################################*
 *-------------------------------------------------------Misc/Other--------------------------------------------------------*
 *#########################################################################################################################*/
-void Window_SetTitle(const cc_string* title)   { }
 void Clipboard_GetText(cc_string* value)       { }
 void Clipboard_SetText(const cc_string* value) { }
-
-int Window_GetWindowState(void) { return WINDOW_STATE_FULLSCREEN; }
-cc_result Window_EnterFullscreen(void) { return 0; }
-cc_result Window_ExitFullscreen(void)  { return 0; }
-int Window_IsObscured(void)            { return 0; }
-
-void Window_Show(void) { }
-void Window_SetSize(int width, int height) { }
 
 void Window_ShowDialog(const char* title, const char* msg) {
 	/* TODO implement */
@@ -470,21 +461,4 @@ cc_result Window_OpenFileDialog(const struct OpenFileDialogArgs* args) {
 
 cc_result Window_SaveFileDialog(const struct SaveFileDialogArgs* args) {
 	return ERR_NOT_SUPPORTED;
-}
-
-
-/*########################################################################################################################*
-*----------------------------------------------------Onscreen keyboard----------------------------------------------------*
-*#########################################################################################################################*/
-void OnscreenKeyboard_Open(struct OpenKeyboardArgs* args) {
-	if (Input.Sources & INPUT_SOURCE_NORMAL) return;
-	VirtualKeyboard_Open(args);
-}
-
-void OnscreenKeyboard_SetText(const cc_string* text) {
-	VirtualKeyboard_SetText(text);
-}
-
-void OnscreenKeyboard_Close(void) {
-	VirtualKeyboard_Close();
 }

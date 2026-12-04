@@ -1,22 +1,21 @@
-#include "../Window.h"
+#define CC_ALWAYS_FULLSCREEN
+#define CC_NO_CURSOR
+#define KB_TILE_WIDTH  16
+#define KB_TILE_HEIGHT 16
+#define CC_VIRTUAL_KEYBOARD
+#include "../_WindowBase.h"
 #include "../Platform.h"
 #include "../Input.h"
-#include "../InputHandler.h"
 #include "../Event.h"
-#include "../Graphics.h"
 #include "../String_.h"
 #include "../Funcs.h"
 #include "../Bitmap.h"
 #include "../Errors.h"
 #include "../ExtMath.h"
-#include "../VirtualKeyboard.h"
 #include "../Options.h"
 #include "../VirtualCursor.h"
 
 #include <libdragon.h>
-
-struct _DisplayData DisplayInfo;
-struct cc_window WindowInfo;
 
 void Window_PreInit(void) {
 	int buffers = is_memory_expanded() ? 3 : 2;
@@ -50,17 +49,8 @@ void Window_Create3D(int width, int height) { Window_Main.Is3D = true;  }
 
 void Window_Destroy(void) { }
 
-void Window_SetTitle(const cc_string* title) { }
 void Clipboard_GetText(cc_string* value) { }
 void Clipboard_SetText(const cc_string* value) { }
-
-int Window_GetWindowState(void) { return WINDOW_STATE_FULLSCREEN; }
-cc_result Window_EnterFullscreen(void) { return 0; }
-cc_result Window_ExitFullscreen(void)  { return 0; }
-int Window_IsObscured(void)            { return 0; }
-
-void Window_Show(void) { }
-void Window_SetSize(int width, int height) { }
 
 void Window_RequestClose(void) {
 	Event_RaiseVoid(&WindowEvents.Closing);
@@ -192,24 +182,6 @@ void Window_DrawFramebuffer(Rect2D r, struct Bitmap* bmp) {
 
 void Window_FreeFramebuffer(struct Bitmap* bmp) {
 	Mem_Free(bmp->scan0);
-}
-
-
-/*########################################################################################################################*
-*------------------------------------------------------Soft keyboard------------------------------------------------------*
-*#########################################################################################################################*/
-void OnscreenKeyboard_Open(struct OpenKeyboardArgs* args) {
-	kb_tileWidth  = KB_TILE_SIZE / 2;
-	kb_tileHeight = KB_TILE_SIZE / 2;
-	VirtualKeyboard_Open(args);
-}
-
-void OnscreenKeyboard_SetText(const cc_string* text) {
-	VirtualKeyboard_SetText(text);
-}
-
-void OnscreenKeyboard_Close(void) {
-	VirtualKeyboard_Close();
 }
 
 

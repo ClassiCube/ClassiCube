@@ -10,6 +10,7 @@ struct cc_window WindowInfo;
 #define Display_CentreX(width)  (DisplayInfo.x + (DisplayInfo.Width  - width)  / 2)
 #define Display_CentreY(height) (DisplayInfo.y + (DisplayInfo.Height - height) / 2)
 
+#ifndef CC_NO_CURSOR
 static int cursorPrevX, cursorPrevY;
 /* Gets the position of the cursor in screen or window coordinates */
 static void Cursor_GetRawPos(int* x, int* y);
@@ -69,7 +70,44 @@ void Window_ShowDialog(const char* title, const char* msg) {
 	ShowDialogCore(title, msg);
 	if (rawMode) Window_EnableRawMouse();
 }
+#endif
 
+
+/*########################################################################################################################*
+*------------------------------------------------------Soft keyboard------------------------------------------------------*
+*#########################################################################################################################*/
+#ifdef CC_VIRTUAL_KEYBOARD
+#include "VirtualKeyboard.h"
+
+void OnscreenKeyboard_Open(struct OpenKeyboardArgs* args) { 
+	if (Input.Sources & INPUT_SOURCE_NORMAL) return;
+	VirtualKeyboard_Open(args);
+}
+
+void OnscreenKeyboard_SetText(const cc_string* text) {
+	VirtualKeyboard_SetText(text);
+}
+
+void OnscreenKeyboard_Close(void) {
+	VirtualKeyboard_Close();
+}
+#endif
+
+
+/*########################################################################################################################*
+*-----------------------------------------------------Misc functions------------------------------------------------------*
+*#########################################################################################################################*/
+#ifdef CC_ALWAYS_FULLSCREEN
+void Window_Show(void) { }
+
+void Window_SetSize(int width, int height)   { }
+void Window_SetTitle(const cc_string* title) { }
+
+int Window_GetWindowState(void) { return WINDOW_STATE_FULLSCREEN; }
+cc_result Window_EnterFullscreen(void) { return 0; }
+cc_result Window_ExitFullscreen(void)  { return 0; }
+int Window_IsObscured(void)            { return 0; }
+#endif
 
 struct GraphicsMode { int R, G, B; };
 /* Creates a GraphicsMode compatible with the default display device */

@@ -20,9 +20,12 @@ static void (*KB_MarkDirty)(void);
 static int kb_yOffset;
 static cc_bool kb_clicking;
 
-#define KB_TILE_SIZE 32
-static int kb_tileWidth  = KB_TILE_SIZE;
-static int kb_tileHeight = KB_TILE_SIZE;
+#ifndef KB_TILE_WIDTH
+	#define KB_TILE_WIDTH 32
+#endif
+#ifndef KB_TILE_HEIGHT
+	#define KB_TILE_HEIGHT 32
+#endif
 
 #define KB_B_CAPS  0x10
 #define KB_B_SHIFT 0x20
@@ -109,11 +112,11 @@ static void VirtualKeyboard_Init(void) {
 }
 
 static int VirtualKeyboard_Width(void) {
-	return kb->rowWidth * kb_tileWidth;
+	return kb->rowWidth * KB_TILE_WIDTH;
 }
 
 static int VirtualKeyboard_Height(void) {
-	return kb->numRows  * kb_tileHeight;
+	return kb->numRows  * KB_TILE_HEIGHT;
 }
 
 static int VirtualKeyboard_GetSelected(void) {
@@ -154,8 +157,8 @@ static void VirtualKeyboard_Draw(struct Context2D* ctx) {
 
 			str = String_FromReadonly(kb->table[i]);
 			DrawTextArgs_Make(&args, &str, &kb_font, false);
-			w = kb_tileWidth * KB_GetCellWidth(i);
-			h = kb_tileHeight;
+			w = KB_TILE_WIDTH * KB_GetCellWidth(i);
+			h = KB_TILE_HEIGHT;
 
 			/* Note: Make sure that the virtual keyboard ends up using 16 colours or less, so that */
 			/*  some console graphics backends can allocate the rendered texture as a 4bpp texture */
@@ -168,7 +171,7 @@ static void VirtualKeyboard_Draw(struct Context2D* ctx) {
 
 			x += w;
 		}
-		y += kb_tileHeight;
+		y += KB_TILE_HEIGHT;
 	}
 	
 	Drawer2D.Colors['f'] = Drawer2D.Colors['F'];
@@ -322,8 +325,8 @@ static cc_bool VirtualKeyboard_PointerMove(int idx) {
 	if (kb_clicking) return true;
 	kb_clicking = true;
 
-	kb_curX = kbX / kb_tileWidth;
-	kb_curY = kbY / kb_tileHeight;
+	kb_curX = kbX / KB_TILE_WIDTH;
+	kb_curY = kbY / KB_TILE_HEIGHT;
 	if (kb_curX >= kb->cellsPerRow) kb_curX = kb->cellsPerRow - 1;
 
 	VirtualKeyboard_Clamp();

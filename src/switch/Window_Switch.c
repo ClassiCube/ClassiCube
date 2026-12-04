@@ -1,3 +1,5 @@
+#define CC_ALWAYS_FULLSCREEN
+#define CC_NO_CURSOR
 #include "../_WindowBase.h"
 #include "../Window.h"
 #include "../Platform.h"
@@ -9,6 +11,7 @@
 #include "../Bitmap.h"
 #include "../Errors.h"
 #include "../ExtMath.h"
+#include "../Options.h"
 #include "../Input.h"
 #include "../Gui.h"
 
@@ -17,9 +20,6 @@
 static Framebuffer fb;
 static PadState pad;
 static AppletHookCookie cookie;
-
-struct _DisplayData DisplayInfo;
-struct cc_window WindowInfo;
 
 static void SetResolution(void) {
 	// check whether the Switch is docked
@@ -85,17 +85,8 @@ void Window_Create3D(int width, int height) {
 
 void Window_Destroy(void) { }
 
-void Window_SetTitle(const cc_string* title) { }
 void Clipboard_GetText(cc_string* value) { }
 void Clipboard_SetText(const cc_string* value) { }
-
-int Window_GetWindowState(void) { return WINDOW_STATE_FULLSCREEN; }
-cc_result Window_EnterFullscreen(void) { return 0; }
-cc_result Window_ExitFullscreen(void)  { return 0; }
-int Window_IsObscured(void)            { return 0; }
-
-void Window_Show(void) { }
-void Window_SetSize(int width, int height) { }
 
 void Window_RequestClose(void) {
 	Event_RaiseVoid(&WindowEvents.Closing);
@@ -399,8 +390,7 @@ void OnscreenKeyboard_Close(void) { /* TODO implement */ }
 /*########################################################################################################################*
 *-------------------------------------------------------Misc/Other--------------------------------------------------------*
 *#########################################################################################################################*/
-//void Window_ShowDialog(const char* title, const char* msg) {
-static void ShowDialogCore(const char* title, const char* msg) {
+void Window_ShowDialog(const char* title, const char* msg) {
 	ErrorApplicationConfig c;
 	errorApplicationCreate(&c, title, msg);
 	errorApplicationShow(&c);

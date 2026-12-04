@@ -1,8 +1,9 @@
-#include "../Window.h"
+#define CC_ALWAYS_FULLSCREEN
+#define CC_NO_CURSOR
+#include "../_WindowBase.h"
 #include "../Platform.h"
 #include "../Input.h"
 #include "../Event.h"
-#include "../Graphics.h"
 #include "../String_.h"
 #include "../Funcs.h"
 #include "../Bitmap.h"
@@ -17,9 +18,6 @@
 
 #define SCREEN_WIDTH    320
 #define SCREEN_HEIGHT   224
-
-struct _DisplayData DisplayInfo;
-struct cc_window WindowInfo;
 
 static void OnVblank(void* work) {
 	smpc_peripheral_intback_issue();
@@ -60,17 +58,8 @@ void Window_Create3D(int width, int height) {
 
 void Window_Destroy(void) { }
 
-void Window_SetTitle(const cc_string* title) { }
 void Clipboard_GetText(cc_string* value) { }
 void Clipboard_SetText(const cc_string* value) { }
-
-int Window_GetWindowState(void) { return WINDOW_STATE_FULLSCREEN; }
-cc_result Window_EnterFullscreen(void) { return 0; }
-cc_result Window_ExitFullscreen(void)  { return 0; }
-int Window_IsObscured(void)            { return 0; }
-
-void Window_Show(void) { }
-void Window_SetSize(int width, int height) { }
 
 void Window_RequestClose(void) {
 	Event_RaiseVoid(&WindowEvents.Closing);

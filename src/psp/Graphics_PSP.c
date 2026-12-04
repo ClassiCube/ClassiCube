@@ -115,7 +115,7 @@ void Gfx_Create(void) {
 	Gfx.Created      = true;
 	gfx_vsync        = true;
 
-	last_base = -1;
+	GE_reset_cached_state();
 	InitGuardband();
 }
 
@@ -511,6 +511,7 @@ static void SetDepthTest(cc_bool enabled) {
 	GE_set_depth_testing(enabled); 
 }
 
+
 /*########################################################################################################################*
 *---------------------------------------------------------Matrices--------------------------------------------------------*
 *#########################################################################################################################*/
@@ -592,9 +593,9 @@ void Gfx_SetVSync(cc_bool vsync) {
 }
 
 void Gfx_BeginFrame(void) {
-	sceGuStart(GU_DIRECT, list); 
+	sceGuStart(GU_DIRECT, list);
 	// TODO should be called in EndFrame, GPU commands outside EndFrame/BegFrame are missed otherwise
-	last_base = -1;
+	GE_reset_cached_state();
 }
 
 void Gfx_EndFrame(void) {
