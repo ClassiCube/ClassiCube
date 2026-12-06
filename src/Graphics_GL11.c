@@ -223,7 +223,7 @@ void Gfx_DrawIndexedTris_T2fC4b(int verticesCount, int startVertex, DrawHints hi
 *---------------------------------------------------------Textures--------------------------------------------------------*
 *#########################################################################################################################*/
 void Gfx_BindTexture(GfxResourceID texId) {
-	glBindTexture(GL_TEXTURE_2D, ptr_to_uint(id));
+	glBindTexture(GL_TEXTURE_2D, ptr_to_uint(texId));
 }
 
 
