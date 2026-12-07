@@ -75,7 +75,6 @@ static inline void gpu_push_rdp(uint32_t a1, uint64_t a2)
     rdpq_write(2, gpup_id, GPU_CMD_PUSH_RDP, 0, a1, a2);
 }
 
-static bool  gpu_texturing;
 static void* gpu_pointer;
 static int   gpu_stride;
 

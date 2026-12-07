@@ -599,8 +599,7 @@ static void SetVertexFormat(VertexFormat fmt) {
 		rdpq_mode_combiner(RDPQ_COMBINER_SHADE);
 	}
 
-	gpu_texturing = fmt == VERTEX_FORMAT_TEXTURED;
-	gpu_attr_tex = gpu_texturing;
+	gpu_attr_tex = fmt == VERTEX_FORMAT_TEXTURED;
 	gpuUpdateFormat();
 }
 

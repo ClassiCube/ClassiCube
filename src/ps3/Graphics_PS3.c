@@ -81,6 +81,7 @@ extern const u8 ps_coloured_exp_fpo[];
 
 static FragmentProgram  FP_list[8];
 static FragmentProgram* FP_active;
+static void* active_tex;
 
 
 static void FP_Load(FragmentProgram* fp, const u8* source) {
@@ -123,8 +124,10 @@ static void FP_UpdateUniforms(void) {
 }
 
 static void FP_SwitchActive(void) {
+	int textured = gfx_format == VERTEX_FORMAT_TEXTURED && active_tex;
+
 	int fog   = gfx_fogEnabled ? (gfx_fogMode + 1) : 0;
-	int base  = gfx_format == VERTEX_FORMAT_TEXTURED ? 4 : 0;
+	int base  = textured ? 4 : 0;
 	int index = base + fog;
 
 	FragmentProgram* FP = &FP_list[index];
@@ -410,109 +413,6 @@ void Gfx_CalcPerspectiveMatrix(struct Matrix* matrix, float fov, float aspect, f
 
 
 /*########################################################################################################################*
-*-----------------------------------------------------------Misc----------------------------------------------------------*
-*#########################################################################################################################*/
-cc_result Gfx_TakeScreenshot(struct Stream* output) {
-	return ERR_NOT_SUPPORTED;
-}
-
-void Gfx_GetApiInfo(cc_string* info) {
-	int pointerSize = sizeof(void*) * 8;
-
-	String_Format1(info, "-- Using PS3 (%i bit) --\n", &pointerSize);
-	PrintMaxTextureInfo(info);
-}
-
-void Gfx_SetVSync(cc_bool vsync) {
-	gfx_vsync = vsync;
-}
-
-static void ResetFrameState(void) {
-	// Seems these states aren't persisted across frames
-	// TODO: Why is that
-	rsxSetAlphaFunc(context, GCM_GREATER, 0.5f);
-	rsxSetBlendFunc(context, GCM_SRC_ALPHA, GCM_ONE_MINUS_SRC_ALPHA, GCM_SRC_ALPHA, GCM_ONE_MINUS_SRC_ALPHA);
-        rsxSetBlendEquation(context, GCM_FUNC_ADD, GCM_FUNC_ADD);
-        
-	rsxSetColorMaskMrt(context, 0);
-	rsxSetClearColor(context, clearColor);
-	rsxSetClearDepthStencil(context, 0xFFFFFFFF);
-
-	RSX_set_depth_func(context, GCM_LEQUAL);	
-	RSX_set_depth_write(context, true);
-	RSX_set_depth_test(context,  true);
-	
-	rsxSetUserClipPlaneControl(context, GCM_USER_CLIP_PLANE_DISABLE,
-						GCM_USER_CLIP_PLANE_DISABLE,
-						GCM_USER_CLIP_PLANE_DISABLE,
-						GCM_USER_CLIP_PLANE_DISABLE,
-						GCM_USER_CLIP_PLANE_DISABLE,
-						GCM_USER_CLIP_PLANE_DISABLE);
-        
-	// NOTE: Must be called each frame, otherwise renders upside down at 4x zoom
-	Gfx_SetViewport(0, 0, Gfx.TargetWidth, Gfx.TargetHeight);
-	Gfx_SetScissor (0, 0, Gfx.TargetWidth, Gfx.TargetHeight);
-}
-
-// https://github.com/ps3dev/PSL1GHT/blob/master/ppu/include/rsx/rsx.h#L30
-static cc_bool everFlipped;
-void Gfx_WaitFlip(void) {
-	if (everFlipped) {
-		while (gcmGetFlipStatus() != 0) sysUsleep(200);
-	}
-	
-	everFlipped = true;
-	gcmResetFlipStatus();
-}
-
-void Gfx_BeginFrame(void) {
-	Gfx_WaitFlip();
-	ResetFrameState();
-}
-
-void Gfx_ClearBuffers(GfxBuffers buffers) {
-	RSX_clear_buffers(context, buffers & GFX_BUFFER_COLOR, buffers & GFX_BUFFER_DEPTH);
-}
-
-void Gfx_EndFrame(void) { }
-
-void Gfx_PresentFrame(void) {
-	gcmSetFlip(context, cur_fb);
-	rsxFlushBuffer(context);
-	gcmSetWaitFlip(context);
-
-	cur_fb ^= 1;
-	SetRenderTarget(cur_fb);
-}
-
-void Gfx_OnWindowResize(void) {
-	Gfx_SetViewport(0, 0, Gfx.TargetWidth, Gfx.TargetHeight);
-	Gfx_SetScissor (0, 0, Gfx.TargetWidth, Gfx.TargetHeight);
-}
-
-void Gfx_SetViewport(int x, int y, int w, int h) {
-	f32 scale[4], offset[4];
-	f32 zmin = 0.0f;
-	f32 zmax = 1.0f;
-	
-	scale[0]  = w *  0.5f;
-	scale[1]  = h * -0.5f;
-	scale[2]  = (zmax - zmin) * 0.5f;
-	scale[3]  = 0.0f;
-	offset[0] = x + w * 0.5f;
-	offset[1] = y + h * 0.5f;
-	offset[2] = (zmax + zmin) * 0.5f;
-	offset[3] = 0.0f;
-
-	rsxSetViewport(context, x, y, w, h, zmin, zmax, scale, offset);
-}
-
-void Gfx_SetScissor(int x, int y, int w, int h) {
-	RSX_set_scissor_rect(context, x, y, w, h);
-}
-
-
-/*########################################################################################################################*
 *-------------------------------------------------------Index buffers-----------------------------------------------------*
 *#########################################################################################################################*/
 static int vb_size;
@@ -634,11 +534,7 @@ GfxResourceID Gfx_AllocTexture(struct Bitmap* bmp, int rowWidth, cc_uint8 flags,
 	return tex;
 }
 
-void Gfx_BindTexture(GfxResourceID texId) {
-	CCTexture* tex = (CCTexture*)texId;
-	if (!tex) tex  = white_square; 
-	/* TODO */
-	
+static void ApplyTexture(CCTexture* tex) {
 	u32 offset;
 	gcmAddressToOffset(tex->pixels, &offset);
 	gcmTexture texture;
@@ -647,7 +543,8 @@ void Gfx_BindTexture(GfxResourceID texId) {
 	texture.mipmap		= 1;
 	texture.dimension	= GCM_TEXTURE_DIMS_2D;
 	texture.cubemap	= GCM_FALSE;
-	texture.remap		= 		  ((GCM_TEXTURE_REMAP_TYPE_REMAP << GCM_TEXTURE_REMAP_TYPE_B_SHIFT) |
+	texture.remap		= 		  
+						  ((GCM_TEXTURE_REMAP_TYPE_REMAP << GCM_TEXTURE_REMAP_TYPE_B_SHIFT) |
 						   (GCM_TEXTURE_REMAP_TYPE_REMAP << GCM_TEXTURE_REMAP_TYPE_G_SHIFT) |
 						   (GCM_TEXTURE_REMAP_TYPE_REMAP << GCM_TEXTURE_REMAP_TYPE_R_SHIFT) |
 						   (GCM_TEXTURE_REMAP_TYPE_REMAP << GCM_TEXTURE_REMAP_TYPE_A_SHIFT) |
@@ -662,13 +559,21 @@ void Gfx_BindTexture(GfxResourceID texId) {
 	texture.pitch		= tex->width * 4;
 	texture.offset		= offset;
 	
-	rsxInvalidateTextureCache(context, GCM_INVALIDATE_TEXTURE); // TODO needed
+	rsxInvalidateTextureCache(context, GCM_INVALIDATE_TEXTURE); // TODO is this needed?
 	
 	rsxLoadTexture(context,    0, &texture);
 	rsxTextureControl(context, 0, GCM_TRUE, 0<<8, 12<<8, GCM_TEXTURE_MAX_ANISO_1);
 	rsxTextureFilter(context, 0, 0, GCM_TEXTURE_NEAREST, GCM_TEXTURE_NEAREST,
 		GCM_TEXTURE_CONVOLUTION_QUINCUNX);			
 	rsxTextureWrapMode(context, 0, GCM_TEXTURE_REPEAT, GCM_TEXTURE_REPEAT, GCM_TEXTURE_REPEAT, 0, GCM_TEXTURE_ZFUNC_LESS, 0);
+}
+
+void Gfx_BindTexture(GfxResourceID texId) {
+	CCTexture* tex = (CCTexture*)texId;
+	if (tex) ApplyTexture(tex);
+
+	active_tex = tex;
+	FP_SwitchActive();
 }
 
 void Gfx_DeleteTexture(GfxResourceID* texId) {
@@ -783,4 +688,107 @@ void Gfx_DrawVb_IndexedTris(int verticesCount) {
 
 void Gfx_DrawIndexedTris_T2fC4b(int verticesCount, int startVertex, DrawHints hints) {
 	rsxDrawVertexArray(context, GCM_TYPE_QUADS, startVertex, verticesCount);
+}
+
+
+/*########################################################################################################################*
+*-----------------------------------------------------------Misc----------------------------------------------------------*
+*#########################################################################################################################*/
+cc_result Gfx_TakeScreenshot(struct Stream* output) {
+	return ERR_NOT_SUPPORTED;
+}
+
+void Gfx_GetApiInfo(cc_string* info) {
+	int pointerSize = sizeof(void*) * 8;
+
+	String_Format1(info, "-- Using PS3 (%i bit) --\n", &pointerSize);
+	PrintMaxTextureInfo(info);
+}
+
+void Gfx_SetVSync(cc_bool vsync) {
+	gfx_vsync = vsync;
+}
+
+static void ResetFrameState(void) {
+	// Seems these states aren't persisted across frames
+	// TODO: Why is that
+	rsxSetAlphaFunc(context, GCM_GREATER, 0.5f);
+	rsxSetBlendFunc(context, GCM_SRC_ALPHA, GCM_ONE_MINUS_SRC_ALPHA, GCM_SRC_ALPHA, GCM_ONE_MINUS_SRC_ALPHA);
+        rsxSetBlendEquation(context, GCM_FUNC_ADD, GCM_FUNC_ADD);
+        
+	rsxSetColorMaskMrt(context, 0);
+	rsxSetClearColor(context, clearColor);
+	rsxSetClearDepthStencil(context, 0xFFFFFFFF);
+
+	RSX_set_depth_func(context, GCM_LEQUAL);	
+	RSX_set_depth_write(context, true);
+	RSX_set_depth_test(context,  true);
+	
+	rsxSetUserClipPlaneControl(context, GCM_USER_CLIP_PLANE_DISABLE,
+						GCM_USER_CLIP_PLANE_DISABLE,
+						GCM_USER_CLIP_PLANE_DISABLE,
+						GCM_USER_CLIP_PLANE_DISABLE,
+						GCM_USER_CLIP_PLANE_DISABLE,
+						GCM_USER_CLIP_PLANE_DISABLE);
+        
+	// NOTE: Must be called each frame, otherwise renders upside down at 4x zoom
+	Gfx_SetViewport(0, 0, Gfx.TargetWidth, Gfx.TargetHeight);
+	Gfx_SetScissor (0, 0, Gfx.TargetWidth, Gfx.TargetHeight);
+}
+
+// https://github.com/ps3dev/PSL1GHT/blob/master/ppu/include/rsx/rsx.h#L30
+static cc_bool everFlipped;
+void Gfx_WaitFlip(void) {
+	if (everFlipped) {
+		while (gcmGetFlipStatus() != 0) sysUsleep(200);
+	}
+	
+	everFlipped = true;
+	gcmResetFlipStatus();
+}
+
+void Gfx_BeginFrame(void) {
+	Gfx_WaitFlip();
+	ResetFrameState();
+}
+
+void Gfx_ClearBuffers(GfxBuffers buffers) {
+	RSX_clear_buffers(context, buffers & GFX_BUFFER_COLOR, buffers & GFX_BUFFER_DEPTH);
+}
+
+void Gfx_EndFrame(void) { }
+
+void Gfx_PresentFrame(void) {
+	gcmSetFlip(context, cur_fb);
+	rsxFlushBuffer(context);
+	gcmSetWaitFlip(context);
+
+	cur_fb ^= 1;
+	SetRenderTarget(cur_fb);
+}
+
+void Gfx_OnWindowResize(void) {
+	Gfx_SetViewport(0, 0, Gfx.TargetWidth, Gfx.TargetHeight);
+	Gfx_SetScissor (0, 0, Gfx.TargetWidth, Gfx.TargetHeight);
+}
+
+void Gfx_SetViewport(int x, int y, int w, int h) {
+	f32 scale[4], offset[4];
+	f32 zmin = 0.0f;
+	f32 zmax = 1.0f;
+	
+	scale[0]  = w *  0.5f;
+	scale[1]  = h * -0.5f;
+	scale[2]  = (zmax - zmin) * 0.5f;
+	scale[3]  = 0.0f;
+	offset[0] = x + w * 0.5f;
+	offset[1] = y + h * 0.5f;
+	offset[2] = (zmax + zmin) * 0.5f;
+	offset[3] = 0.0f;
+
+	rsxSetViewport(context, x, y, w, h, zmin, zmax, scale, offset);
+}
+
+void Gfx_SetScissor(int x, int y, int w, int h) {
+	RSX_set_scissor_rect(context, x, y, w, h);
 }

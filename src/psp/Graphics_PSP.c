@@ -103,19 +103,19 @@ static void InitGuardband(void) {
 	Clip_SetGuardbandScale(&scaleX, &scaleY);
 }
 
-static GfxResourceID white_square;
 void Gfx_Create(void) {
+	GE_reset_cached_state();
+
 	if (!Gfx.Created) guInit();
+	Gfx.Created      = true;
+	gfx_vsync        = true;
 	
 	Gfx.MinTexWidth  = 2;
 	Gfx.MinTexHeight = 2;
 	Gfx.MaxTexWidth  = 512;
 	Gfx.MaxTexHeight = 512;
 	Gfx.NonPowTwoTexturesSupport = GFX_NONPOW2_UPLOAD;
-	Gfx.Created      = true;
-	gfx_vsync        = true;
 
-	GE_reset_cached_state();
 	InitGuardband();
 }
 
@@ -127,18 +127,10 @@ cc_bool Gfx_TryRestoreContext(void) { return true; }
 
 static void Gfx_RestoreState(void) {
 	InitDefaultResources();
-	
-	// 4x4 dummy white texture
-	struct Bitmap bmp;
-	BitmapCol pixels[4 * 4];
-	Mem_Set(pixels, 0xFF, sizeof(pixels));
-	Bitmap_Init(bmp, 4, 4, pixels);
-	white_square = Gfx_CreateTexture(&bmp, 0, false);
 }
 
 static void Gfx_FreeState(void) {
-	FreeDefaultResources(); 
-	Gfx_DeleteTexture(&white_square);
+	FreeDefaultResources();
 }
 
 
@@ -454,11 +446,21 @@ void Gfx_DeleteTexture(GfxResourceID* texId) {
 void Gfx_EnableMipmaps(void) { }
 void Gfx_DisableMipmaps(void) { }
 
-void Gfx_BindTexture(GfxResourceID texId) {
-	CCTexture* tex = (CCTexture*)texId;
-	if (!tex) tex  = white_square; 
-	
+
+static CCTexture* active_tex;
+static cc_bool uses_texturing;
+
+static void UpdateUsesTexturing(void) {
+	cc_bool texturing = gfx_format == VERTEX_FORMAT_TEXTURED && active_tex;
+	if (texturing == uses_texturing) return;
+
+	uses_texturing = texturing;
+	GE_set_texturing(texturing);
+}
+
+static void ApplyTexture(CCTexture* tex) {
 	GE_set_texture_mode();
+
 	if (tex->paletted) {
 		GE_set_clut_buffer(tex->palette);
 		GE_load_clut_entries(MAX_PAL_4BPP_ENTRIES);
@@ -469,8 +471,17 @@ void Gfx_BindTexture(GfxResourceID texId) {
 
 	void* addr = Texture_PixelsAddr(tex);
 	sceGuTexImage(0, tex->width, tex->height, tex->width, addr);
+
 	// TODO when is flushing actually required? just when uploading textures?
 	GE_flush_texture_cache();
+}
+
+void Gfx_BindTexture(GfxResourceID texId) {
+	CCTexture* tex = (CCTexture*)texId;
+	active_tex = tex;
+
+	if (tex) ApplyTexture(tex);
+	UpdateUsesTexturing();
 }
 
 
@@ -850,9 +861,9 @@ cc_bool Gfx_GetUIOptions(struct MenuOptionsScreen* s) { return false; }
 
 static void SetVertexFormat(VertexFormat fmt) {
 	gfx_fields = formatFields[fmt];
-
-	GE_set_texturing(fmt == VERTEX_FORMAT_TEXTURED);
 	GE_set_vertex_format(gfx_fields | GU_INDEX_16BIT);
+
+	UpdateUsesTexturing();
 }
 
 void Gfx_DrawVb_Lines(int verticesCount) {

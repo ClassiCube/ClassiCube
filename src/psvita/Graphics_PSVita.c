@@ -367,6 +367,7 @@ static const uint8_t* FP_shader_sources[] = {
 #define FP_STATES_COUNT (2 * FP_BLEND)
 static SceGxmFragmentProgram* FP_list[FP_STATES_COUNT];
 static SceGxmFragmentProgram* FP_Active;
+static void* active_tex;
 
 static void FP_BuildFor(int index) {
 	SceGxmBlendInfo blend;
@@ -410,7 +411,7 @@ static void FP_UpdateUniforms(void) {
 }
 
 static void FP_SwitchActive(void) {
-	int textured = gfx_format == VERTEX_FORMAT_TEXTURED;
+	int textured = gfx_format == VERTEX_FORMAT_TEXTURED && active_tex;
 	int fogMode  = gfx_fogEnabled ? (gfx_fogMode + 1) : 0;
 
 	// TODO still not working properly?
@@ -839,11 +840,14 @@ void Gfx_EnableMipmaps(void) { }
 void Gfx_DisableMipmaps(void) { }
 
 void Gfx_BindTexture(GfxResourceID texId) {
-	if (!texId) texId = white_square;
- 
  	struct GPUTexture* tex = (struct GPUTexture*)texId;
- 	tex->lastFrame = frameCounter;
-	sceGxmSetFragmentTexture(gxm_context, 0, &tex->texture);
+	if (tex) {
+ 		tex->lastFrame = frameCounter;
+		sceGxmSetFragmentTexture(gxm_context, 0, &tex->texture);
+	}
+
+	active_tex = tex;
+	FP_SwitchActive();
 }
 
 
