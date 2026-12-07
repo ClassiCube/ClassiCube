@@ -6,14 +6,13 @@ Copyright 2014-2025 ClassiCube | Licensed under BSD-3
 */
 
 #define GAME_MAX_CMDARGS 5
-#define GAME_APP_VER "1.4.0"
+#define GAME_APP_NAME "ClassiCube"
+#define GAME_APP_VER  "1.4.0"
 
-
-#define GAME_APP_NAME  "ClassiCube 1.4.0"
 #if defined CC_BUILD_WEB
-#define GAME_APP_TITLE "ClassiCube"
+#define GAME_APP_TITLE GAME_APP_NAME
 #else
-#define GAME_APP_TITLE "ClassiCube 1.4.0"
+#define GAME_APP_TITLE GAME_APP_NAME " " GAME_APP_VER
 #endif
 
 /* Max number of characters classic strings can have */

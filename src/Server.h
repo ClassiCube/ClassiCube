@@ -42,7 +42,7 @@ CC_VAR extern struct _ServerConnectionData {
 	/* The current MOTD of the server (Shows as second line when loading) */
 	cc_string MOTD;
 	/* The software name the client identifies itself as being to the server */
-	/* By default this is GAME_APP_NAME */
+	/* By default this is GAME_APP_NAME + GAME_APP_VER + optional platform suffix */
 	cc_string AppName;
 
 	/* NOTE: Drprecated, was a pointer to a temp buffer  */

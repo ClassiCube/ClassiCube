@@ -137,7 +137,7 @@ static void SetupProgram(int argc, char** argv) {
 	Gamepads_Init();
 	
 	if (res) Logger_SysWarn(res, "setting current directory");
-	Platform_LogConst("Starting " GAME_APP_NAME " ..");
+	Platform_LogConst("Starting " GAME_APP_NAME " " GAME_APP_VER " ..");
 	String_InitArray(Server.Address, ipBuffer);
 }
 

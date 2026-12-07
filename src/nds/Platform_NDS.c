@@ -195,7 +195,7 @@ void DateTime_CurrentLocal(struct cc_datetime* t) {
 *-------------------------------------------------------Crash handling----------------------------------------------------*
 *#########################################################################################################################*/
 static const char* crash_msg;
-extern uint8_t __dtcm_start[];
+extern char __dtcm_start[];
 
 #define STACK_ROW 16
 

@@ -562,7 +562,7 @@ static void OnInit(void) {
 	Game_Tasks.network.callback = Server.Tick;
 	ScheduledTask2_Add(&Game_Tasks.network);
 
-	String_AppendConst(&Server.AppName, GAME_APP_NAME);
+	String_AppendConst(&Server.AppName, GAME_APP_NAME " " GAME_APP_VER);
 	String_AppendConst(&Server.AppName, Platform_AppNameSuffix);
 }
 

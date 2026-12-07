@@ -187,9 +187,8 @@ void Logger_IOWarn2(cc_result res, const char* action, const struct cc_filepath_
 /*########################################################################################################################*
 *-----------------------------------------------------CPU registers-------------------------------------------------------*
 *#########################################################################################################################*/
-#if defined CC_BUILD_WIN
-	/* Done in Platform_Windows */
-#elif defined CC_BUILD_DARWIN
+#ifdef CC_BUILD_POSIX
+#if defined CC_BUILD_DARWIN
 	#include "posix/Plat_Darwin.inc"
 #elif defined CC_BUILD_ANDROID
 	#include "posix/Plat_Android.inc"
@@ -209,10 +208,11 @@ void Logger_IOWarn2(cc_result res, const char* action, const struct cc_filepath_
 	#include "posix/Plat_SerenityOS.inc"
 #elif defined CC_BUILD_IRIX
 	#include "posix/Plat_IRIX.inc"
-#elif defined CC_BUILD_POSIX
+#else
 void CrashHandler_DumpRegisters(void* ctx, cc_string* str) {
 	/* Register dumping not implemented */
 }
+#endif
 #endif
 
 static void DumpRegisters(void* ctx) {
@@ -757,7 +757,7 @@ void Logger_DoAbort(cc_result result, const char* raw_msg, void* ctx) {
 #endif
 	String_InitArray_NT(msg, msgBuffer);
 
-	String_AppendConst(&msg, "ClassiCube crashed." _NL);
+	String_AppendConst(&msg, GAME_APP_NAME " crashed." _NL);
 	if (raw_msg) String_Format1(&msg, "Reason: %c" _NL, raw_msg);
 	#ifdef CC_COMMIT_SHA
 	String_AppendConst(&msg, "Commit SHA: " CC_COMMIT_SHA GFX_BACKEND _NL);
@@ -797,7 +797,7 @@ void Logger_DoAbort(cc_result result, const char* raw_msg, void* ctx) {
 void Logger_FailToStart(const char* raw_msg) {
 	cc_string msg = String_FromReadonly(raw_msg);
 
-	Window_ShowDialog("Failed to start ClassiCube", raw_msg);
+	Window_ShowDialog("Failed to start " GAME_APP_NAME, raw_msg);
 	LogCrashHeader();
 	Logger_Log(&msg);
 	Process_Exit(1);
