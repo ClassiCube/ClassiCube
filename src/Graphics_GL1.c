@@ -689,7 +689,7 @@ static void FallbackOpenGL(void) {
 /* No point in even trying for other systems */
 static void FallbackOpenGL(void) {
 	Logger_FailToStart("Only OpenGL 1.1 supported.\n\n" \
-		"Compile the game with CC_BUILD_GL11, or ask on the ClassiCube forums for it");
+		"Compile the game with CC_GFX_BACKEND=CC_GFX_BACKEND_GL11, or ask on the ClassiCube forums for it");
 }
 #endif
 

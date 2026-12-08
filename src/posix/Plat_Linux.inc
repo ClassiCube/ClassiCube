@@ -1,5 +1,14 @@
 /* See /usr/include/sys/ucontext.h */
 
+/* https://stackoverflow.com/questions/56553273/the-meaning-of-error-code-of-mcontext-t-in-arm */
+/* https://man7.org/linux/man-pages/man2/sigaction.2.html */
+/*  "The structure ... contains signal context information that was saved on the user-space stack by the kernel" */
+/* https://github.com/ziglang/zig/issues/23802 */
+/*  "First there is the ucontext that the linux kernel fills out and puts on the stack for a signal handler */
+/*    (this is what the third parameter in a sigaction signal handler points to)." */
+
+/* Therefore linux kernel sigcontext matches android/linux mcontext.h */
+
 /* Need to define this to get REG_ constants */
 #define _GNU_SOURCE
 #include <sys/ucontext.h>
@@ -7,22 +16,27 @@
 
 void CrashHandler_DumpRegisters(void* ctx, cc_string* str) {
 #if defined __i386__
+	/* See linux/source/arch/x86/include/uapi/asm/sigcontext.h */
 	/* See sysdeps/unix/sysv/linux/x86/sys/ucontext.h in glibc */
+	/* gs, fs, es, ds, di, si, bp, sp, bx, dx, cx, ax, trapno, err, ip, cs, flags */
 	mcontext_t* r = &((ucontext_t*)ctx)->uc_mcontext;
 
-	String_Format4(str, "eax=%x ebx=%x ecx=%x edx=%x" _NL, &r->gregs[REG_EAX], &r->gregs[REG_EBX], &r->gregs[REG_ECX], &r->gregs[REG_EDX]);
-	String_Format4(str, "esi=%x edi=%x ebp=%x esp=%x" _NL, &r->gregs[REG_ESI], &r->gregs[REG_EDI], &r->gregs[REG_EBP], &r->gregs[REG_ESP]);
-	String_Format1(str, "eip=%x"                      _NL, &r->gregs[REG_EIP]);
+	String_Format4(str, "eax=%x ebx=%x ecx=%x edx=%x" _NL, &r->gregs[11], &r->gregs[8], &r->gregs[10], &r->gregs[9]);
+	String_Format4(str, "esi=%x edi=%x ebp=%x esp=%x" _NL, &r->gregs[5],  &r->gregs[4], &r->gregs[6],  &r->gregs[7]);
+	String_Format2(str, "eip=%x efl=%x"               _NL, &r->gregs[14], &r->gregs[16]);
 #elif defined __x86_64__
+	/* See linux/source/arch/x86/include/uapi/asm/sigcontext.h */
 	/* See sysdeps/unix/sysv/linux/arm/sys/ucontext.h in glibc */
+	/* r8, r9, r10, r11, r12, r13, r14, r15, di, si, bp, bx, dx, ax, cx, sp, ip, flags */
 	mcontext_t* r = &((ucontext_t*)ctx)->uc_mcontext;
 
-	String_Format4(str, "rax=%x rbx=%x rcx=%x rdx=%x" _NL, &r->gregs[REG_RAX], &r->gregs[REG_RBX], &r->gregs[REG_RCX], &r->gregs[REG_RDX]);
-	String_Format4(str, "rsi=%x rdi=%x rbp=%x rsp=%x" _NL, &r->gregs[REG_RSI], &r->gregs[REG_RDI], &r->gregs[REG_RBP], &r->gregs[REG_RSP]);
-	String_Format4(str, "r8 =%x r9 =%x r10=%x r11=%x" _NL, &r->gregs[REG_R8],  &r->gregs[REG_R9],  &r->gregs[REG_R10], &r->gregs[REG_R11]);
-	String_Format4(str, "r12=%x r13=%x r14=%x r15=%x" _NL, &r->gregs[REG_R12], &r->gregs[REG_R13], &r->gregs[REG_R14], &r->gregs[REG_R15]);
-	String_Format1(str, "rip=%x"                      _NL, &r->gregs[REG_RIP]);
+	String_Format4(str, "rax=%x rbx=%x rcx=%x rdx=%x" _NL, &r->gregs[13], &r->gregs[11], &r->gregs[14], &r->gregs[12]);
+	String_Format4(str, "rsi=%x rdi=%x rbp=%x rsp=%x" _NL, &r->gregs[9],  &r->gregs[8],  &r->gregs[10], &r->gregs[15]);
+	String_Format4(str, "r8 =%x r9 =%x r10=%x r11=%x" _NL, &r->gregs[0],  &r->gregs[1],  &r->gregs[2],  &r->gregs[3]);
+	String_Format4(str, "r12=%x r13=%x r14=%x r15=%x" _NL, &r->gregs[4],  &r->gregs[5],  &r->gregs[6],  &r->gregs[7]);
+	String_Format2(str, "rip=%x efl=%x"               _NL, &r->gregs[16], &r->gregs[17]);
 #elif defined __aarch64__
+	/* See linux/source/arch/arm64/include/uapi/asm/sigcontext.h */
 	/* See sysdeps/unix/sysv/linux/aarch64/sys/ucontext.h in glibc */
 	mcontext_t* r = &((ucontext_t*)ctx)->uc_mcontext;
 
@@ -36,16 +50,18 @@ void CrashHandler_DumpRegisters(void* ctx, cc_string* str) {
 	String_Format4(str, "r28=%x r29=%x lr =%x sp =%x" _NL, &r->regs[28], &r->regs[29], &r->regs[30], &r->sp);
 	String_Format1(str, "pc =%x" _NL,                      &r->pc);
 #elif defined __arm__
+	/* See linux/source/arch/arm/include/uapi/asm/sigcontext.h */
 	/* See sysdeps/unix/sysv/linux/arm/sys/ucontext.h in glibc */
 	mcontext_t* r = &((ucontext_t*)ctx)->uc_mcontext;
 
-	String_Format3(str, "r0 =%x r1 =%x r2 =%x" _NL, &r->arm_r0,  &r->arm_r1,  &r->arm_r2);
-	String_Format3(str, "r3 =%x r4 =%x r5 =%x" _NL, &r->arm_r3,  &r->arm_r4,  &r->arm_r5);
-	String_Format3(str, "r6 =%x r7 =%x r8 =%x" _NL, &r->arm_r6,  &r->arm_r7,  &r->arm_r8);
-	String_Format3(str, "r9 =%x r10=%x fp =%x" _NL, &r->arm_r9,  &r->arm_r10, &r->arm_fp);
-	String_Format3(str, "ip =%x sp =%x lr =%x" _NL, &r->arm_ip, &r->arm_sp, &r->arm_lr);
-	String_Format1(str, "pc =%x"               _NL, &r->arm_pc);
+	String_Format3(str, "r0 =%x r1 =%x r2 =%x" _NL, &r->arm_r0, &r->arm_r1,  &r->arm_r2);
+	String_Format3(str, "r3 =%x r4 =%x r5 =%x" _NL, &r->arm_r3, &r->arm_r4,  &r->arm_r5);
+	String_Format3(str, "r6 =%x r7 =%x r8 =%x" _NL, &r->arm_r6, &r->arm_r7,  &r->arm_r8);
+	String_Format3(str, "r9 =%x r10=%x fp =%x" _NL, &r->arm_r9, &r->arm_r10, &r->arm_fp);
+	String_Format3(str, "ip =%x sp =%x lr =%x" _NL, &r->arm_ip, &r->arm_sp,  &r->arm_lr);
+	String_Format2(str, "pc =%x sr =%x"        _NL, &r->arm_pc, &r->arm_cpsr);
 #elif defined __alpha__
+	/* See linux/source/arch/alpha/include/uapi/asm/sigcontext.h */
 	/* See sysdeps/unix/sysv/linux/alpha/sys/ucontext.h in glibc */
 	mcontext_t* r = &((ucontext_t*)ctx)->uc_mcontext;	
 
@@ -59,14 +75,15 @@ void CrashHandler_DumpRegisters(void* ctx, cc_string* str) {
 	String_Format3(str, "r28=%x r29=%x r30=%x r31=%x" _NL, &r->sc_regs[28], &r->sc_regs[29], &r->sc_regs[30], &r->sc_regs[31]);
 	String_Format2(str, "pc =%x ps =%x"               _NL, &r->sc_pc,       &r->sc_ps);
 #elif defined __sparc__
+	/* See linux/source/arch/sparc/include/uapi/asm/uctx.h */
 	/* See sysdeps/unix/sysv/linux/powerpc/sys/ucontext.h in glibc */
 	mcontext_t* r = &((ucontext_t*)ctx)->uc_mcontext;
 
-	String_Format4(str, "o0=%x o1=%x o2=%x o3=%x" _NL, &r->gregs[REG_O0], &r->gregs[REG_O1], &r->gregs[REG_O2], &r->gregs[REG_O3]);
-	String_Format4(str, "o4=%x o5=%x o6=%x o7=%x" _NL, &r->gregs[REG_O4], &r->gregs[REG_O5], &r->gregs[REG_O6], &r->gregs[REG_O7]);
-	String_Format4(str, "g1=%x g2=%x g3=%x g4=%x" _NL, &r->gregs[REG_G1], &r->gregs[REG_G2], &r->gregs[REG_G3], &r->gregs[REG_G4]);
-	String_Format4(str, "g5=%x g6=%x g7=%x y =%x" _NL, &r->gregs[REG_G5], &r->gregs[REG_G6], &r->gregs[REG_G7], &r->gregs[REG_Y]);
-	String_Format2(str, "pc=%x nc=%x"             _NL, &r->gregs[REG_PC], &r->gregs[REG_nPC]);
+	String_Format4(str, "o0=%x o1=%x o2=%x o3=%x" _NL, &r->gregs[11], &r->gregs[12], &r->gregs[13], &r->gregs[14]);
+	String_Format4(str, "o4=%x o5=%x o6=%x o7=%x" _NL, &r->gregs[15], &r->gregs[16], &r->gregs[17], &r->gregs[18]);
+	String_Format4(str, "g1=%x g2=%x g3=%x g4=%x" _NL, &r->gregs[4],  &r->gregs[5],  &r->gregs[6],  &r->gregs[7]);
+	String_Format4(str, "g5=%x g6=%x g7=%x y =%x" _NL, &r->gregs[8],  &r->gregs[9],  &r->gregs[10], &r->gregs[3]);
+	String_Format3(str, "pc=%x nc=%x sr=%x"       _NL, &r->gregs[1],  &r->gregs[2],  &r->gregs[0]);
 #elif defined __PPC__ && __WORDSIZE == 32
 	/* See sysdeps/unix/sysv/linux/powerpc/sys/ucontext.h in glibc */
 	/* https://stackoverflow.com/questions/48526785/extract-program-counter-instruction-pointer-in-signal-handler-ppc64 */
@@ -100,6 +117,7 @@ void CrashHandler_DumpRegisters(void* ctx, cc_string* str) {
 	String_Format4(str, "lr =%x cr =%x xer=%x ctr=%x" _NL, &r->gp_regs[36], &r->gp_regs[38], &r->gp_regs[37], &r->gp_regs[35]);
 	String_Format1(str, "pc =%x"                      _NL, &r->gp_regs[32]);
 #elif defined __mips__
+	/* See linux/source/arch/mips/include/uapi/asm/sigcontext.h */
 	/* See sysdeps/unix/sysv/linux/mips/sys/ucontext.h in glibc */
 	mcontext_t* r = &((ucontext_t*)ctx)->uc_mcontext;
 
@@ -113,6 +131,8 @@ void CrashHandler_DumpRegisters(void* ctx, cc_string* str) {
 	String_Format4(str, "r28=%x sp =%x fp =%x ra =%x" _NL, &r->gregs[28], &r->gregs[29], &r->gregs[30], &r->gregs[31]);
 	String_Format3(str, "lo =%x hi =%x pc =%x"        _NL, &r->mdlo, &r->mdhi, &r->pc);
 #elif defined __riscv
+	/* See linux/source/arch/mips/include/uapi/asm/sigcontext.h */
+	/* See linux/source/arch/mips/include/uapi/asm/ptrace.h */
 	/* See sysdeps/unix/sysv/linux/riscv/sys/ucontext.h in glibc */
 	/* ZERO = R0, RA = R1, SP = R2 */
 	mcontext_t* r = &((ucontext_t*)ctx)->uc_mcontext;
@@ -125,7 +145,7 @@ void CrashHandler_DumpRegisters(void* ctx, cc_string* str) {
 	String_Format4(str, "r20=%x r21=%x r22=%x r23=%x" _NL, &r->__gregs[20], &r->__gregs[21], &r->__gregs[22], &r->__gregs[23]);
 	String_Format4(str, "r24=%x r25=%x r26=%x r27=%x" _NL, &r->__gregs[24], &r->__gregs[25], &r->__gregs[26], &r->__gregs[27]);
 	String_Format4(str, "r28=%x r29=%x r30=%x r31=%x" _NL, &r->__gregs[28], &r->__gregs[29], &r->__gregs[30], &r->__gregs[31]);
-	String_Format1(str, "pc =%x"                      _NL, &r->__gregs[REG_PC]);
+	String_Format1(str, "pc =%x"                      _NL, &r->__gregs[0]);
 #elif defined __e2k__
 	struct sigcontext* r = &((ucontext_t*)ctx)->uc_mcontext;
 

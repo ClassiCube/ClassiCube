@@ -287,7 +287,6 @@ static void InitGfxContext(void) {
 	LoadVertexPrograms();
 	LoadFragmentPrograms();
 }
-static GfxResourceID white_square;
 
 void Gfx_Create(void) {
 	// TODO rethink all this
@@ -306,17 +305,10 @@ cc_bool Gfx_GetUIOptions(struct MenuOptionsScreen* s) { return false; }
 
 static void Gfx_RestoreState(void) {
 	InitDefaultResources();
-	
-	// 1x1 dummy white texture
-	struct Bitmap bmp;
-	BitmapCol pixels[1] = { BITMAPCOLOR_WHITE };
-	Bitmap_Init(bmp, 1, 1, pixels);
-	white_square = Gfx_CreateTexture(&bmp, 0, false);
 }
 
 static void Gfx_FreeState(void) {
 	FreeDefaultResources(); 
-	Gfx_DeleteTexture(&white_square);
 }
 
 
