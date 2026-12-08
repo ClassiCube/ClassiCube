@@ -187,34 +187,6 @@ void Logger_IOWarn2(cc_result res, const char* action, const struct cc_filepath_
 /*########################################################################################################################*
 *-----------------------------------------------------CPU registers-------------------------------------------------------*
 *#########################################################################################################################*/
-#ifdef CC_BUILD_POSIX
-#if defined CC_BUILD_DARWIN
-	#include "posix/Plat_Darwin.inc"
-#elif defined CC_BUILD_ANDROID
-	#include "posix/Plat_Android.inc"
-#elif defined CC_BUILD_LINUX
-	#include "posix/Plat_Linux.inc"
-#elif defined CC_BUILD_SOLARIS
-	#include "posix/Plat_Solaris.inc"
-#elif defined CC_BUILD_NETBSD
-	#include "posix/Plat_NetBSD.inc"
-#elif defined CC_BUILD_FREEBSD
-	#include "posix/Plat_FreeBSD.inc"
-#elif defined CC_BUILD_OPENBSD
-	#include "posix/Plat_OpenBSD.inc"
-#elif defined CC_BUILD_HAIKU
-	#include "posix/Plat_Haiku.inc"
-#elif defined CC_BUILD_SERENITY
-	#include "posix/Plat_SerenityOS.inc"
-#elif defined CC_BUILD_IRIX
-	#include "posix/Plat_IRIX.inc"
-#else
-void CrashHandler_DumpRegisters(void* ctx, cc_string* str) {
-	/* Register dumping not implemented */
-}
-#endif
-#endif
-
 static void DumpRegisters(void* ctx) {
 	cc_string str; char strBuffer[768];
 	String_InitArray(str, strBuffer);
@@ -324,6 +296,11 @@ static void DumpFrame(cc_string* trace, void* addr) {
 /* TODO: actually implement this */
 static void DumpFrame(cc_string* trace, void* addr) {}
 #elif defined CC_BUILD_POSIX && !defined CC_BUILD_OS2
+
+#if defined CC_BUILD_ANDROID || defined CC_BUILD_LINUX
+/* Need to define this for dladdr */
+#define _GNU_SOURCE
+#endif
 /* need to define __USE_GNU for dladdr */
 #ifndef __USE_GNU
 #define __USE_GNU

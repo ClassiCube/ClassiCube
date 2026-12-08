@@ -22,9 +22,10 @@ struct X509CertContext {
 	int numCerts;
 };
 
-void Certs_BeginChain( struct X509CertContext* ctx);
-void Certs_FreeChain(  struct X509CertContext* ctx);
-int  Certs_VerifyChain(struct X509CertContext* ctx);
+void Certs_BeginChain(struct X509CertContext* ctx);
+void Certs_FreeChain( struct X509CertContext* ctx);
+
+cc_result Certs_VerifyChain(struct X509CertContext* ctx);
 
 void Certs_BeginCert( struct X509CertContext* ctx, int size);
 void Certs_AppendCert(struct X509CertContext* ctx, const void* data, int len);

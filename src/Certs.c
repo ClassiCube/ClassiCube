@@ -6,7 +6,8 @@ void CertsBackend_Init(void) { }
 
 void Certs_BeginChain(struct X509CertContext* ctx) { }
 void Certs_FreeChain( struct X509CertContext* ctx) { }
-int Certs_VerifyChain(struct X509CertContext* ctx) { return ERR_NOT_SUPPORTED; }
+
+cc_result Certs_VerifyChain(struct X509CertContext* ctx) { return ERR_NOT_SUPPORTED; }
 
 void Certs_BeginCert( struct X509CertContext* ctx, int size) { }
 void Certs_AppendCert(struct X509CertContext* ctx, const void* data, int len) { }
@@ -130,7 +131,7 @@ static X509* ToOpenSSLCert(struct X509Cert* cert) {
 	return _d2i_X509(NULL, &data, cert->offset);
 }
 
-int Certs_VerifyChain(struct X509CertContext* chain) {
+cc_result Certs_VerifyChain(struct X509CertContext* chain) {
 	OPENSSL_STACK* inter;
 	X509_STORE_CTX* ctx;
 	int err, result;
@@ -236,7 +237,7 @@ static void CreateX509Policy(void) {
 #endif
 }
 
-int Certs_VerifyChain(struct X509CertContext* x509) {
+cc_result Certs_VerifyChain(struct X509CertContext* x509) {
 	CFMutableArrayRef chain;
 	SecTrustRef trust;
 	int res;
@@ -279,7 +280,7 @@ void CertsBackend_Init(void) {
 	JAVA_sslVerifyChain   = Java_GetSMethod(env, "sslVerifyChain", "()I");
 }
 
-int Certs_VerifyChain(struct X509CertContext* x509) {
+cc_result Certs_VerifyChain(struct X509CertContext* x509) {
 	JNIEnv* env;
 	jvalue args[1];
 	int i;
@@ -350,7 +351,7 @@ static BOOL BuildChain(struct X509CertContext* x509, HCERTSTORE store, PCCERT_CO
 	return _CertGetCertificateChain(NULL, *end_cert, NULL, NULL, &para, 0, NULL, chain);
 }
 
-int Certs_VerifyChain(struct X509CertContext* x509) {
+cc_result Certs_VerifyChain(struct X509CertContext* x509) {
 	PCCERT_CHAIN_CONTEXT chain = NULL;
 	PCCERT_CONTEXT end_cert = NULL;
 	HCERTSTORE store;
