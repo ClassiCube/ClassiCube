@@ -48,35 +48,28 @@ typedef struct {
     uint16_t tri_cull;
 } __attribute__((aligned(8), packed)) gpu_state;
 
-__attribute__((always_inline))
-static inline void gpu_set_short(uint32_t offset, uint16_t value)
+static CC_INLINE void gpu_set_short(uint32_t offset, uint16_t value)
 {
     rspq_write(gpup_id, GPU_CMD_SET_SHORT, offset, value);
 }
 
-__attribute__((always_inline))
-static inline void gpu_set_tex_word(uint32_t offset, uint32_t value)
-{
-    rspq_write(gpup_id, GPU_CMD_SET_TEX_WORD, offset, value);
-}
-
-__attribute__((always_inline))
-static inline void gpu_set_long(uint32_t offset, uint64_t value)
+static CC_INLINE void gpu_set_long(uint32_t offset, uint64_t value)
 {
     rspq_write(gpup_id, GPU_CMD_SET_LONG, offset, value >> 32, value & 0xFFFFFFFF);
+}
+
+static CC_INLINE void gpu_set_tex_word(uint32_t offset, uint32_t value)
+{
+    rspq_write(gpup_id, GPU_CMD_SET_TEX_WORD, offset, value);
 }
 
 #define RDP_CMD_SYNC_PIPE       0xE7000000
 #define RDP_CMD_SET_BLEND_COLOR 0xF9000000
 
-__attribute__((always_inline))
-static inline void gpu_push_rdp(uint32_t a1, uint64_t a2)
+static CC_INLINE void gpu_push_rdp(uint32_t a1, uint64_t a2)
 {
     rdpq_write(2, gpup_id, GPU_CMD_PUSH_RDP, 0, a1, a2);
 }
-
-static void* gpu_pointer;
-static int   gpu_stride;
 
 #define GPU_ATTR_Z     (1 <<  8)
 #define GPU_ATTR_TEX   (1 <<  9)
@@ -144,8 +137,6 @@ static inline void put_word(rspq_write_t* s, uint16_t v1, uint16_t v2)
 }
 
 
-
-
 struct rsp_vertex {
 	uint16_t x, y;
 	uint16_t z, w; // w ignored
@@ -209,6 +200,9 @@ static void convert_coloured_vertices(GfxResourceID vb, int count) {
 	}
 }
 
+
+static void* gpu_pointer;
+static int   gpu_stride;
 
 static void gpuDrawArrays(uint32_t first, uint32_t count)
 {

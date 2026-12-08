@@ -1700,6 +1700,8 @@ void CrashHandler_Install(void) {
 
 #if defined CC_BUILD_ANDROID || defined CC_BUILD_LINUX
 	#include "posix/Plat_Linux.inc"
+#elif defined CC_BUILD_DARWIN
+	#include "posix/Plat_Darwin.inc"
 #elif defined CC_BUILD_SOLARIS
 	#include "posix/Plat_Solaris.inc"
 #elif defined CC_BUILD_NETBSD

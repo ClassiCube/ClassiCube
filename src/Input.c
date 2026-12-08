@@ -619,7 +619,7 @@ static CC_NOINLINE void Gamepad_Add(int i, long deviceID, const struct BindMappi
 	Input.Sources |= INPUT_SOURCE_GAMEPAD;
 }
 
-int Gamepad_Connect(long deviceID, const struct BindMapping_* defaults) {
+int Gamepad_Connect(cc_uintptr deviceID, const struct BindMapping_* defaults) {
 	int i;
 	for (i = 0; i < INPUT_MAX_GAMEPADS; i++)
 	{
@@ -632,6 +632,17 @@ int Gamepad_Connect(long deviceID, const struct BindMapping_* defaults) {
 
 	Process_Abort("Not enough controllers");
 	return 0;
+}
+
+void Gamepad_Disconnect(cc_uintptr deviceID) {
+	int i;
+	for (i = 0; i < INPUT_MAX_GAMEPADS; i++)
+	{
+		if (Gamepad_Devices[i].deviceID != deviceID) continue;
+
+		Mem_Set(&Gamepad_Devices[i], 0, sizeof(struct GamepadDevice));
+	}
+	// TODO unset INPUT_SOURCE_GAMEPAD if no gamepads left
 }
 
 

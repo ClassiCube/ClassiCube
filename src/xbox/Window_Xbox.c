@@ -145,11 +145,11 @@ static void on_device_connected(xid_dev_t* dev, int status) {
 }
 
 static void on_device_disconnected(xid_dev_t* dev, int status) {
-	// TODO properly unregister in Input.h
     for (int i = 0; i < Array_Elems(controllers); i++)
 	{
 		if (controllers[i].device == dev) controllers[i].device = NULL;
 	}
+	Gamepad_Disconnect((cc_uintptr)dev);
 }
 
 void Gamepads_PreInit(void) {
@@ -211,13 +211,13 @@ void Gamepads_Process(float delta) {
 #endif
 	for (int i = 0; i < Array_Elems(controllers); i++)
 	{
-		struct XboxController* ctrl = &controllers[i];
-		if (!ctrl->device) continue;
-		int port = Gamepad_Connect(0xB0 + i, defaults_xbox);
+		struct XboxController* c = &controllers[i];
+		if (!c->device) continue;
+		int port = Gamepad_Connect((cc_uintptr)c->device, defaults_xbox);
 	
-		HandleButtons(port, &ctrl->gp_state);
-		HandleJoystick(port, PAD_AXIS_LEFT,  ctrl->gp_state.leftStickX,  ctrl->gp_state.leftStickY,  delta);
-		HandleJoystick(port, PAD_AXIS_RIGHT, ctrl->gp_state.rightStickX, ctrl->gp_state.rightStickY, delta);
+		HandleButtons(port, &c->gp_state);
+		HandleJoystick(port, PAD_AXIS_LEFT,  c->gp_state.leftStickX,  c->gp_state.leftStickY,  delta);
+		HandleJoystick(port, PAD_AXIS_RIGHT, c->gp_state.rightStickX, c->gp_state.rightStickY, delta);
 	}
 }
 

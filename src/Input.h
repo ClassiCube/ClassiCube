@@ -230,14 +230,15 @@ struct PadAxisUpdate {
 };
 struct GamepadDevice {
 	struct InputDevice base;
-	long deviceID;
+	cc_uintptr deviceID;
 	float axisX[2], axisY[2];
 	cc_bool pressed[GAMEPAD_BTN_COUNT];
 	float holdtime[GAMEPAD_BTN_COUNT];
 	float padXAcc, padYAcc;
 };
 extern struct GamepadDevice Gamepad_Devices[INPUT_MAX_GAMEPADS];
-int Gamepad_Connect(long deviceID, const struct BindMapping_* defaults);
+int Gamepad_Connect(cc_uintptr deviceID, const struct BindMapping_* defaults);
+void Gamepad_Disconnect(cc_uintptr deviceID);
 
 
 /* Enumeration of all input bindings. */
