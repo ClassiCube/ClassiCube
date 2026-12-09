@@ -1,4 +1,4 @@
-.PHONY: clean run
+.PHONY: all clean run dist
 
 
 ifeq ($(OS),Windows_NT)
@@ -13,7 +13,7 @@ ifndef $(PLAT)
 endif
 
 
-default: $(PLAT)
+all: $(PLAT)
 
 # Shortcuts for default platform
 sdl2:

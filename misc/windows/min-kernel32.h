@@ -24,8 +24,10 @@ static void Kernel32_LoadDynamicFuncs(void) {
 	};
 
 	static const cc_string kernel32 = String_FromConst("KERNEL32.DLL");
-	void* lib;
-	DynamicLib_LoadAll(&kernel32, funcs, Array_Elems(funcs), &lib);
+	static void* kern32_lib;
+	if (kern32_lib) return;
+
+	DynamicLib_LoadAll(&kernel32, funcs, Array_Elems(funcs), &kern32_lib);
 	/* Not present on Windows NT 3.5 */
 	if (!_GetSystemTimeAsFileTime) _GetSystemTimeAsFileTime = Fallback_GetSystemTimeAsFileTime;
 }

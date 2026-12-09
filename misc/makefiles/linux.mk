@@ -19,6 +19,8 @@ include misc/makefiles/common_config.mk
 #---------------------------------------------------------------------------------
 # executable generation
 #---------------------------------------------------------------------------------
+all: $(TARGET)$(OEXT)
+
 include misc/makefiles/common_build.mk
 
 
