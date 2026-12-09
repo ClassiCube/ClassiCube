@@ -18,7 +18,7 @@ APP_AUTHOR 	:= ClassiCube team
 APP_ICON    := misc/switch/icon.jpg
 APP_VERSION	:= 1.4.0
 
-default: $(TARGET).nro
+all: $(TARGET).nro
 
 
 #---------------------------------------------------------------------------------

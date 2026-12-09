@@ -10,6 +10,8 @@ CFLAGS	:= -pipe -fno-math-errno
 #---------------------------------------------------------------------------------
 # executable generation
 #---------------------------------------------------------------------------------
+all: $(TARGET)$(OEXT)
+
 LINK    := $(CXX)
 TRACK_DEPENDENCIES = 0
 include misc/makefiles/common_build.mk

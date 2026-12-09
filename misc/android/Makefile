@@ -6,7 +6,7 @@ APK_DIR		:= $(BUILD_DIR)/apk
 SIGNED_APK	:= $(TARGET_NAME)-signed.apk
 UNSIGNED_APK:= $(TARGET_NAME)-unsigned.apk
 
-default: $(SIGNED_APK)
+all: $(SIGNED_APK)
 
 
 #---------------------------------------------------------------------------------

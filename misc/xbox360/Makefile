@@ -21,7 +21,7 @@ XEX_TITLE_ID 	:= 0x43556265
 XEX_TITLE		:= ClassiCube
 XEX_VERSION		:= 1.4.0.0
 
-default: $(TARGET).xex
+all: $(TARGET).xex
 
 
 #---------------------------------------------------------------------------------

@@ -22,7 +22,7 @@ SFO_VERSION  := 01.40
 PARAM_SFO	:= $(BUILD_DIR)/param.sfo
 EBOOT_BIN	:= eboot.bin
 
-default: $(TARGET).vpk
+all: $(TARGET).vpk
 
 
 #---------------------------------------------------------------------------------

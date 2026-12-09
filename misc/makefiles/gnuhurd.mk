@@ -8,6 +8,8 @@ LDFLAGS := -rdynamic
 LIBS    := -lX11 -lXi -lpthread -ldl -lm
 include misc/makefiles/common_config.mk
 
+all: $(TARGET)$(OEXT)
+
 
 #---------------------------------------------------------------------------------
 # executable generation

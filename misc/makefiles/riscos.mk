@@ -5,6 +5,8 @@ TARGET 		:= ClassiCube
 CFLAGS  := -fvisibility=hidden
 include misc/makefiles/common_config.mk
 
+all: $(TARGET)$(OEXT)
+
 
 #---------------------------------------------------------------------------------
 # executable generation

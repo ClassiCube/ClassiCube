@@ -7,6 +7,8 @@ CFLAGS  := -fvisibility=hidden -fno-ident
 LIBS 	:= -lGL -lnetwork -lbe -lgame -ltracker
 include misc/makefiles/common_config.mk
 
+all: $(TARGET)$(OEXT)
+
 
 #---------------------------------------------------------------------------------
 # executable generation

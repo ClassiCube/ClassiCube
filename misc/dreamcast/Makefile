@@ -13,7 +13,7 @@ SOURCE_DIRS	:= src third_party/bearssl src/dreamcast
 TARGET 		:= ClassiCube-dc
 RUN_PROGRAM	?= flycast
 
-default: $(TARGET).cdi
+all: $(TARGET).cdi
 
 
 #---------------------------------------------------------------------------------

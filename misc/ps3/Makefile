@@ -22,7 +22,7 @@ CONTENTID	:= UP0001-$(APPID)_00-0000000000000000
 ICON0		:= misc/ps3/ICON0.png
 SFOXML		:= misc/ps3/sfo.xml
 
-default: $(TARGET).gnpdrm.pkg $(TARGET).self $(TARGET).fake.self
+all: $(TARGET).gnpdrm.pkg $(TARGET).self $(TARGET).fake.self
 
 
 #---------------------------------------------------------------------------------

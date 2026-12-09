@@ -29,7 +29,7 @@ EBOOT_PSAR   := NULL
 PARAM_SFO    := $(BUILD_DIR)/param.sfo
 EBOOT_PBP    := EBOOT.PBP
 
-default: $(EBOOT_PBP)
+all: $(EBOOT_PBP)
 
 
 #---------------------------------------------------------------------------------

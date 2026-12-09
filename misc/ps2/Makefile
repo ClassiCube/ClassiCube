@@ -13,7 +13,7 @@ SOURCE_DIRS	:= src src/ps2 third_party/bearssl
 BUILD_DIR 	:= build/ps2
 RUN_PROGRAM	?= pcsx2
 
-default: $(TARGET)-min.elf
+all: $(TARGET)-min.elf
 
 
 #---------------------------------------------------------------------------------

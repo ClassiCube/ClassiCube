@@ -12,7 +12,7 @@ OBJS 	:= $(addprefix $(BUILD_DIR)/,$(OFILES))
 CFLAGS	:= -Wno-error=missing-braces -Wno-error=strict-aliasing -Wno-error=incompatible-pointer-types -DPLAT_N64
 
 
-default: $(BUILD_DIR) $(TARGET).z64
+all: $(BUILD_DIR) $(TARGET).z64
 
 clean:
 	rm -rf $(BUILD_DIR) $(TARGET).z64

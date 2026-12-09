@@ -29,7 +29,7 @@ IP_1ST_READ_SIZE		:= 0
 AUDIO_TRACKS_DIRECTORY	:= audio-tracks
 IMAGE_1ST_READ_BIN		:= A.BIN
 
-default: $(TARGET).cue
+all: $(TARGET).cue
 
 
 #---------------------------------------------------------------------------------

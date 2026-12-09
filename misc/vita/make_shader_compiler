@@ -21,7 +21,7 @@ SFO_TITLEID := 00BE00000
 PARAM_SFO	:= $(BUILD_DIR)/param.sfo
 EBOOT_BIN	:= eboot.bin
 
-default: $(TARGET).vpk
+all: $(TARGET).vpk
 
 
 #---------------------------------------------------------------------------------

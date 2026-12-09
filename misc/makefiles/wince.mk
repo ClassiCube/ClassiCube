@@ -6,9 +6,10 @@ WINCE_ARCH	?= armv4
 CFLAGS	:= -DUNICODE -D_WIN32_WCE -std=gnu99 -fno-ident
 LDFLAGS	:=
 LIBS 	:= -lcoredll -lws2
+OEXT    := .exe
 include misc/makefiles/common_config.mk
 
-default: $(TARGET).exe
+all: $(TARGET)$(OEXT)
 
 
 #-----------------------------
@@ -41,7 +42,6 @@ $(ICON_OBJ): misc/windows/CCicon.rc
 #-----------------------------
 # Executable generation
 #-----------------------------
-OEXT    := .exe
 include misc/makefiles/common_build.mk
 
 

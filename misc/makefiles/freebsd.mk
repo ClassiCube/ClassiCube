@@ -8,6 +8,8 @@ LDFLAGS := -L /usr/local/lib -rdynamic
 LIBS    := -lexecinfo -lGL -lX11 -lXi -lpthread
 include misc/makefiles/common_config.mk
 
+all: $(TARGET)$(OEXT)
+
 
 #---------------------------------------------------------------------------------
 # executable generation

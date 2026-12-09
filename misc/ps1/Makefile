@@ -15,7 +15,7 @@ SOURCE_DIRS	:= src src/ps1
 BUILD_DIR	:= build/ps1
 RUN_PROGRAM	?= duckstation
 
-default: $(TARGET).bin
+all: $(TARGET).bin
 
 
 #---------------------------------------------------------------------------------

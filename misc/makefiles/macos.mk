@@ -8,8 +8,7 @@ LDFLAGS	:= -rdynamic
 LIBS 	:= -framework Security -framework Cocoa -framework OpenGL -framework IOKit -lobjc
 include misc/makefiles/common_config.mk
 
-
-default: $(TARGET).app
+all: $(TARGET).app
 
 
 #---------------------------------------------------------------------------------

@@ -6,10 +6,15 @@ DIST_NAME	:= ClassiCube
 CFLAGS	:= -DUNICODE -fno-ident
 LDFLAGS	:= -mwindows
 LIBS 	:= -lwinmm
+OEXT    := .exe
 include misc/makefiles/common_config.mk
 
-default: $(TARGET).exe
+all: $(TARGET)$(OEXT)
 
+
+#-----------------------------
+# Tools selection
+#-----------------------------
 # tricky because windres is arch and toolchain dependent, but still try to auto guess
 WINDRES ?= $(subst gcc,windres,$(subst clang,windres,$(CC)))
 
@@ -30,7 +35,6 @@ endif
 # Executable generation
 #-----------------------------
 CC      := gcc
-OEXT    := .exe
 include misc/makefiles/common_build.mk
 
 

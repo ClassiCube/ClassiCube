@@ -13,7 +13,7 @@ SOURCE_DIRS	:= src src/gcwii third_party/bearssl
 BUILD_DIR	:= build/wii
 RUN_PROGRAM	?= dolphin
 
-default: $(TARGET).dol
+all: $(TARGET).dol
 
 
 #---------------------------------------------------------------------------------

@@ -15,12 +15,12 @@ LDFLAGS	:= -rdynamic
 LIBS 	:= -lX11 -lXi -lpthread -lGL -ldl -lm
 include misc/makefiles/common_config.mk
 
+all: $(TARGET)$(OEXT)
+
 
 #---------------------------------------------------------------------------------
 # executable generation
 #---------------------------------------------------------------------------------
-all: $(TARGET)$(OEXT)
-
 include misc/makefiles/common_build.mk
 
 

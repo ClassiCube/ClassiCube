@@ -17,6 +17,8 @@ else
 	CFLAGS		+= -DCC_BUILD_FPU_MODE=CC_FPU_MODE_MINIMAL -DCC_BUILD_TINYMEM -DCC_GFX_BACKEND=CC_GFX_BACKEND_SOFTMIN
 endif
 
+all: $(TARGET)$(OEXT)
+
 
 #------------------------------------------------
 # Compiler tools

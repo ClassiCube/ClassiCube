@@ -17,7 +17,7 @@ RUN_PROGRAM	?= xemu
 
 XBE_TITLE 	:= ClassiCube
 
-default: $(TARGET).iso
+all: $(TARGET).iso
 
 
 #---------------------------------------------------------------------------------

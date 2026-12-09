@@ -24,7 +24,7 @@ CIA_SPEC_RSF	:= misc/3ds/spec.rsf
 
 SMDH_FILE	:= $(BUILD_DIR)/$(TARGET).smdh
 
-default: $(TARGET).cia $(TARGET).3dsx
+all: $(TARGET).cia $(TARGET).3dsx
 
 
 #---------------------------------------------------------------------------------

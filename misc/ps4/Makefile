@@ -18,7 +18,7 @@ VERSION     := 1.40
 TITLE_ID    := CUBE00200
 CONTENT_ID  := IV0000-CUBE00200_00-CLASSICUBE000000
 
-default: $(TARGET).pkg
+all: $(TARGET).pkg
 
 
 #---------------------------------------------------------------------------------

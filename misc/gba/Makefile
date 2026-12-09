@@ -17,7 +17,7 @@ GAME_TITLE	:= ClassiCube
 GAME_CODE	:= 0000
 MAKER_CODE	:= 00
 
-default: $(TARGET).gba
+all: $(TARGET).gba
 
 
 #---------------------------------------------------------------------------------

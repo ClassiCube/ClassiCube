@@ -22,7 +22,7 @@ WUHB_OPTIONS := \
 #WUHB_OPTIONS += --tv-image=misc/wiiu/tv_splash.png
 #WUHB_OPTIONS += --drc-image=misc/wiiu/drc_splash.png
 
-default: $(TARGET).wuhb
+all: $(TARGET).wuhb
 
 
 #---------------------------------------------------------------------------------

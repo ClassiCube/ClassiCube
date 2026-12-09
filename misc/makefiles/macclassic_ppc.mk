@@ -9,6 +9,8 @@ OEXT    	:= .elf
 RELEASE		:= 1
 include misc/makefiles/common_config.mk
 
+all: $(TARGET)$(OEXT)
+
 
 #------------------------------------------------
 # Compiler tools
