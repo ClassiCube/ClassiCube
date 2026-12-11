@@ -45,12 +45,12 @@ jobs:
           COMMON_CFLAGS="-m32 -fno-stack-protector -fno-pie -fcf-protection=none -U_FORTIFY_SOURCE -DFORCE_OLD_CLOCKGETTIME_X86 $LATEST_FLAG"
           COMMON_LDFLAGS="-m32 -s -no-pie -L ./lib -Wl,--unresolved-symbols=ignore-in-shared-libs"
 
-          make linux dist RELEASE=1 TARGET=cc-nix32-gl1 \
+          make release dist PLAT=linux TARGET=cc-nix32-gl1 \
                 EXTRA_CFLAGS="$COMMON_CFLAGS" \
                 EXTRA_LDFLAGS="$COMMON_LDFLAGS"
 
-          make linux clean
-          make linux RELEASE=1 TARGET=cc-nix32-gl2 \
+          make clean PLAT=linux
+          make release PLAT=linux TARGET=cc-nix32-gl2 \
                 EXTRA_CFLAGS="$COMMON_CFLAGS -DCC_GFX_BACKEND=CC_GFX_BACKEND_GL2" \
                 EXTRA_LDFLAGS="$COMMON_LDFLAGS"
 
@@ -115,12 +115,12 @@ jobs:
           COMMON_CFLAGS="-m64 -fno-stack-protector -fno-pie -fcf-protection=none -U_FORTIFY_SOURCE $LATEST_FLAG"
           COMMON_LDFLAGS="-m64 -s -no-pie -L ./lib -Wl,--unresolved-symbols=ignore-in-shared-libs"
 
-          make linux dist RELEASE=1 TARGET=cc-nix64-gl1 \
+          make release dist PLAT=linux TARGET=cc-nix64-gl1 \
                 EXTRA_CFLAGS="$COMMON_CFLAGS" \
                 EXTRA_LDFLAGS="$COMMON_LDFLAGS"
 
-          make linux clean
-          make linux RELEASE=1 TARGET=cc-nix64-gl2 \
+          make clean PLAT=linux
+          make release dist PLAT=linux TARGET=cc-nix64-gl2 \
                 EXTRA_CFLAGS="$COMMON_CFLAGS -DCC_GFX_BACKEND=CC_GFX_BACKEND_GL2" \
                 EXTRA_LDFLAGS="$COMMON_LDFLAGS"
           #gcc ${{ env.SRCS }} ${{ env.FLAGS }} ${{ env.NIX64_FLAGS }} $LATEST_FLAG -DCC_GFX_BACKEND=CC_GFX_BACKEND_GL2 -DCC_WIN_BACKEND=CC_WIN_BACKEND_SDL2 -o cc-sdl64-gl2 -lSDL2  ${{ env.LIBS }}

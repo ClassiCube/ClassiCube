@@ -41,7 +41,7 @@ jobs:
           COMMON_CFLAGS="-fno-stack-protector -fno-pie -fcf-protection=none $LATEST_FLAG"
           COMMON_LDFLAGS="-s -L freebsd64/lib"
 
-          make freebsd dist RELEASE=1 TARGET=cc-fbsd64-gl1 CC=x86_64-freebsd11-clang \
+          make release dist PLAT=freebsd TARGET=cc-fbsd64-gl1 CC=x86_64-freebsd11-clang \
                 EXTRA_CFLAGS="$COMMON_CFLAGS" \
                 EXTRA_LDFLAGS="$COMMON_LDFLAGS"
 
@@ -54,7 +54,7 @@ jobs:
           COMMON_CFLAGS="-fno-stack-protector -fno-pie -fcf-protection=none $LATEST_FLAG"
           COMMON_LDFLAGS="-s -L freebsd32/lib"
 
-          make freebsd dist RELEASE=1 TARGET=cc-fbsd32-gl1 CC=i386-freebsd11-clang \
+          make release dist PLAT=freebsd TARGET=cc-fbsd32-gl1 CC=i386-freebsd11-clang \
                 EXTRA_CFLAGS="$COMMON_CFLAGS" \
                 EXTRA_LDFLAGS="$COMMON_LDFLAGS"
           

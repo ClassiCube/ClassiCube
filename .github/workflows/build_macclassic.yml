@@ -23,9 +23,9 @@ jobs:
         shell: bash
         run: |
           LATEST_FLAG=-DCC_COMMIT_SHA=\\\"${GITHUB_SHA::9}\\\"
-          make macclassic_ppc EXTRA_CFLAGS="$LATEST_FLAG" RETRO68=/Retro68-build/toolchain
-          make macclassic_68k EXTRA_CFLAGS="$LATEST_FLAG" RETRO68=/Retro68-build/toolchain
-          make macclassic_68k EXTRA_CFLAGS="$LATEST_FLAG" RETRO68=/Retro68-build/toolchain ARCH_68040=1
+          make PLAT=macclassic_ppc EXTRA_CFLAGS="$LATEST_FLAG" RETRO68=/Retro68-build/toolchain
+          make PLAT=macclassic_68k EXTRA_CFLAGS="$LATEST_FLAG" RETRO68=/Retro68-build/toolchain
+          make PLAT=macclassic_68k EXTRA_CFLAGS="$LATEST_FLAG" RETRO68=/Retro68-build/toolchain ARCH_68040=1
 
 
       - uses: ./.github/actions/upload_build

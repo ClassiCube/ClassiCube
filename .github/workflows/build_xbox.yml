@@ -28,7 +28,7 @@ jobs:
           eval $(/usr/src/nxdk/bin/activate -s)
 
           LATEST_FLAG=-DCC_COMMIT_SHA=\\\"$GITHUB_SHA\\\"
-          make xbox EXTRA_CFLAGS="$LATEST_FLAG"
+          make PLAT=xbox EXTRA_CFLAGS="$LATEST_FLAG"
           
           
       - uses: ./.github/actions/upload_build

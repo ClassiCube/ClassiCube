@@ -23,7 +23,7 @@ jobs:
         shell: bash
         run: |
           LATEST_FLAG=-DCC_COMMIT_SHA=\\\"${GITHUB_SHA::9}\\\"
-          make 3ds EXTRA_CFLAGS="$LATEST_FLAG"
+          make PLAT=3ds EXTRA_CFLAGS="$LATEST_FLAG"
           
           
       - uses: ./.github/actions/upload_build

@@ -26,17 +26,17 @@ jobs:
           COMMON_CFLAGS="-fno-stack-protector $LATEST_FLAG"
           COMMON_LDFLAGS="-s"
 
-          make darwin dist RELEASE=1 TARGET=cc-mac64-gl1-x64 \
+          make release dist PLAT=darwin TARGET=cc-mac64-gl1-x64 \
                 EXTRA_CFLAGS="$COMMON_CFLAGS -arch x86_64 -mmacosx-version-min=10.5" \
                 EXTRA_LDFLAGS="$COMMON_LDFLAGS -arch x86_64 -mmacosx-version-min=10.5"
 
-          make darwin clean
-          make darwin RELEASE=1 TARGET=cc-mac64-gl2-x64 \
+          make clean PLAT=darwin
+          make release PLAT=darwin TARGET=cc-mac64-gl2-x64 \
                 EXTRA_CFLAGS="$COMMON_CFLAGS -arch x86_64 -mmacosx-version-min=10.5 -DCC_GFX_BACKEND=CC_GFX_BACKEND_GL2" \
                 EXTRA_LDFLAGS="$COMMON_LDFLAGS -arch x86_64 -mmacosx-version-min=10.5"
 
-          make darwin clean
-          make darwin RELEASE=1 TARGET=cc-mac64-gl2-arm64 \
+          make clean PLAT=darwin
+          make release PLAT=darwin TARGET=cc-mac64-gl2-arm64 \
                 EXTRA_CFLAGS="$COMMON_CFLAGS -arch arm64 -DCC_GFX_BACKEND=CC_GFX_BACKEND_GL2" \
                 EXTRA_LDFLAGS="$COMMON_LDFLAGS -arch arm64"
           # https://wiki.freepascal.org/Code_Signing_for_macOS#Ad_hoc_signing

@@ -28,7 +28,7 @@ jobs:
           COMMON_CFLAGS="-fno-stack-protector $LATEST_FLAG"
           COMMON_LDFLAGS="-s"
 
-          make haiku dist RELEASE=1 TARGET=cc-haiku64 CC=x86_64-unknown-haiku-gcc CXX=x86_64-unknown-haiku-g++ \
+          make release dist PLAT=haiku TARGET=cc-haiku64 CC=x86_64-unknown-haiku-gcc CXX=x86_64-unknown-haiku-g++ \
                 EXTRA_CFLAGS="$COMMON_CFLAGS" \
                 EXTRA_LDFLAGS="$COMMON_LDFLAGS"
           

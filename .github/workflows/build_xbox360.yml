@@ -27,7 +27,7 @@ jobs:
           export XSDK_SDK=/usr/local/xsdk
 
           LATEST_FLAG=-DCC_COMMIT_SHA=\\\"${GITHUB_SHA::9}\\\"
-          make xbox360 EXTRA_CFLAGS="$LATEST_FLAG"
+          make PLAT=xbox360 EXTRA_CFLAGS="$LATEST_FLAG"
           
           
       - uses: ./.github/actions/upload_build

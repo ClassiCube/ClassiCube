@@ -36,7 +36,7 @@ jobs:
           COMMON_CFLAGS="-I rpi_files/include -fno-stack-protector $LATEST_FLAG"
           COMMON_LDFLAGS="-s -L rpi_files/lib -Wl,--unresolved-symbols=ignore-in-shared-libs"
 
-          make rpi dist RELEASE=1 TARGET=cc-rpi32 \
+          make release dist PLAT=rpi TARGET=cc-rpi32 \
                 EXTRA_CFLAGS="$COMMON_CFLAGS" \
                 EXTRA_LDFLAGS="$COMMON_LDFLAGS"
           
@@ -90,7 +90,7 @@ jobs:
           COMMON_CFLAGS="-I rpi_files/include -fno-stack-protector $LATEST_FLAG"
           COMMON_LDFLAGS="-s -L rpi_files/lib -Wl,--unresolved-symbols=ignore-in-shared-libs"
 
-          make rpi dist RELEASE=1 TARGET=cc-rpi64 \
+          make release dist PLAT=rpi TARGET=cc-rpi64 \
                 EXTRA_CFLAGS="$COMMON_CFLAGS" \
                 EXTRA_LDFLAGS="$COMMON_LDFLAGS"
           

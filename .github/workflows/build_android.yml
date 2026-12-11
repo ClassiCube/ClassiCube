@@ -41,7 +41,7 @@ jobs:
 
           echo -n "${{ secrets.ANDROID_SIGNING_KEY_BASE64 }}" | base64 --decode > debug.keystore
 
-          make android EXTRA_CFLAGS="$COMMON_CFLAGS"
+          make PLAT=android EXTRA_CFLAGS="$COMMON_CFLAGS"
           
            
       - uses: ./.github/actions/upload_build

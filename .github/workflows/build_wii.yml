@@ -23,7 +23,7 @@ jobs:
         shell: bash
         run: |
           LATEST_FLAG=-DCC_COMMIT_SHA=\\\"${GITHUB_SHA::9}\\\"
-          make wii EXTRA_CFLAGS="$LATEST_FLAG"
+          make PLAT=wii EXTRA_CFLAGS="$LATEST_FLAG"
           
       - name: Create Wii homebrew
         run: |

@@ -9,7 +9,7 @@ OEXT    	:= .elf
 RELEASE		:= 1
 include misc/makefiles/common_config.mk
 
-all: $(TARGET)$(OEXT)
+all: $(TARGET).dsk
 
 
 #------------------------------------------------
@@ -30,17 +30,17 @@ REZFLAGS=-I$(PREFIX)/RIncludes
 #---------------------------------------------------------------------------------
 # executable generation
 #---------------------------------------------------------------------------------
+include misc/makefiles/common_build.mk
+
+$(TARGET).pef: $(TARGET).elf
+	$(MakePEF) $(TARGET).elf -o $(TARGET).pef
+
 $(TARGET).bin $(TARGET).APPL $(TARGET).dsk: $(TARGET).pef
 	$(REZ) $(REZFLAGS) \
 		"misc/macclassic/ppcAPPL.r" \
 		-t "APPL" -c "????" \
 		--data $(TARGET).pef \
 		-o $(TARGET).bin --cc $(TARGET).APPL --cc $(TARGET).dsk
-
-$(TARGET).pef: $(TARGET).elf
-	$(MakePEF) $(TARGET).elf -o $(TARGET).pef
-
-include misc/makefiles/common_build.mk
 
 
 #---------------------------------------------------------------------------------

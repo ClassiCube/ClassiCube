@@ -26,7 +26,7 @@ jobs:
 
       - name: Compile iOS build
         run: |
-          make ios
+          make PLAT=ios
 
 #      - name: Compile iOS simulator build
 #        run: |

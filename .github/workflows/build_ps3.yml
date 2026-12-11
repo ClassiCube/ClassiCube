@@ -33,7 +33,7 @@ jobs:
           export PATH=$PATH:$PS3DEV/ppu/bin
 
           LATEST_FLAG=-DCC_COMMIT_SHA=\\\"${GITHUB_SHA::9}\\\"
-          make ps3 EXTRA_CFLAGS="$LATEST_FLAG"
+          make PLAT=ps3 EXTRA_CFLAGS="$LATEST_FLAG"
 
 
       - uses: ./.github/actions/upload_build

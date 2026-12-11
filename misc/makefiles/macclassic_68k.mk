@@ -17,7 +17,7 @@ else
 	CFLAGS		+= -DCC_BUILD_FPU_MODE=CC_FPU_MODE_MINIMAL -DCC_BUILD_TINYMEM -DCC_GFX_BACKEND=CC_GFX_BACKEND_SOFTMIN
 endif
 
-all: $(TARGET)$(OEXT)
+all: $(TARGET).dsk
 
 
 #------------------------------------------------
@@ -37,14 +37,14 @@ REZFLAGS=-I$(PREFIX)/RIncludes
 #---------------------------------------------------------------------------------
 # executable generation
 #---------------------------------------------------------------------------------
+include misc/makefiles/common_build.mk
+
 $(TARGET).bin $(TARGET).APPL $(TARGET).dsk: $(TARGET).code.bin
 	$(REZ) $(REZFLAGS) \
 		--copy "$(TARGET).code.bin" \
 		"misc/macclassic/68APPL.r" \
 		-t "APPL" -c "????" \
 		-o $(TARGET).bin --cc $(TARGET).APPL --cc $(TARGET).dsk
-
-include misc/makefiles/common_build.mk
 
 
 #---------------------------------------------------------------------------------

@@ -1,31 +1,19 @@
 .PHONY: all clean run dist
 
 
+###########################################################
+# Host operating system detection
+###########################################################
 ifeq ($(OS),Windows_NT)
     HOST := windows
 else
     HOST := $(shell uname -s | tr '[:upper:]' '[:lower:]')
 endif
 
-# If target platform isn't specified, default to current OS
-ifndef $(PLAT)
-    PLAT := $(HOST)
-endif
 
-
-all: $(PLAT)
-
-# Shortcuts for default platform
-sdl2:
-	$(MAKE) $(PLAT) BUILD_SDL2=1
-sdl3:
-	$(MAKE) $(PLAT) BUILD_SDL3=1
-terminal:
-	$(MAKE) $(PLAT) BUILD_TERMINAL=1
-release:
-	$(MAKE) $(PLAT) RELEASE=1
-
-
+###########################################################
+# Automatic job parallelism (e.g. compilation)
+###########################################################
 ifeq ($(HOST),linux)
     JOBS := $(shell nproc)
 else ifeq ($(HOST),darwin)
@@ -33,158 +21,166 @@ else ifeq ($(HOST),darwin)
 else ifeq ($(HOST),windows)
     JOBS := $(NUMBER_OF_PROCESSORS)
 endif
-# default to 1 job across all cores
-# (if -j is provided without an argument, make tries building EVERYTHING all at once)
-ifeq ($(strip $(JOBS)),)
-    JOBS := 1
+# (NOTE: if -j is provided without an argument, make tries building EVERYTHING all at once)
+ifneq ($(strip $(JOBS)),)
+MAKEFLAGS += -j $(JOBS)
 endif
 
 
-# Build for the specified platform
-#   "$(filter-out $@, $(MAKECMDGOALS))" is used to get all goals except the current one
-# that way, e.g. "make freebsd clean" invokes freebsd makefile with 'clean' goal
-define make_platform
-	$(MAKE) -f $(1) $(filter-out $@,$(MAKECMDGOALS)) -j $(JOBS)
-endef
+###########################################################
+# Default recipe
+###########################################################
+default: all
 
-web:
-	$(call make_platform,misc/makefiles/web.mk)
-weblegacy:
-	$(call make_platform,misc/makefiles/weblegacy.mk)
-linux:
-	$(call make_platform,misc/makefiles/linux.mk)
-windows:
-	$(call make_platform,misc/makefiles/windows.mk)
-sunos:
-	$(call make_platform,misc/makefiles/solaris.mk)
-hp-ux:
-	$(call make_platform,misc/makefiles/hpux.mk)
-darwin:
-	$(call make_platform,misc/makefiles/macos.mk)
-freebsd:
-	$(call make_platform,misc/makefiles/freebsd.mk)
-openbsd:
-	$(call make_platform,misc/makefiles/openbsd.mk)
-netbsd:
-	$(call make_platform,misc/makefiles/netbsd.mk)
-dragonfly:
-	$(call make_platform,misc/makefiles/flybsd.mk)
-haiku:
-	$(call make_platform,misc/makefiles/haiku.mk)
-beos:
-	$(call make_platform,misc/makefiles/beos.mk)
-serenityos:
-	$(call make_platform,misc/makefiles/serenityos.mk) 
-irix:
-	$(call make_platform,misc/makefiles/irix.mk)   
-riscos:
-	$(call make_platform,misc/makefiles/riscos.mk)   
-gnu:
-	$(call make_platform,misc/makefiles/gnuhurd.mk)
+
+###########################################################
+# Special recipes (e.g. 'make sdl2 release PLAT=windows')
+###########################################################
+$(info 'Running makefile..')
+ifneq (,$(findstring sdl2,$(MAKECMDGOALS)))
+	BUILD_SDL2 := 1
+endif
+
+ifneq (,$(findstring sdl3,$(MAKECMDGOALS)))
+	BUILD_SDL3 := 1
+endif
+
+ifneq (,$(findstring terminal,$(MAKECMDGOALS)))
+	BUILD_TERMINAL := 1
+endif
+
+ifneq (,$(findstring release,$(MAKECMDGOALS)))
+	RELEASE := 1
+endif
+
+sdl2: all
+sdl3: all
+terminal: all
+release: all
+
+
+###########################################################
+# Actual platform makefile inclusion
+###########################################################
+# If target platform isn't specified, default to current OS
+ifndef $(PLAT)
+    PLAT := $(HOST)
+endif
+
+ifeq ($(PLAT),web)
+	include misc/makefiles/web.mk
+else ifeq ($(PLAT),weblegacy)
+	include misc/makefiles/weblegacy.mk
+
+else ifeq ($(PLAT),windows)
+	include misc/makefiles/windows.mk
+else ifeq ($(PLAT),darwin)
+	include misc/makefiles/macos.mk
+else ifeq ($(PLAT),linux)
+	include misc/makefiles/linux.mk
+
+else ifeq ($(PLAT),sunos)
+	include misc/makefiles/solaris.mk
+else ifeq ($(PLAT),hp-ux)
+	include misc/makefiles/hpux.mk
+else ifeq ($(PLAT),freebsd)
+	include misc/makefiles/freebsd.mk
+else ifeq ($(PLAT),openbsd)
+	include misc/makefiles/openbsd.mk
+else ifeq ($(PLAT),netbsd)
+	include misc/makefiles/netbsd.mk
+else ifeq ($(PLAT),dragonfly)
+	include misc/makefiles/flybsd.mk
+
+else ifeq ($(PLAT),haiku)
+	include misc/makefiles/haiku.mk
+else ifeq ($(PLAT),beos)
+	include misc/makefiles/beos.mk
+else ifeq ($(PLAT),serenityos)
+	include misc/makefiles/serenityos.mk 
+else ifeq ($(PLAT),irix)
+	include misc/makefiles/irix.mk   
+else ifeq ($(PLAT),riscos)
+	include misc/makefiles/riscos.mk   
+else ifeq ($(PLAT),gnu)
+	include misc/makefiles/gnuhurd.mk
 
 # Mobile systems
-ios:
-	$(call make_platform,misc/ios/Makefile)
-android:
-	$(call make_platform,misc/android/Makefile)
+else ifeq ($(PLAT),ios)
+	include misc/ios/Makefile
+else ifeq ($(PLAT),android)
+	include misc/android/Makefile
 
 # Embedded systems
-wince:
-	$(call make_platform,misc/makefiles/wince.mk)
-rpi:
-	$(call make_platform,misc/makefiles/rpi.mk)
+else ifeq ($(PLAT),wince)
+	include misc/makefiles/wince.mk
+else ifeq ($(PLAT),rpi)
+	include misc/makefiles/rpi.mk
 
 # SEGA consoles
-32x:
-	$(call make_platform,misc/32x/Makefile)
-saturn:
-	$(call make_platform,misc/saturn/Makefile)
-dreamcast:
-	$(call make_platform,misc/dreamcast/Makefile)
+else ifeq ($(PLAT),32x)
+	include misc/32x/Makefile
+else ifeq ($(PLAT),saturn)
+	include misc/saturn/Makefile
+else ifeq ($(PLAT),dreamcast)
+	include misc/dreamcast/Makefile
 
 # Sony consoles
-psp:
-	$(call make_platform,misc/psp/Makefile)
-vita:
-	$(call make_platform,misc/vita/Makefile)
-ps1:
-	$(call make_platform,misc/ps1/Makefile)
-ps2:
-	$(call make_platform,misc/ps2/Makefile)
-ps3:
-	$(call make_platform,misc/ps3/Makefile)
-ps4:
-	$(call make_platform,misc/ps4/Makefile)
+else ifeq ($(PLAT),psp)
+	include misc/psp/Makefile
+else ifeq ($(PLAT),vita)
+	include misc/vita/Makefile
+else ifeq ($(PLAT),ps1)
+	include misc/ps1/Makefile
+else ifeq ($(PLAT),ps2)
+	include misc/ps2/Makefile
+else ifeq ($(PLAT),ps3)
+	include misc/ps3/Makefile
+else ifeq ($(PLAT),ps4)
+	include misc/ps4/Makefile
 
 # Microsoft consoles
-xbox:
-	$(call make_platform,misc/xbox/Makefile)
-xbox360:
-	$(call make_platform,misc/xbox360/Makefile)
+else ifeq ($(PLAT),xbox)
+	include misc/xbox/Makefile
+else ifeq ($(PLAT),xbox360)
+	include misc/xbox360/Makefile
 
 # Nintendo consoles
-n64:
-	$(call make_platform,misc/n64/Makefile)
-gba:
-	$(call make_platform,misc/gba/Makefile)
-ds:
-	$(call make_platform,misc/nds/Makefile)
-3ds:
-	$(call make_platform,misc/3ds/Makefile)
-gamecube:
-	$(call make_platform,misc/gc/Makefile)
-wii:
-	$(call make_platform,misc/wii/Makefile)
-wiiu:
-	$(call make_platform,misc/wiiu/Makefile)
-switch:
-	$(call make_platform,misc/switch/Makefile)
+else ifeq ($(PLAT),n64)
+	include misc/n64/Makefile
+else ifeq ($(PLAT),gba)
+	include misc/gba/Makefile
+else ifeq ($(PLAT),ds)
+	include misc/nds/Makefile
+else ifeq ($(PLAT),3ds)
+	include misc/3ds/Makefile
+else ifeq ($(PLAT),gamecube)
+	include misc/gc/Makefile
+else ifeq ($(PLAT),wii)
+	include misc/wii/Makefile
+else ifeq ($(PLAT),wiiu)
+	include misc/wiiu/Makefile
+else ifeq ($(PLAT),switch)
+	include misc/switch/Makefile
 
 # Other systems
-os/2:
-	$(call make_platform,misc/makefiles/os2.mk)
-dos:
-	$(call make_platform,misc/makefiles/msdos.mk)
-macclassic_68k:
-	$(call make_platform,misc/makefiles/macclassic_68k.mk)
-macclassic_ppc:
-	$(call make_platform,misc/makefiles/macclassic_ppc.mk)
-amiga_gcc:
-	$(call make_platform,misc/amiga/Makefile_68k)
-amiga:
-	$(call make_platform,misc/amiga/Makefile)
-atari_st:
-	$(call make_platform,misc/atari_st/Makefile)
+else ifeq ($(PLAT),os/2)
+	include misc/makefiles/os2.mk
+else ifeq ($(PLAT),dos)
+	include misc/makefiles/msdos.mk
+else ifeq ($(PLAT),macclassic_68k)
+	include misc/makefiles/macclassic_68k.mk
+else ifeq ($(PLAT),macclassic_ppc)
+	include misc/makefiles/macclassic_ppc.mk
+else ifeq ($(PLAT),amiga_gcc)
+	include misc/amiga/Makefile_68k)
+else ifeq ($(PLAT),amiga)
+	include misc/amiga/Makefile
+else ifeq ($(PLAT),atari_st)
+	include misc/atari_st/Makefile
 
-
-###########################################################
-# Global shared/common makefile rules
-###########################################################
-# Cleans up built files (except when clean goal is from e.g 'make freebsd clean')
-ifeq ($(MAKECMDGOALS),clean)
-clean:
-	$(MAKE) $(PLAT) clean
+# unsupported platform..
 else
-clean:
-	@echo "NOTE: Skipping 'clean' due to not being the only goal (all goals: $(MAKECMDGOALS))"
+$(error Unknown platform '$(PLAT)')
 endif
-
-# Compiles for platform and then runs it
-ifeq ($(MAKECMDGOALS),run)
-run:
-	$(MAKE) $(PLAT) run
-else
-run:
-	@echo "NOTE: Skipping 'run' due to not being the only goal (all goals: $(MAKECMDGOALS))"
-endif
-
-# Compiles for platform and then produces a distributable version
-ifeq ($(MAKECMDGOALS),dist)
-dist:
-	$(MAKE) $(PLAT) dist
-else
-dist:
-	@echo "NOTE: Skipping 'dist' due to not being the only goal (all goals: $(MAKECMDGOALS))"
-endif
-
 
