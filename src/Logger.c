@@ -54,56 +54,57 @@ Logger_DoWarn Logger_WarnFunc  = Logger_DialogWarn;
 
 /* Returns a description for some ClassiCube specific error codes */
 static const char* GetCCErrorDesc(cc_result res) {
+	const char* ret = NULL;
 	switch (res) {
-	case ERR_END_OF_STREAM:    return "End of stream";
-	case ERR_NOT_SUPPORTED:    return "Operation not supported";
-	case ERR_INVALID_ARGUMENT: return "Invalid argument";
-	case ERR_OUT_OF_MEMORY:    return "Out of memory";
+	case ERR_END_OF_STREAM:    ret = "End of stream"; break;
+	case ERR_NOT_SUPPORTED:    ret = "Operation not supported"; break;
+	case ERR_INVALID_ARGUMENT: ret = "Invalid argument"; break;
+	case ERR_OUT_OF_MEMORY:    ret = "Out of memory"; break;
 
-	case OGG_ERR_INVALID_SIG:  return "Only OGG music files supported";
-	case OGG_ERR_VERSION:      return "Invalid OGG format version";
-	case AUDIO_ERR_MP3_SIG:    return "MP3 audio files are not supported";
+	case OGG_ERR_INVALID_SIG:  ret = "Only OGG music files supported"; break;
+	case OGG_ERR_VERSION:      ret = "Invalid OGG format version"; break;
+	case AUDIO_ERR_MP3_SIG:    ret = "MP3 audio files are not supported"; break;
 
-	case WAV_ERR_STREAM_HDR:  return "Only WAV sound files supported";
-	case WAV_ERR_STREAM_TYPE: return "Invalid WAV type";
-	case WAV_ERR_DATA_TYPE:   return "Unsupported WAV audio format";
+	case WAV_ERR_STREAM_HDR:  ret = "Only WAV sound files supported"; break;
+	case WAV_ERR_STREAM_TYPE: ret = "Invalid WAV type"; break;
+	case WAV_ERR_DATA_TYPE:   ret = "Unsupported WAV audio format"; break;
 
-	case ZIP_ERR_TOO_MANY_ENTRIES: return "Cannot load .zip files with over 1024 entries";
+	case ZIP_ERR_TOO_MANY_ENTRIES: ret = "Cannot load .zip files with over 1024 entries"; break;
 
-	case PNG_ERR_INVALID_SIG:      return "Only PNG images supported";
-	case PNG_ERR_INVALID_HDR_SIZE: return "Invalid PNG header size";
-	case PNG_ERR_TOO_WIDE:         return "Image too wide (>32768 pixels)";
-	case PNG_ERR_TOO_TALL:         return "Image too tall (>32768 pixels)";
-	case PNG_ERR_INTERLACED:       return "Interlaced PNGs unsupported";
-	case PNG_ERR_REACHED_IEND:     return "Incomplete PNG image data";
-	case PNG_ERR_NO_DATA:          return "No pixels in image";
-	case PNG_ERR_INVALID_SCANLINE: return "Invalid PNG scanline type";
-	case PNG_ERR_16BITSAMPLES:     return "16 bps PNGs unsupported";
-	case PNG_ERR_TOO_SMALL:        return "Image <= 0 pixels in size";
-	case PNG_ERR_MULTI_HDRS:       return "Image has more than one header";
+	case PNG_ERR_INVALID_SIG:      ret = "Only PNG images supported"; break;
+	case PNG_ERR_INVALID_HDR_SIZE: ret = "Invalid PNG header size"; break;
+	case PNG_ERR_TOO_WIDE:         ret = "Image too wide (>32768 pixels)"; break;
+	case PNG_ERR_TOO_TALL:         ret = "Image too tall (>32768 pixels)"; break;
+	case PNG_ERR_INTERLACED:       ret = "Interlaced PNGs unsupported"; break;
+	case PNG_ERR_REACHED_IEND:     ret = "Incomplete PNG image data"; break;
+	case PNG_ERR_NO_DATA:          ret = "No pixels in image"; break;
+	case PNG_ERR_INVALID_SCANLINE: ret = "Invalid PNG scanline type"; break;
+	case PNG_ERR_16BITSAMPLES:     ret = "16 bps PNGs unsupported"; break;
+	case PNG_ERR_TOO_SMALL:        ret = "Image <= 0 pixels in size"; break;
+	case PNG_ERR_MULTI_HDRS:       ret = "Image has more than one header"; break;
 
-	case NBT_ERR_UNKNOWN:   return "Unknown NBT tag type";
-	case CW_ERR_ROOT_TAG:   return "Invalid root NBT tag";
-	case CW_ERR_STRING_LEN: return "NBT string too long";
+	case NBT_ERR_UNKNOWN:   ret = "Unknown NBT tag type"; break;
+	case CW_ERR_ROOT_TAG:   ret = "Invalid root NBT tag"; break;
+	case CW_ERR_STRING_LEN: ret = "NBT string too long"; break;
 
-	case ERR_DOWNLOAD_INVALID: return "Website denied download or doesn't exist";
-	case ERR_NO_AUDIO_OUTPUT:  return "No audio output devices plugged in";
-	case ERR_INVALID_DATA_URL: return "Cannot download from invalid URL";
-	case ERR_INVALID_OPEN_URL: return "Cannot navigate to invalid URL";
+	case ERR_DOWNLOAD_INVALID: ret = "Website denied download or doesn't exist"; break;
+	case ERR_NO_AUDIO_OUTPUT:  ret = "No audio output devices plugged in"; break;
+	case ERR_INVALID_DATA_URL: ret = "Cannot download from invalid URL"; break;
+	case ERR_INVALID_OPEN_URL: ret = "Cannot navigate to invalid URL"; break;
 
-	case NBT_ERR_EXPECTED_I8:  return "Expected Int8 NBT tag";
-	case NBT_ERR_EXPECTED_I16: return "Expected Int16 NBT tag";
-	case NBT_ERR_EXPECTED_I32: return "Expected Int32 NBT tag";
-	case NBT_ERR_EXPECTED_F32: return "Expected Float32 NBT tag";
-	case NBT_ERR_EXPECTED_STR: return "Expected String NBT tag";
-	case NBT_ERR_EXPECTED_ARR: return "Expected ByteArray NBT tag";
-	case NBT_ERR_ARR_TOO_SMALL:return "ByteArray NBT tag too small";
+	case NBT_ERR_EXPECTED_I8:  ret = "Expected Int8 NBT tag"; break;
+	case NBT_ERR_EXPECTED_I16: ret = "Expected Int16 NBT tag"; break;
+	case NBT_ERR_EXPECTED_I32: ret = "Expected Int32 NBT tag"; break;
+	case NBT_ERR_EXPECTED_F32: ret = "Expected Float32 NBT tag"; break;
+	case NBT_ERR_EXPECTED_STR: ret = "Expected String NBT tag"; break;
+	case NBT_ERR_EXPECTED_ARR: ret = "Expected ByteArray NBT tag"; break;
+	case NBT_ERR_ARR_TOO_SMALL:ret = "ByteArray NBT tag too small"; break;
 
-	case HTTP_ERR_NO_SSL:       return "HTTPS URLs are not currently supported";
-	case SOCK_ERR_UNKNOWN_HOST: return "Host could not be resolved to an IP address";
-	case ERR_NO_NETWORKING:     return "No working network access";
+	case HTTP_ERR_NO_SSL:       ret = "HTTPS URLs are not currently supported"; break;
+	case SOCK_ERR_UNKNOWN_HOST: ret = "Host could not be resolved to an IP address"; break;
+	case ERR_NO_NETWORKING:     ret = "No working network access"; break;
 	}
-	return NULL;
+	return ret;
 }
 
 /* Appends more detailed information about an error if possible */
