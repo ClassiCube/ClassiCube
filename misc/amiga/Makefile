@@ -24,6 +24,8 @@ ASFLAGS := -Fvobj -m68000 -no-fpu
 LDFLAGS := -final
 LIBS  	:= -lamiga -lmsoft
 
+all: $(TARGET)$(OEXT)
+
 
 #---------------------------------------------------------------------------------
 # executable generation

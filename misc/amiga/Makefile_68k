@@ -6,16 +6,18 @@ CC			:= m68k-amigaos-gcc
 CFLAGS		:= -DPLAT_AMIGA -DCC_BUILD_FPU_MODE=CC_FPU_MODE_MINIMAL
 LDFLAGS		:=
 LIBS		:=
+OEXT    	:= .exe
 
 # performance too slow if not in release mode
 RELEASE		:= 1
 include misc/makefiles/common_config.mk
 
+all: $(TARGET)$(OEXT)
+
 
 #---------------------------------------------------------------------------------
 # executable generation
 #---------------------------------------------------------------------------------
-OEXT    	:= .exe
 include misc/makefiles/common_build.mk
 
 

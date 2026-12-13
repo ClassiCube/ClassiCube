@@ -122,8 +122,8 @@ Assuming that you used the installer from https://sourceforge.net/projects/mingw
 2. Use either *Run Terminal* from Start Menu or run *mingw-w64.bat* in the installation folder
 3. Navigate to the directory with ClassiCube's source code
 4. Run either:
-    * `make windows` - produces a simple non-optimised executable, easier to debug
-    * `make windows RELEASE=1` - produces an optimised executable, harder to debug
+    * `make PLAT=windows` - produces a simple non-optimised executable, easier to debug
+    * `make PLAT=windows release` - produces an optimised executable, harder to debug
 
 ##### Using MinGW
 Assuming that you used the installer from https://osdn.net/projects/mingw/ :
@@ -131,8 +131,8 @@ Assuming that you used the installer from https://osdn.net/projects/mingw/ :
 2. Run *msys.bat* in the *C:\MinGW\msys\1.0* folder.
 3. Navigate to the directory with ClassiCube's source code
 4. Run either:
-    * `make windows` - produces a simple non-optimised executable, easier to debug
-    * `make windows RELEASE=1` - produces an optimised executable, harder to debug
+    * `make PLAT=windows` - produces a simple non-optimised executable, easier to debug
+    * `make PLAT=windows release` - produces an optimised executable, harder to debug
 
 ##### Using TCC (Tiny C Compiler)
 Setting up TCC:
@@ -161,27 +161,27 @@ Compiling with Watcom:
 1. Install X11, XInput2, and OpenGL development libraries if necessary. <br>
 For Ubuntu, these are the `libx11-dev`, `libxi-dev` and `libgl1-mesa-dev` packages
 2. Run either:
-    * `make linux` - produces a simple non-optimised executable, easier to debug
-    * `make linux RELEASE=1` - produces an optimised executable, harder to debug
+    * `make PLAT=linux` - produces a simple non-optimised executable, easier to debug
+    * `make PLAT=linux release` - produces an optimised executable, harder to debug
 
 ##### Cross compiling for Windows (32 bit):
 1. Install MinGW-w64 if necessary. (Ubuntu: `gcc-mingw-w64` package)
-2. Run ```make windows CC=i686-w64-mingw32-gcc```
+2. Run ```make PLAT=windows CC=i686-w64-mingw32-gcc```
 
 ##### Cross compiling for Windows (64 bit):
 1. Install MinGW-w64 if necessary. (Ubuntu: `gcc-mingw-w64` package)
-2. Run ```make windows CC=x86_64-w64-mingw32-gcc```
+2. Run ```make PLAT=windows CC=x86_64-w64-mingw32-gcc```
 
 ##### Raspberry Pi
 Although the regular linux compiliation flags will work fine, to take full advantage of the hardware:
 
-```make rpi```
+```make PLAT=rpi```
 
 ## Compiling - macOS
 1. Install a C compiler if necessary. The easiest way of obtaining one is by installing **Xcode**.
 2. Run either:
-    * `make darwin` - produces a simple non-optimised executable, easier to debug
-    * `make darwin RELEASE=1` - produces an optimised executable, harder to debug
+    * `make PLAT=darwin` - produces a simple non-optimised executable, easier to debug
+    * `make PLAT=darwin release` - produces an optimised executable, harder to debug
 
 ##### Using Xcode GUI
 
@@ -219,8 +219,8 @@ NOTE: If you are distributing a modified version, **please change the bundle ID 
 
 1. Install emscripten if necessary.
 2. Run either:
-    * `make web` - produces simple non-optimised output, easier to debug
-    * `make web RELEASE=1` - produces optimised output, harder to debug
+    * `make PLAT=web` - produces simple non-optimised output, easier to debug
+    * `make PLAT=web release` - produces optimised output, harder to debug
 
 The generated javascript file has some issues. [See here for how to fix](doc/compile-fixes.md#webclient-patches)
 
@@ -236,45 +236,45 @@ All console ports need assistance from someone experienced with homebrew develop
 
 #### Switch
 
-Run `make switch`. You'll need [libnx](https://github.com/switchbrew/libnx) and [mesa](https://github.com/devkitPro/mesa)
+Run `make PLAT=switch`. You'll need [libnx](https://github.com/switchbrew/libnx) and [mesa](https://github.com/devkitPro/mesa)
 
 **NOTE: It is highly recommended that you install the precompiled devkitpro packages from [here](https://devkitpro.org/wiki/Getting_Started) - you need the `switch-dev` group and the `switch-mesa switch-glm` packages)**
 
 #### Wii U
 
-Run `make wiiu`. You'll need [wut](https://github.com/devkitPro/wut/)
+Run `make PLAT=wiiu`. You'll need [wut](https://github.com/devkitPro/wut/)
 
 **NOTE: It is highly recommended that you install the precompiled devkitpro packages from [here](https://devkitpro.org/wiki/Getting_Started) - you need the `wiiu-dev` group)**
 
 #### 3DS
 
-Run `make 3ds`. You'll need [libctru](https://github.com/devkitPro/libctru)
+Run `make PLAT=3ds`. You'll need [libctru](https://github.com/devkitPro/libctru)
 
 **NOTE: It is highly recommended that you install the precompiled devkitpro packages from [here](https://devkitpro.org/wiki/Getting_Started) - you need the `3ds-dev` group)**
 
 #### Wii
 
-Run `make wii`. You'll need [libogc](https://github.com/devkitPro/libogc)
+Run `make PLAT=wii`. You'll need [libogc](https://github.com/devkitPro/libogc)
 
 **NOTE: It is highly recommended that you install the precompiled devkitpro packages from [here](https://devkitpro.org/wiki/Getting_Started) - you need the `wii-dev` group)**
 
 #### GameCube
 
-Run `make gamecube`. You'll need [libogc2](https://github.com/extremscorner/libogc2)
+Run `make PLAT=gamecube`. You'll need [libogc2](https://github.com/extremscorner/libogc2)
 
 **NOTE: It is highly recommended that you install the precompiled libogc2 packages from [here](https://github.com/extremscorner/pacman-packages#readme) - you need the `gamecube-dev` group)**
 
 #### Nintendo DS/DSi
 
-Run `make ds`. You'll need [BlocksDS](https://github.com/blocksds/sdk)
+Run `make PLAT=ds`. You'll need [BlocksDS](https://github.com/blocksds/sdk)
 
 #### Nintendo 64
 
-Run `make n64`. You'll need the preview branch of [libdragon](https://github.com/DragonMinded/libdragon/tree/preview)
+Run `make PLAT=n64`. You'll need the preview branch of [libdragon](https://github.com/DragonMinded/libdragon/tree/preview)
 
 #### GBA
 
-Run `make gba`. You'll need [libgba](https://github.com/devkitPro/libgba)
+Run `make PLAT=gba`. You'll need [libgba](https://github.com/devkitPro/libgba)
 
 **NOTE: It is highly recommended that you install the precompiled devkitpro packages from [here](https://devkitpro.org/wiki/Getting_Started) - you need the `gba-dev` group)**
 
@@ -288,25 +288,25 @@ Run `make gba`. You'll need [libgba](https://github.com/devkitPro/libgba)
 
 #### PlayStation Vita
 
-Run `make vita`. You'll need [vitasdk](https://vitasdk.org/)
+Run `make PLAT=vita`. You'll need [vitasdk](https://vitasdk.org/)
 
 #### PlayStation Portable
 
-Run `make psp`. You'll need [pspsdk](https://github.com/pspdev/pspsdk)
+Run `make PLAT=psp`. You'll need [pspsdk](https://github.com/pspdev/pspsdk)
 
 **NOTE: It is recommended that you install the precompiled pspsdk version from [here](https://github.com/pspdev/pspdev/releases)**
 
 #### PlayStation 3
 
-Run `make ps3`. You'll need [PSL1GHT](https://github.com/ps3dev/PSL1GHT)
+Run `make PLAT=ps3`. You'll need [PSL1GHT](https://github.com/ps3dev/PSL1GHT)
 
 #### PlayStation 2
 
-Run `make ps2`. You'll need [ps2sdk](https://github.com/ps2dev/ps2sdk)
+Run `make PLAT=ps2`. You'll need [ps2sdk](https://github.com/ps2dev/ps2sdk)
 
 #### PlayStation 1
 
-Run `make ps1`. You'll need [PSn00bSDK](https://github.com/Lameguy64/PSn00bSDK/)
+Run `make PLAT=ps1`. You'll need [PSn00bSDK](https://github.com/Lameguy64/PSn00bSDK/)
 
 </details>
 
@@ -316,11 +316,11 @@ Run `make ps1`. You'll need [PSn00bSDK](https://github.com/Lameguy64/PSn00bSDK/)
 
 #### Xbox 360
 
-Run `make 360`. You'll need [libxenon](https://github.com/Free60Project/libxenon)
+Run `make PLAT=360`. You'll need [libxenon](https://github.com/Free60Project/libxenon)
 
 #### Xbox (original)
 
-Run `make xbox`. You'll need [nxdk](https://github.com/XboxDev/nxdk)
+Run `make PLAT=xbox`. You'll need [nxdk](https://github.com/XboxDev/nxdk)
 
 </details>
 
@@ -332,15 +332,15 @@ Run `make xbox`. You'll need [nxdk](https://github.com/XboxDev/nxdk)
 
 #### Dreamcast
 
-Run `make dreamcast`. You'll need [KallistiOS](https://github.com/KallistiOS/KallistiOS)
+Run `make PLAT=dreamcast`. You'll need [KallistiOS](https://github.com/KallistiOS/KallistiOS)
 
 #### Saturn
 
-Run `make saturn`. You'll need [libyaul](https://github.com/yaul-org/libyaul)
+Run `make PLAT=saturn`. You'll need [libyaul](https://github.com/yaul-org/libyaul)
 
 #### 32x
 
-Run `make 32x`.
+Run `make PLAT=32x`.
 
 **NOTE: The 32x port has terrible performance and is unusable in practice.**
 
@@ -356,71 +356,71 @@ Run `make 32x`.
 
 1. Install `gmake`, `libxi`, `libexecinfo`, `openssl` and `openal-soft` packages if needed
 2. Run either:
-    * `gmake freebsd` - produces a simple non-optimised executable, easier to debug
-    * `gmake freebsd RELEASE=1` - produces an optimised executable, harder to debug
+    * `gmake PLAT=freebsd` - produces a simple non-optimised executable, easier to debug
+    * `gmake PLAT=freebsd release` - produces an optimised executable, harder to debug
 
 #### OpenBSD
 
 1. Install `gmake`, `libexecinfo`, `openssl` and `openal` packages if needed
 2. Run either:
-    * `gmake openbsd` - produces a simple non-optimised executable, easier to debug
-    * `gmake openbsd RELEASE=1` - produces an optimised executable, harder to debug
+    * `gmake PLAT=openbsd` - produces a simple non-optimised executable, easier to debug
+    * `gmake PLAT=openbsd release` - produces an optimised executable, harder to debug
 
 #### NetBSD
 
 1. Install `gmake`, `libexecinfo`, `openssl` and `openal-soft` packages if needed
 2. Run either:
-    * `gmake netbsd` - produces a simple non-optimised executable, easier to debug
-    * `gmake netbsd RELEASE=1` - produces an optimised executable, harder to debug
+    * `gmake PLAT=netbsd` - produces a simple non-optimised executable, easier to debug
+    * `gmake PLAT=netbsd release` - produces an optimised executable, harder to debug
 
 #### DragonflyBSD
 
 1. Install `gmake`, `libxi`, `libexecinfo`, `openssl` and `openal-soft` packages if needed
 2. Run either:
-    * `gmake dragonfly` - produces a simple non-optimised executable, easier to debug
-    * `gmake dragonfly RELEASE=1` - produces an optimised executable, harder to debug
+    * `gmake PLAT=dragonfly` - produces a simple non-optimised executable, easier to debug
+    * `gmake PLAT=dragonfly release` - produces an optimised executable, harder to debug
 
 #### Solaris
 
 1. Install required packages if needed
 2. Run either:
-    * `make sunos` - produces a simple non-optimised executable, easier to debug
-    * `make sunos RELEASE=1` - produces an optimised executable, harder to debug
+    * `make PLAT=sunos` - produces a simple non-optimised executable, easier to debug
+    * `make PLAT=sunos release` - produces an optimised executable, harder to debug
 
 #### Haiku
 
 1. Install `gcc`, `haiku_devel`, `openal_devel` packages if needed
 2. Run either:
-    * `make haiku` - produces a simple non-optimised executable, easier to debug
-    * `make haiku RELEASE=1` - produces an optimised executable, harder to debug
+    * `make PLAT=haiku` - produces a simple non-optimised executable, easier to debug
+    * `make PLAT=haiku release` - produces an optimised executable, harder to debug
 
 #### BeOS
 
 1. Install a C compiler
 2. Run either:
-    * `make beos` - produces a simple non-optimised executable, easier to debug
-    * `make beos RELEASE=1` - produces an optimised executable, harder to debug
+    * `make PLAT=beos` - produces a simple non-optimised executable, easier to debug
+    * `make PLAT=beos release` - produces an optimised executable, harder to debug
 
 #### IRIX
 
 1. Install required packages if needed
 2. Run either:
-    * `make irix` - produces a simple non-optimised executable, easier to debug
-    * `make irix RELEASE=1` - produces an optimised executable, harder to debug
+    * `make PLAT=irix` - produces a simple non-optimised executable, easier to debug
+    * `make PLAT=irix release` - produces an optimised executable, harder to debug
 
 #### SerenityOS
 
 1. Install SDL2 port if needed
 2. Run either:
-    * `make serenityos` - produces a simple non-optimised executable, easier to debug
-    * `make serenityos RELEASE=1` - produces an optimised executable, harder to debug
+    * `make PLAT=serenityos` - produces a simple non-optimised executable, easier to debug
+    * `make PLAT=serenityos release` - produces an optimised executable, harder to debug
 
 #### Classic Mac OS
 
 1. Install Retro68
 2. Run either
-    * ```make macclassic_68k``` (For a M68k build)
-    * ```make macclassic_ppc``` (For a PPC build)
+    * ```make PLAT=macclassic_68k``` (For a M68k build)
+    * ```make PLAT=macclassic_ppc``` (For a PPC build)
 
 The PowerPC build will usually perform much better
 
@@ -435,7 +435,7 @@ The PowerPC build will usually perform much better
 3. Add the following symbolic links in ```/usr/lib/i386-linux-gnu/``` to account for old toolchain versions:
     * ```libmpfr.so.1``` -> ```libmpfr.so```
     * ```libgmp.so.3``` -> ```libgmp.so```
-4. Run ```make wince```
+4. Run ```make PLAT=wince```
 
 #### Other systems
 

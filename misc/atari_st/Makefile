@@ -25,12 +25,14 @@ ASFLAGS := -Fvobj -m68000 -no-fpu
 LDFLAGS := -final
 LIBS  	:= -lm
 LINK	:= $(CC)
+OEXT	:= .tos
+
+all: $(TARGET)$(OEXT)
 
 
 #---------------------------------------------------------------------------------
 # executable generation
 #---------------------------------------------------------------------------------
-OEXT := .tos
 TRACK_DEPENDENCIES := 0
 include misc/makefiles/common_build.mk
 

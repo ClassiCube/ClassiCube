@@ -26,8 +26,8 @@
 void Window_PreInit(void) {
 	DisplayInfo.Width  = SCREEN_WIDTH;
 	DisplayInfo.Height = SCREEN_HEIGHT;
-	DisplayInfo.ScaleX = 1;
-	DisplayInfo.ScaleY = 1;
+	DisplayInfo.ScaleX = 0.5f;
+	DisplayInfo.ScaleY = 0.5f;
 
 	sceDisplaySetMode(PSP_DISPLAY_MODE_LCD, SCREEN_WIDTH, SCREEN_HEIGHT);
 }

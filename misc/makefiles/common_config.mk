@@ -18,21 +18,21 @@ LINK ?= $(CC)
 # Platform independent flags
 #----------------------------------------------------------------
 ifdef BUILD_SDL2
-	CFLAGS += -DCC_WIN_BACKEND=CC_WIN_BACKEND_SDL2
-	LIBS += -lSDL2
+  CFLAGS += -DCC_WIN_BACKEND=CC_WIN_BACKEND_SDL2
+  LIBS += -lSDL2
 endif
 ifdef BUILD_SDL3
-	CFLAGS += -DCC_WIN_BACKEND=CC_WIN_BACKEND_SDL3
-	LIBS += -lSDL3
+  CFLAGS += -DCC_WIN_BACKEND=CC_WIN_BACKEND_SDL3
+  LIBS += -lSDL3
 endif
 ifdef BUILD_TERMINAL
-	CFLAGS += -DCC_WIN_BACKEND=CC_WIN_BACKEND_TERMINAL -DCC_GFX_BACKEND=CC_GFX_BACKEND_SOFTGPU
-	LDFLAGS := $(subst mwindows,mconsole,$(LDFLAGS))
+  CFLAGS += -DCC_WIN_BACKEND=CC_WIN_BACKEND_TERMINAL -DCC_GFX_BACKEND=CC_GFX_BACKEND_SOFTGPU
+  LDFLAGS := $(subst mwindows,mconsole,$(LDFLAGS))
 endif
 
 ifdef RELEASE
-	CFLAGS  += -O$(OPT_LEVEL)
+  CFLAGS  += -O$(OPT_LEVEL)
 else
-	CFLAGS  += -g
+  CFLAGS  += -g
 endif
 
