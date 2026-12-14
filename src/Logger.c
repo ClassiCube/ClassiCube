@@ -208,7 +208,7 @@ static void PrintFrame(cc_string* str, cc_uintptr addr,
 	int offset;
 	if (!modName) modName = "???";
 
-	module = String_FromReadonly(modName);
+	module = String_FromCStr(modName);
 	Utils_UNSAFE_GetFilename(&module);
 	String_Format2(str, "%x - %s", &modAddr, &module);
 	
@@ -632,7 +632,7 @@ static void DumpMisc(void) {
 		path = _dyld_get_image_name(i);
 		if (!path) continue;
 
-		str = String_FromReadonly(path);
+		str = String_FromCStr(path);
 		Logger_Log(&str);
 		Logger_Log(&newLine);
 	}
@@ -772,7 +772,7 @@ void Logger_DoAbort(cc_result result, const char* raw_msg, void* ctx) {
 }
 
 void Logger_FailToStart(const char* raw_msg) {
-	cc_string msg = String_FromReadonly(raw_msg);
+	cc_string msg = String_FromCStr(raw_msg);
 
 	Window_ShowDialog("Failed to start " GAME_APP_NAME, raw_msg);
 	LogCrashHeader();

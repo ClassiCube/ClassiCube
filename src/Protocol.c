@@ -986,7 +986,7 @@ static void CPE_SendCpeExtInfoReply(void) {
 	for (i = 0; i < Array_Elems(cpe_clientExtensions); i++) 
 	{
 		ext  = cpe_clientExtensions[i];
-		name = String_FromReadonly(ext->name);
+		name = String_FromCStr(ext->name);
 		ver  = ext->serverVersion ? ext->serverVersion : ext->clientVersion;
 		/* Don't reply with version higher than what server supports to workaround some buggy server software */
 

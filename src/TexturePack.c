@@ -510,7 +510,7 @@ cc_result TexturePack_ExtractDefault(DefaultZipCallback callback, const char** d
 
 	for (i = 0; i < Array_Elems(defaults); i++) 
 	{
-		path = String_FromReadonly(defaults[i]);
+		path = String_FromCStr(defaults[i]);
 		res  = callback(&path);
 		if (res) continue;
 

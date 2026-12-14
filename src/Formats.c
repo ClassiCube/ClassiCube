@@ -56,7 +56,7 @@ struct MapImporter* MapImporter_Find(const cc_string* path) {
 
 	for (imp = imp_head; imp; imp = imp->next)
 	{
-		ext = String_FromReadonly(imp->fileExt);
+		ext = String_FromCStr(imp->fileExt);
 		if (String_CaselessEnds(path, &ext)) return imp;
 	}
 	return NULL;

@@ -735,7 +735,7 @@ int Platform_GetCommandLineArgs(int argc, STRING_REF char** argv, cc_string* arg
 	if (gameHasArgs) return GetGameArgs(args);
 	
 	WideCharToMultiByte(CP_UTF8, 0, cmdLine, -1, cmdLineUtf8, 1024, NULL, NULL);
-	cmdArgs = String_FromReadonly(cmdLineUtf8);
+	cmdArgs = String_FromCStr(cmdLineUtf8);
 	
 	Platform_NextArg(&cmdArgs);
 	

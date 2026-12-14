@@ -66,7 +66,7 @@ typedef void (*FP_Chat_Add)(const cc_string* text);
 /* Other message types are usually used for info/status messages. */
 CC_API  void Chat_AddOf(      const cc_string* text, int msgType);
 typedef void (*FP_Chat_AddOf)(const cc_string* text, int msgType);
-/* Shorthand for Chat_AddOf(String_FromReadonly(raw), MSG_TYPE_NORMAL) */
+/* Shorthand for Chat_AddOf(String_FromCStr(raw), MSG_TYPE_NORMAL) */
 void Chat_AddRaw(const char* raw);
 
 CC_API void Chat_Add1(const char* format, const void* a1);

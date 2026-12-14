@@ -210,7 +210,7 @@ static void AppendDevice(cc_string* path, char* cwd) {
 	if (!cwd) { String_AppendConst(path, "sd"); return;	}
 	
 	Platform_Log1("CWD: %c", cwd);
-	cc_string cwd_ = String_FromReadonly(cwd);
+	cc_string cwd_ = String_FromCStr(cwd);
 	int deviceEnd  = String_IndexOf(&cwd_, ':');
 		
 	if (deviceEnd >= 0) {

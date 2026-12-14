@@ -126,7 +126,7 @@ void Entity_SetModel(struct Entity* e, const cc_string* model) {
 
 	/* 'giant' model kept for backwards compatibility */
 	if (String_CaselessEqualsConst(&name, "giant")) {
-		name = String_FromReadonly("humanoid");
+		name = String_FromCStr("humanoid");
 		Vec3_Set(e->ModelScale, 2,2,2);
 	}
 

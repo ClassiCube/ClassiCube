@@ -106,7 +106,7 @@ static void LogUnhandled(NSString* str) {
     const char* src = [str UTF8String];
     if (!src) return;
     
-    cc_string msg = String_FromReadonly(src);
+    cc_string msg = String_FromCStr(src);
     Platform_Log(msg.buffer, msg.length);
     Logger_Log(&msg);
 }

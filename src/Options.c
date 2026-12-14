@@ -86,7 +86,7 @@ void Options_ResumeSaving(void) {
 
 cc_bool Options_UNSAFE_Get(const char* keyRaw, cc_string* value) {
 	int idx;
-	cc_string key = String_FromReadonly(keyRaw);
+	cc_string key = String_FromCStr(keyRaw);
 
 	*value = EntryList_UNSAFE_Get(&Options, &key, '=');
 	if (value->length) return true; 
@@ -175,7 +175,7 @@ void Options_SetInt(const char* keyRaw, int value) {
 }
 
 void Options_Set(const char* keyRaw, const cc_string* value) {
-	cc_string key = String_FromReadonly(keyRaw);
+	cc_string key = String_FromCStr(keyRaw);
 	Options_SetString(&key, value);
 }
 

@@ -432,7 +432,7 @@ void Platform_LoadSysFonts(void) {
 	
 	cc_string dirs[2];
 	String_InitArray(dirs[0], winFolder);
-	dirs[1] = String_FromReadonly("C:/WINNT35/system");
+	dirs[1] = String_FromCStr("C:/WINNT35/system");
 
 	/* System folder path may not be C:/Windows */
 	winLen = GetWindowsDirectoryW(winTmp, FILENAME_SIZE);
@@ -1052,7 +1052,7 @@ static cc_string Platform_NextArg(STRING_REF cc_string* args) {
 }
 
 int Platform_GetCommandLineArgs(int argc, STRING_REF char** argv, cc_string* args) {
-	cc_string cmdArgs = String_FromReadonly(GetCommandLineA());
+	cc_string cmdArgs = String_FromCStr(GetCommandLineA());
 	int i;
 	Platform_NextArg(&cmdArgs); /* skip exe path */
 	if (gameHasArgs) return GetGameArgs(args);
@@ -1077,8 +1077,8 @@ static cc_bool IsProblematicWorkingDirectory(void) {
 	GetCurrentDirectoryA(2048, curPath);
 	GetSystemDirectoryA(winPath, 2048);
 
-	curDir = String_FromReadonly(curPath);
-	winDir = String_FromReadonly(winPath);
+	curDir = String_FromCStr(curPath);
+	winDir = String_FromCStr(winPath);
 	
 	if (String_Equals(&curDir, &winDir)) {
 		Platform_LogConst("Working directory is System32! Changing to executable directory..");

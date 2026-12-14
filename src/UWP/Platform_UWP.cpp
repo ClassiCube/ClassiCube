@@ -446,7 +446,7 @@ static cc_bool ParseIPv6(const char* ip, int port, cc_sockaddr* dst) {
 	cc_winstring str;
 	INT size = sizeof(*addr6);
 
-	cc_string address = String_FromReadonly(ip);
+	cc_string address = String_FromCStr(ip);
 	Platform_EncodeString(&str, &address);
 
 	if (!WSAStringToAddressW(UWP_STRING(&str), AF_INET6, NULL, (SOCKADDR*)addr6, &size)) {

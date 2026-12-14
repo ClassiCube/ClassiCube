@@ -28,7 +28,7 @@ CC_NOINLINE void TextWidget_Init(struct TextWidget* w);
 CC_NOINLINE void TextWidget_Add(void* screen, struct TextWidget* w);
 /* Draws the given text into a texture, then updates the position and size of this widget. */
 CC_NOINLINE void TextWidget_Set(struct TextWidget* w, const cc_string* text, struct FontDesc* font);
-/* Shorthand for TextWidget_Set using String_FromReadonly */
+/* Shorthand for TextWidget_Set using String_FromCStr */
 CC_NOINLINE void TextWidget_SetConst(struct TextWidget* w, const char* text, struct FontDesc* font);
 
 /* A labelled button that can be clicked on. */
@@ -47,7 +47,7 @@ CC_NOINLINE void ButtonWidget_Init(struct ButtonWidget* w, int minWidth, Widget_
 CC_NOINLINE void ButtonWidget_Add(void* screen, struct ButtonWidget* w, int minWidth, Widget_LeftClick onClick);
 /* Draws the given text into a texture, then updates the position and size of this widget. */
 CC_NOINLINE void ButtonWidget_Set(struct ButtonWidget* w, const cc_string* text, struct FontDesc* font);
-/* Shorthand for ButtonWidget_Set using String_FromReadonly */
+/* Shorthand for ButtonWidget_Set using String_FromCStr */
 CC_NOINLINE void ButtonWidget_SetConst(struct ButtonWidget* w, const char* text, struct FontDesc* font);
 
 /* Clickable and draggable scrollbar. */

@@ -606,11 +606,11 @@ public:
 		int i;
 		
 		if (node->IsDirectory()) return true;
-		str = String_FromReadonly(path.Path());
+		str = String_FromCStr(path.Path());
 		
 		for (i = 0; file_filters[i]; i++)
 		{
-			cc_string ext = String_FromReadonly(file_filters[i]);
+			cc_string ext = String_FromCStr(file_filters[i]);
 			if (String_CaselessEnds(&str, &ext)) return true;
 		}
 		return false;

@@ -44,13 +44,13 @@ static struct ChatCommand* Commands_FindMatch(const cc_string* cmdName) {
 
 	for (cmd = cmds_head; cmd; cmd = cmd->next) 
 	{
-		name = String_FromReadonly(cmd->name);
+		name = String_FromCStr(cmd->name);
 		if (String_CaselessEquals(&name, cmdName)) return cmd;
 	}
 
 	for (cmd = cmds_head; cmd; cmd = cmd->next) 
 	{
-		name = String_FromReadonly(cmd->name);
+		name = String_FromCStr(cmd->name);
 		if (!String_CaselessStarts(&name, cmdName)) continue;
 
 		if (match) {
@@ -76,7 +76,7 @@ static void Commands_PrintDefault(void) {
 	String_InitArray(str, strBuffer);
 
 	for (cmd = cmds_head; cmd; cmd = cmd->next) {
-		name = String_FromReadonly(cmd->name);
+		name = String_FromCStr(cmd->name);
 
 		if ((str.length + name.length + 2) > str.capacity) {
 			Chat_Add(&str);

@@ -162,7 +162,7 @@ static cc_string MenuOptionsScreen_GetDesc(int i) {
 	const char* desc = MenuOptionsScreen_Instance.extHelpDesc;
 	cc_string descRaw, descLines[5];
 
-	descRaw = String_FromReadonly(desc);
+	descRaw = String_FromCStr(desc);
 	String_UNSAFE_Split(&descRaw, '\n', descLines, Array_Elems(descLines));
 	return descLines[i];
 }
@@ -179,7 +179,7 @@ static void MenuOptionsScreen_SelectExtHelp(struct MenuOptionsScreen* s, int idx
 	if (!s->widgets[idx]) return;
 	if (s->widgets[idx]->flags & WIDGET_FLAG_DISABLED) return;
 
-	descRaw          = String_FromReadonly(desc);
+	descRaw          = String_FromCStr(desc);
 	s->extHelp.lines = String_UNSAFE_Split(&descRaw, '\n', descLines, Array_Elems(descLines));
 	
 	s->extHelpDesc = desc;
@@ -589,7 +589,7 @@ static void    ClO_SetViewBob(cc_bool v) {
 static cc_bool ClO_GetFPS(void) { return Game_FpsLimit == FPS_LIMIT_VSYNC; }
 static void ClO_SetFPS(cc_bool v) {
 	int method    = v ? FPS_LIMIT_VSYNC : FPS_LIMIT_NONE;
-	cc_string str = String_FromReadonly(FpsLimit_Names[method]);
+	cc_string str = String_FromCStr(FpsLimit_Names[method]);
 	Options_Set(OPT_FPS_LIMIT, &str);
 	Game_SetFpsLimit(method);
 }
@@ -721,7 +721,7 @@ static void GrO_CheckLightingModeAllowed(struct MenuOptionsScreen* s) {
 
 static int  GrO_GetFPS(void) { return Game_FpsLimit; }
 static void GrO_SetFPS(int v) {
-	cc_string str = String_FromReadonly(FpsLimit_Names[v]);
+	cc_string str = String_FromCStr(FpsLimit_Names[v]);
 	Options_Set(OPT_FPS_LIMIT, &str);
 	Game_SetFpsLimit(v);
 }
@@ -739,7 +739,7 @@ static void    GrO_SetSmooth(cc_bool v) {
 
 static int  GrO_GetLighting(void) { return Lighting_Mode; }
 static void GrO_SetLighting(int v) {
-	cc_string str = String_FromReadonly(LightingMode_Names[v]);
+	cc_string str = String_FromCStr(LightingMode_Names[v]);
 	Options_Set(OPT_LIGHTING_MODE, &str);
 
 	Lighting_ModeSetByServer = false;
@@ -748,14 +748,14 @@ static void GrO_SetLighting(int v) {
 
 static int  GrO_GetNames(void) { return Entities.NamesMode; }
 static void GrO_SetNames(int v) {
-	cc_string str = String_FromReadonly(NameMode_Names[v]);
+	cc_string str = String_FromCStr(NameMode_Names[v]);
 	Entities.NamesMode = v;
 	Options_Set(OPT_NAMES_MODE, &str);
 }
 
 static int  GrO_GetShadows(void) { return Entities.ShadowsMode; }
 static void GrO_SetShadows(int v) {
-	cc_string str = String_FromReadonly(ShadowMode_Names[v]);
+	cc_string str = String_FromCStr(ShadowMode_Names[v]);
 	Entities.ShadowsMode = v;
 	Options_Set(OPT_ENTITY_SHADOW, &str);
 }

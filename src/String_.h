@@ -35,10 +35,12 @@ int String_Length(const char* raw);
 
 /* Constructs a string from a (maybe null terminated) buffer. */
 CC_NOINLINE cc_string String_FromRaw(STRING_REF char* buffer, int capacity);
-/* Constructs a string from a null-terminated constant readonly buffer. */
-CC_API cc_string String_FromReadonly(STRING_REF const char* buffer);
+/* Constructs a string from a null-terminated string. */
+CC_API cc_string String_FromCStr(STRING_REF const char* buffer);
 /* Constructs a string from a compile time array, that may have arbitary actual length of data at runtime */
 #define String_FromRawArray(buffer) String_FromRaw(buffer, sizeof(buffer))
+/* Constructs a string from a null-terminated string. */
+#define String_FromCStr(buffer) String_FromCStr(buffer)
 
 /* Constructs a string from a compile time array (leaving 1 byte of room for null terminator) */
 #define String_NT_Array(buffer) { buffer, 0, (sizeof(buffer) - 1)}
@@ -80,7 +82,7 @@ typedef int (*FP_String_Equals)(const cc_string* a, const cc_string* b);
 CC_API  int String_CaselessEquals(      const cc_string* a, const cc_string* b);
 typedef int (*FP_String_CaselessEquals)(const cc_string* a, const cc_string* b);
 /* Returns non-zero if all characters of the strings are case-insensitively equal. */
-/* NOTE: Faster than String_CaselessEquals(a, String_FromReadonly(b)) */
+/* NOTE: Faster than String_CaselessEquals(a, String_FromCStr(b)) */
 CC_API  int String_CaselessEqualsConst(      const cc_string* a, const char* b);
 typedef int (*FP_String_CaselessEqualsConst)(const cc_string* a, const char* b);
 /* Breaks down an integer into an array of digits, and returns number of digits. */

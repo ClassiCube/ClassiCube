@@ -1128,7 +1128,7 @@ static cc_bool DefaultZip_SelectEntry(const cc_string* path) {
 }
 
 static void MCCTextures_CheckExistence(void) {
-	cc_string path  = String_FromReadonly(Game_Version.DefaultTexpack);
+	cc_string path  = String_FromCStr(Game_Version.DefaultTexpack);
 	zipEntriesFound = 0;
 
 	ZipFile_InspectEntries(&path, DefaultZip_SelectEntry);
@@ -1170,7 +1170,7 @@ static void MCCTextures_DownloadAssets(void) {
 
 	for (i = 0; i < numDefaultZipSources; i++)
 	{
-		url = String_FromReadonly(defaultZipSources[i].url);
+		url = String_FromCStr(defaultZipSources[i].url);
 		defaultZipSources[i].reqID = Http_AsyncGetData(&url, 0);
 		defaultZipSources[i].downloaded = false;
 	}
@@ -1190,7 +1190,7 @@ static const char* MCCTextures_GetRequestName(int reqID) {
 *------------------------------------------Minecraft Classic texture assets processing -----------------------------------*
 *#########################################################################################################################*/
 static void MCCTextures_CreateDefaultZip(void) {
-	cc_string path = String_FromReadonly(Game_Version.DefaultTexpack);
+	cc_string path = String_FromCStr(Game_Version.DefaultTexpack);
 	ZipFile_Create(&path, defaultZipEntries, Array_Elems(defaultZipEntries));
 	MCCTextures_ResetState();
 }
@@ -1204,7 +1204,7 @@ static void MCCTextures_CheckSource(struct ZipfileSource* source) {
 	res = source->Process(&item);
 
 	if (res) {
-		cc_string name = String_FromReadonly(source->name);
+		cc_string name = String_FromCStr(source->name);
 		Logger_SysWarn2(res, "making", &name);
 	}
 	HttpRequest_Free(&item);

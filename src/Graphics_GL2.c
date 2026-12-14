@@ -542,7 +542,7 @@ static void GLBackend_Init(void) {
 	static const cc_string bgra_ext = String_FromConst("EXT_texture_format_BGRA8888");
 	static const cc_string bgra_apl = String_FromConst("APPLE_texture_format_BGRA8888");
 	static const cc_string bgra_sym = String_FromConst("GL_IMG_texture_format_BGRA8888");
-	cc_string extensions = String_FromReadonly((const char*)_glGetString(GL_EXTENSIONS));
+	cc_string extensions = String_FromCStr((const char*)_glGetString(GL_EXTENSIONS));
 	
 	cc_bool has_ext_bgra = String_CaselessContains(&extensions, &bgra_ext);
 	cc_bool has_apl_bgra = String_CaselessContains(&extensions, &bgra_apl);
@@ -616,7 +616,7 @@ static void Gfx_RestoreState(void) {
 }
 
 cc_bool Gfx_WarnIfNecessary(void) { 
-	cc_string renderer = String_FromReadonly((const char*)glGetString(GL_RENDERER));
+	cc_string renderer = String_FromCStr((const char*)glGetString(GL_RENDERER));
 
 	if (String_ContainsConst(&renderer, "llvmpipe")) {
 		Chat_AddRaw("&cSoftware rendering is being used, performance will greatly suffer.");

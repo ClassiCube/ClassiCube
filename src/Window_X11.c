@@ -955,7 +955,7 @@ struct X11Textbox {
 };
 
 static void X11Textbox_Measure(struct X11Textbox* t, XFontStruct* font) {
-	cc_string str = String_FromReadonly(t->text), line;
+	cc_string str = String_FromCStr(t->text), line;
 	XCharStruct overall;
 	int direction, ascent, descent, lines = 0;
 
@@ -971,7 +971,7 @@ static void X11Textbox_Measure(struct X11Textbox* t, XFontStruct* font) {
 }
 
 static void X11Textbox_Draw(struct X11Textbox* t, struct X11MessageBox* m) {
-	cc_string str = String_FromReadonly(t->text), line;
+	cc_string str = String_FromCStr(t->text), line;
 	int y = t->y + t->lineHeight - t->descent; /* TODO: is -descent even right? */
 
 	for (; str.length; y += t->lineHeight) {
@@ -1488,7 +1488,7 @@ void GLContext_Create(void) {
 	/* GLX may return non-null function pointers that don't actually work */
 	/* So we need to manually check the extensions string for support */
 	raw_exts = glXQueryExtensionsString(win_display, DefaultScreen(win_display));
-	exts = String_FromReadonly(raw_exts);
+	exts = String_FromCStr(raw_exts);
 
 	if (String_CaselessContains(&exts, &vsync_mesa)) {
 		swapIntervalMESA  = (FP_SWAPINTERVAL)GLContext_GetAddress("glXSwapIntervalMESA");

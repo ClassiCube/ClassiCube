@@ -1549,7 +1549,7 @@ int Platform_GetCommandLineArgs(int argc, STRING_REF char** argv, cc_string* arg
 	/* Sometimes a "-psn_0_[number]" argument is added before actual args */
 	if (argc) {
 		static const cc_string psn = String_FromConst("-psn_0_");
-		cc_string arg0 = String_FromReadonly(argv[0]);
+		cc_string arg0 = String_FromCStr(argv[0]);
 		if (String_CaselessStarts(&arg0, &psn)) { argc--; argv++; }
 	}
 	#endif
@@ -1562,7 +1562,7 @@ int Platform_GetCommandLineArgs(int argc, STRING_REF char** argv, cc_string* arg
 			Process_Abort("-d argument no longer supported - cd to desired working directory instead");
 			continue;
 		}
-		args[i] = String_FromReadonly(argv[i]);
+		args[i] = String_FromCStr(argv[i]);
 	}
 	return count;
 }
@@ -1583,11 +1583,11 @@ static cc_bool IsProblematicWorkingDirectory(void) {
 	const char* home;
 
 	IGNORE_RETURN_VALUE(getcwd(path, 2048));
-	curDir = String_FromReadonly(path);
+	curDir = String_FromCStr(path);
 	
 	home = getenv("HOME");
 	if (!home) return false;
-	homeDir = String_FromReadonly(home);
+	homeDir = String_FromCStr(home);
 	
 	if (String_Equals(&curDir, &homeDir)) {
 		Platform_LogConst("Working directory is $HOME! Changing to executable directory..");

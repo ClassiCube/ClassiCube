@@ -28,7 +28,7 @@ cc_bool Utils_EnsureDirectory(const char* dirName) {
 	cc_string dir;
 	cc_result res;
 	
-	dir = String_FromReadonly(dirName);
+	dir = String_FromCStr(dirName);
 	Platform_EncodePath(&raw_dir, &dir);
 	res = Directory_Create2(&raw_dir);
 
@@ -268,7 +268,7 @@ cc_result EntryList_Load(struct StringsBuffer* list, const char* file, char sepa
 	cc_filepath raw_path;
 	cc_result res;
 
-	path   = String_FromReadonly(file);
+	path   = String_FromCStr(file);
 	maxLen = list->_lenMask ? list->_lenMask : STRINGSBUFFER_DEF_LEN_MASK;
 	
 	Platform_EncodePath(&raw_path, &path);

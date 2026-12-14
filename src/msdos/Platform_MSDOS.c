@@ -282,7 +282,7 @@ int Platform_GetCommandLineArgs(int argc, STRING_REF char** argv, cc_string* arg
 	count = min(argc, GAME_MAX_CMDARGS);
 	for (i = 0; i < count; i++) 
 	{
-		args[i] = String_FromReadonly(argv[i]);
+		args[i] = String_FromCStr(argv[i]);
 	}
 	return count;
 }

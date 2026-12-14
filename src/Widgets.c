@@ -103,7 +103,7 @@ void TextWidget_Set(struct TextWidget* w, const cc_string* text, struct FontDesc
 }
 
 void TextWidget_SetConst(struct TextWidget* w, const char* text, struct FontDesc* font) {
-	cc_string str = String_FromReadonly(text);
+	cc_string str = String_FromCStr(text);
 	TextWidget_Set(w, &str, font);
 }
 
@@ -284,7 +284,7 @@ void ButtonWidget_Set(struct ButtonWidget* w, const cc_string* text, struct Font
 }
 
 void ButtonWidget_SetConst(struct ButtonWidget* w, const char* text, struct FontDesc* font) {
-	cc_string str = String_FromReadonly(text);
+	cc_string str = String_FromCStr(text);
 	ButtonWidget_Set(w, &str, font);
 }
 

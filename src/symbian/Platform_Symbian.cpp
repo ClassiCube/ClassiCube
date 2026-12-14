@@ -89,7 +89,7 @@ void Platform_Log(const char* msg, int len) {
 	
 	str = String_Init((char*)msg, len, len);
 	Logger_Log(&str);
-	str = String_FromReadonly("\r\n");
+	str = String_FromCStr("\r\n");
 	Logger_Log(&str);
 	
 	RDebug::RawPrint(ptr);

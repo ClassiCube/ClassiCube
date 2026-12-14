@@ -369,7 +369,7 @@ static void AppendVRAMStats(cc_string* info) {
 
 	/* NOTE: glGetString returns UTF8, but for simplicity is treated as code page 437 */
 	const char* extensions = (const char*)_glGetString(GL_EXTENSIONS);
-	cc_string exts = String_FromReadonly(extensions);
+	cc_string exts = String_FromCStr(extensions);
 	if (!String_CaselessContains(&exts, &memExt)) return;
 
 	_glGetIntegerv(_GPU_MEMORY_INFO_DEDICATED_VIDMEM_NVX,        &dediKB);

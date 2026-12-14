@@ -98,8 +98,9 @@ Copyright 2014-2025 ClassiCube | Licensed under BSD-3
 #define LOPT_USERNAME "launcher-cc-username"
 #define LOPT_PASSWORD "launcher-cc-password"
 
-#define LOPT_AUTO_CLOSE "autocloselauncher"
-#define LOPT_SHOW_EMPTY "launcher-show-empty"
+#define LOPT_AUTO_CLOSE  "autocloselauncher"
+#define LOPT_SHOW_EMPTY  "launcher-show-empty"
+#define LOPT_REG_ACC_URL "launcher-register-url"
 
 #define ROPT_SERVER "launcher-server"
 #define ROPT_USER   "launcher-username"

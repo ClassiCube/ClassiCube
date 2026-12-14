@@ -203,7 +203,7 @@ int Platform_GetCommandLineArgs(int argc, STRING_REF char** argv, cc_string* arg
 	
 	for (int i = 0; i < count; i++) 
 	{
-		args[i] = String_FromReadonly(argv[i]);
+		args[i] = String_FromCStr(argv[i]);
 		Platform_Log2("  ARG %i = %c", &i, argv[i]);
 	}
 	return count;
@@ -258,7 +258,7 @@ cc_bool DynamicLib_LoadAll(const cc_string* path, const struct DynamicLibSym* sy
 		*syms[i].symAddr = addr;
 				
 		if (addr || !syms[i].required) continue;
-		symName = String_FromReadonly(syms[i].name);
+		symName = String_FromCStr(syms[i].name);
 		
 		Logger_DynamicLibWarn("loading symbol", &symName);
 		foundAllRequired = false;

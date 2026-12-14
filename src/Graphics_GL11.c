@@ -34,7 +34,7 @@ static GL_SetupVBRangeFunc gfx_setupVBRangeFunc;
 
 static void CheckSupport(void) {
 	static const cc_string bgraExt = String_FromConst("GL_EXT_bgra");
-	cc_string extensions = String_FromReadonly((const char*)_glGetString(GL_EXTENSIONS));
+	cc_string extensions = String_FromCStr((const char*)_glGetString(GL_EXTENSIONS));
 	const GLubyte* ver   = _glGetString(GL_VERSION);
 
 	/* Version string is always: x.y. (and whatever afterwards) */

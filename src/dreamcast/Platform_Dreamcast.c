@@ -170,7 +170,7 @@ void DateTime_CurrentLocal(struct cc_datetime* t) {
 *#########################################################################################################################*/
 static cc_string GetThreadName(void) {
 	kthread_t* thd = thd_get_current();
-	if (!thd) return String_FromReadonly("(unknown)");
+	if (!thd) return String_FromCStr("(unknown)");
 
 	return String_FromRawArray(thd->label);
 }
@@ -434,7 +434,7 @@ static cc_result File_Do(cc_file* file, const char* path, int mode) {
 	if (res == -1 && err == 0) err = ENOENT;
 
 	// Read/Write VMU for options.txt if no SD card, since that file is critical
-	cc_string raw = String_FromReadonly(path);
+	cc_string raw = String_FromCStr(path);
 	if (err && String_CaselessEqualsConst(&raw, "/cd/options.txt")) {
 		return VMUFile_Do(file, mode);
 	}
@@ -721,7 +721,7 @@ static void TryInitSDCard(void) {
 		Platform_LogConst("Failed to mount SD card"); return;
 	}
 
-	root_path = String_FromReadonly("/sd/ClassiCube/");
+	root_path = String_FromCStr("/sd/ClassiCube/");
 	Platform_ReadonlyFilesystem = false;
 
 	usingSD      = true;

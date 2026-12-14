@@ -441,7 +441,7 @@ void LInput_SetKeyboardType(UITextField* fld, int flags) {
 void LInput_SetPlaceholder(UITextField* fld, const char* placeholder) {
     if (!placeholder) return;
     
-    cc_string hint  = String_FromReadonly(placeholder);
+    cc_string hint  = String_FromCStr(placeholder);
     NSString* text  = ToNSString(&hint);
     [fld setPlaceholder:text];
 }

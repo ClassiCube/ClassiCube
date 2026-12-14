@@ -603,7 +603,7 @@ static void SysFonts_Add(const cc_string* path, FT_Face face, int index, char ty
 	if (!face->family_name || !(face->face_flags & FT_FACE_FLAG_SCALABLE)) return;
 	/* don't want 'Arial Regular' or 'Arial Bold' */
 	if (face->style_name) {
-		style = String_FromReadonly(face->style_name);
+		style = String_FromCStr(face->style_name);
 		if (String_CaselessEqualsConst(&style, defStyle)) style.length = 0;
 	}
 	if (SysFonts_SkipFont(face)) type = 'X';
@@ -995,7 +995,7 @@ void SysFonts_GetNames(struct StringsBuffer* buffer) {
 	int i;
 
 	for (i = 0; i < Array_Elems(font_names); i++) {
-		cc_string str = String_FromReadonly(font_names[i]);
+		cc_string str = String_FromCStr(font_names[i]);
 		StringsBuffer_Add(buffer, &str);
 	}
 }

@@ -433,7 +433,7 @@ static void Gfx_RestoreState(void) {
 }
 
 cc_bool Gfx_WarnIfNecessary(void) {
-	cc_string renderer = String_FromReadonly((const char*)_glGetString(GL_RENDERER));
+	cc_string renderer = String_FromCStr((const char*)_glGetString(GL_RENDERER));
 
 	if (String_ContainsConst(&renderer, "llvmpipe")) {
 		Chat_AddRaw("&cSoftware rendering is being used, performance will greatly suffer.");
@@ -697,7 +697,7 @@ static void GLBackend_Init(void) {
 #if defined CC_BUILD_SYMBIAN
 	static const cc_string bgra_ext = String_FromConst("EXT_texture_format_BGRA8888");
 	static const cc_string bgra_sym = String_FromConst("GL_IMG_texture_format_BGRA8888");
-	cc_string extensions = String_FromReadonly((const char*)_glGetString(GL_EXTENSIONS));
+	cc_string extensions = String_FromCStr((const char*)_glGetString(GL_EXTENSIONS));
 	
 	cc_bool has_ext_bgra = String_CaselessContains(&extensions, &bgra_ext);
 	cc_bool has_sym_bgra = String_CaselessContains(&extensions, &bgra_sym);
@@ -723,7 +723,7 @@ static void GLBackend_Init(void) {
 
 	static const cc_string vboExt  = String_FromConst("GL_ARB_vertex_buffer_object");
 	static const cc_string bgraExt = String_FromConst("GL_EXT_bgra");
-	cc_string extensions = String_FromReadonly((const char*)_glGetString(GL_EXTENSIONS));
+	cc_string extensions = String_FromCStr((const char*)_glGetString(GL_EXTENSIONS));
 	const GLubyte* ver   = _glGetString(GL_VERSION);
 
 	/* Version string is always: x.y. (and whatever afterwards) */

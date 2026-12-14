@@ -378,7 +378,7 @@ cc_bool Platform_DescribeError(cc_result res, cc_string* dst) {
 }
 
 EMSCRIPTEN_KEEPALIVE void Platform_LogError(const char* msg) {
-	cc_string str = String_FromReadonly(msg);
+	cc_string str = String_FromCStr(msg);
 	Logger_WarnFunc(&str);
 }
 
@@ -418,7 +418,7 @@ int Platform_GetCommandLineArgs(int argc, STRING_REF char** argv, cc_string* arg
 	argc--; argv++; // skip executable path argument
 
 	count = min(argc, GAME_MAX_CMDARGS);
-	for (i = 0; i < count; i++) { args[i] = String_FromReadonly(argv[i]); }
+	for (i = 0; i < count; i++) { args[i] = String_FromCStr(argv[i]); }
 	return count;
 }
 

@@ -234,7 +234,7 @@ cc_bool Audio_DescribeError(cc_result res, cc_string* dst) {
 	}
 	else
 		// TODO Query more error messages.
-		*dst = String_FromReadonly("Unknown Error");
+		*dst = String_FromCStr("Unknown Error");
 	return true;
 }
 #endif

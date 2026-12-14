@@ -767,8 +767,11 @@ static void MainScreen_DoLogin(void) {
 static void MainScreen_Login(void* w) { MainScreen_DoLogin(); }
 
 static void MainScreen_Register(void* w) {
-	static const cc_string regUrl = String_FromConst(REGISTERNEW_URL);
-	cc_result res = Process_StartOpen(&regUrl);
+	cc_string url;
+	Options_UNSAFE_Get(LOPT_REG_ACC_URL, &url);
+	if (!url.length) url = String_FromCStr(REGISTERNEW_URL);
+
+	cc_result res = Process_StartOpen(&url);
 	if (res) Logger_SimpleWarn(res, "opening register webpage in browser");
 }
 

@@ -155,7 +155,7 @@ static void VirtualKeyboard_Draw(struct Context2D* ctx) {
 		{
 			if (KB_IsInvisible(i)) continue;
 
-			str = String_FromReadonly(kb->table[i]);
+			str = String_FromCStr(kb->table[i]);
 			DrawTextArgs_Make(&args, &str, &kb_font, false);
 			w = KB_TILE_WIDTH * KB_GetCellWidth(i);
 			h = KB_TILE_HEIGHT;

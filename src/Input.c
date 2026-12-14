@@ -506,7 +506,7 @@ void InputBind_Set(InputBind binding, int btn, const struct InputDevice* device)
 	String_InitArray(name, nameBuffer);
 
 	String_Format1(&name, device->bindPrefix, bindNames[binding]);
-	value = String_FromReadonly(Input_StorageNames[btn]);
+	value = String_FromCStr(Input_StorageNames[btn]);
 	Options_SetString(&name, &value);
 	
 	BindMapping_Set(&device->currentBinds[binding], btn, 0);
