@@ -1025,9 +1025,9 @@ cc_result SysFonts_Register(const cc_string* path, SysFont_RegisterCallback call
 	return ERR_NOT_SUPPORTED;
 }
 
-extern void   interop_SetFont(const char* font, int size, int flags);
-extern double interop_TextWidth(const char* text, const int len);
-extern double interop_TextDraw(const char* text, const int len, struct Bitmap* bmp, int x, int y, cc_bool shadow, const char* hex);
+extern void   CC_sysfonts_set(const char* font, int size, int flags);
+extern double CC_sysfonts_measure(const char* text, const int len);
+extern double CC_sysfonts_draw(const char* text, const int len, struct Bitmap* bmp, int x, int y, cc_bool shadow, const char* hex);
 
 int SysFont_TextWidth(struct DrawTextArgs* args) {
 	struct FontDesc* font = args->font;
@@ -1035,12 +1035,12 @@ int SysFont_TextWidth(struct DrawTextArgs* args) {
 	double width   = 0;
 	char colorCode;
 
-	interop_SetFont(font->handle, font->size, font->flags);
+	CC_sysfonts_set(font->handle, font->size, font->flags);
 	while (Drawer2D_UNSAFE_NextPart(&left, &part, &colorCode))
 	{
 		char buffer[NATIVE_STR_LEN];
 		int len = String_EncodeUtf8(buffer, &part);
-		width += interop_TextWidth(buffer, len);
+		width += CC_sysfonts_measure(buffer, len);
 	}
 	return Math_Ceil(width);
 }
@@ -1056,7 +1056,7 @@ void SysFont_DrawText(struct DrawTextArgs* args, struct Bitmap* bmp, int x, int 
 
 	/* adjust y position to more closely match FreeType drawn text */
 	y += (args->font->height - args->font->size) / 2;
-	interop_SetFont(font->handle, font->size, font->flags);
+	CC_sysfonts_set(font->handle, font->size, font->flags);
 
 	while (Drawer2D_UNSAFE_NextPart(&left, &part, &colorCode))
 	{
@@ -1073,7 +1073,7 @@ void SysFont_DrawText(struct DrawTextArgs* args, struct Bitmap* bmp, int x, int 
 		String_AppendHex(&hex, BitmapCol_B(color));
 
 		/* TODO pass as double directly instead of (int) ?*/
-		xOffset += interop_TextDraw(buffer, len, bmp, x + (int)xOffset, y, shadow, hexBuffer);
+		xOffset += CC_sysfonts_draw(buffer, len, bmp, x + (int)xOffset, y, shadow, hexBuffer);
 	}
 }
 #elif defined CC_BUILD_IOS

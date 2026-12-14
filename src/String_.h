@@ -40,7 +40,7 @@ CC_API cc_string String_FromReadonly(STRING_REF const char* buffer);
 /* Constructs a string from a compile time array, that may have arbitary actual length of data at runtime */
 #define String_FromRawArray(buffer) String_FromRaw(buffer, sizeof(buffer))
 /* Constructs a string from a null-terminated string. */
-#define String_FromCStr(buffer) String_FromCStr(buffer)
+#define String_FromCStr(buffer) String_FromReadonly(buffer)
 
 /* Constructs a string from a compile time array (leaving 1 byte of room for null terminator) */
 #define String_NT_Array(buffer) { buffer, 0, (sizeof(buffer) - 1)}
