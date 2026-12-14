@@ -233,7 +233,8 @@ void Platform_LoadSysFonts(void) { }
 /*########################################################################################################################*
 *---------------------------------------------------------Socket----------------------------------------------------------*
 *#########################################################################################################################*/
-extern void interop_InitSockets(void);
+// NOTE: negative return values indicate errors
+extern void CC_sockets_init(void);
 
 cc_bool SockAddr_ToString(const cc_sockaddr* addr, cc_string* dst) {
 	const char* str = (const char*)addr->data;
@@ -242,8 +243,6 @@ cc_bool SockAddr_ToString(const cc_sockaddr* addr, cc_string* dst) {
 	String_Format1(dst, ":%i", &addr->size);
 	return true;
 }
-
-
 
 // not actually ipv4 address, just copies across hostname
 static cc_bool ParseIPv4(const cc_string* ip, int port, cc_sockaddr* dst) {
@@ -263,9 +262,9 @@ static cc_result ParseHost(const char* host, int port, cc_sockaddr* addrs, int* 
 	return 1;
 }
 
-extern int interop_SocketCreate(void);
+extern int CC_socket_create(void);
 cc_result Socket_Create(cc_socket* s, cc_sockaddr* addr) {
-	*s = interop_SocketCreate();
+	*s = CC_socket_create();
 	return 0;
 }
 
@@ -273,64 +272,63 @@ cc_result Socket_SetNonBlocking(cc_socket s, cc_bool nonblocking) {
 	return ERR_NOT_SUPPORTED;
 }
 
-extern int interop_SocketClose(int sock);
+extern int CC_socket_close(int sock);
 void Socket_Close(cc_socket s) {
-	interop_SocketClose(s);
+	CC_socket_close(s);
 }
 
-extern int interop_SocketConnect(int sock, const cc_uint8* host, int port);
+extern int CC_socket_connect(int sock, const cc_uint8* host, int port);
 cc_result Socket_Connect(cc_socket s, const void* addr, int addrSize) {
-	/* size is used to store port number instead */
-	/* returned result is negative for error */
-	int res = -interop_SocketConnect(s, addr, addrSize);
+	// size is used to store port number instead
+	// returned result is negative for error
+	int res = -CC_socket_connect(s, addr, addrSize);
 
 	/* error returned when invalid address provided */
 	if (res == _EHOSTUNREACH) return ERR_INVALID_ARGUMENT;
 	return res;
 }
 
-extern int interop_SocketRecv(int sock, void* data, int len);
+extern int CC_socket_recv(int sock, void* data, int len);
 cc_result Socket_Read(cc_socket s, cc_uint8* data, cc_uint32 count, cc_uint32* read) {
 	int res; 
 	*read = 0;
 
-	// interop_SocketRecv only reads one WebSocket frame at most, hence call it multiple times
+	// interop_SocketRecv only reads at most one WebSocket frame, so call it multiple times
 	while (count) {
-		// returned result is negative for error
-		res = interop_SocketRecv(s, data, count);
+		res = CC_socket_recv(s, data, count);
 
-		if (res >= 0) {
-			*read += res;
-			data  += res; count -= res;
-		} else {
+		if (res < 0) {
 			// EAGAIN when no more data available
 			if (res == -_EAGAIN) return *read == 0 ? _EAGAIN : 0;
-
 			return -res;
 		}
+
+		*read += res;
+		data  += res; 
+		count -= res;
 	}
 	return 0;
 }
 
-extern int interop_SocketSend(int sock, const void* data, int len);
+extern int CC_socket_send(int sock, const void* data, int len);
 cc_result Socket_Write(cc_socket s, const cc_uint8* data, cc_uint32 count, cc_uint32* modified) {
-	/* returned result is negative for error */
-	int res = interop_SocketSend(s, data, count);
+	// returned result is negative for error */
+	int res = CC_socket_send(s, data, count);
 
-	if (res >= 0) {
-		*modified = res; return 0;
-	} else {
+	if (res < 0) {
 		*modified = 0; return -res;
+	} else {
+		*modified = res; return 0;
 	}
 }
 
-extern int interop_SocketWritable(int sock, cc_bool* writable);
+extern int CC_socket_writable(int sock, cc_bool* writable);
 cc_result Socket_Poll(cc_socket s, int timeoutMS, int mode, cc_bool* success) {
 	// NOTE: Can't implement timeout
 	// TODO read poll isn't used anyways so far
 	if (timeoutMS || (mode == SOCKET_POLL_READ)) Process_Abort("poll unsupported");
-	// returned result is negative for error
-	return -interop_SocketWritable(s, success);
+
+	return -CC_socket_writable(s, success);
 }
 
 
@@ -389,7 +387,7 @@ extern int interop_IsIOS(void);
 void Platform_Init(void) {
 	interop_InitModule();
 	interop_InitFilesystem();
-	interop_InitSockets();
+	CC_sockets_init();
 
 	if (interop_IsAndroid() || interop_IsIOS())
 		Platform_AppNameSuffix = mobileAppName;

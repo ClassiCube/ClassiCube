@@ -5,16 +5,16 @@ struct AudioContext { int contextID, count; void* data; };
 #include "../_AudioBase.h"
 #include "../Funcs.h"
 
-extern int  interop_InitAudio(void);
-extern int  interop_AudioCreate(void);
-extern void interop_AudioClose(int contextID);
-extern int  interop_AudioPlay(int contextID, const void* name, int rate);
-extern int  interop_AudioPoll(int contextID, int* inUse);
-extern int  interop_AudioVolume(int contextID, int volume);
-extern int  interop_AudioDescribe(int res, char* buffer, int bufferLen);
+extern int  CC_audio_init(void);
+extern int  CC_audio_create(void);
+extern void CC_audio_close(int contextID);
+extern int  CC_audio_play(int contextID, const void* name, int rate);
+extern int  CC_audio_poll(int contextID, int* inUse);
+extern int  CC_audio_volume(int contextID, int volume);
+extern int  CC_audio_describe(int res, char* buffer, int bufferLen);
 
 cc_bool AudioBackend_Init(void) {
-	cc_result res = interop_InitAudio();
+	cc_result res = CC_audio_init();
 	if (res) { Audio_Warn(res, "initing WebAudio context"); return false; }
 	return true;
 }
@@ -24,19 +24,19 @@ void AudioBackend_Free(void) { }
 
 cc_result Audio_Init(struct AudioContext* ctx, int buffers) {
 	ctx->count     = buffers;
-	ctx->contextID = interop_AudioCreate();
+	ctx->contextID = CC_audio_create();
 	ctx->data      = NULL;
 	return 0;
 }
 
 void Audio_Close(struct AudioContext* ctx) {
-	if (ctx->contextID) interop_AudioClose(ctx->contextID);
+	if (ctx->contextID) CC_audio_close(ctx->contextID);
 	ctx->contextID = 0;
 	ctx->count     = 0;
 }
 
 void Audio_SetVolume(struct AudioContext* ctx, int volume) {
-	interop_AudioVolume(ctx->contextID, volume);
+	CC_audio_volume(ctx->contextID, volume);
 }
 
 
@@ -73,13 +73,13 @@ cc_bool SoundContext_FastPlay(struct AudioContext* ctx, struct AudioData* data) 
 }
 
 cc_result SoundContext_PlayData(struct AudioContext* ctx, struct AudioData* data) {
-	return interop_AudioPlay(ctx->contextID, data->chunk.data, data->rate);
+	return CC_audio_play(ctx->contextID, data->chunk.data, data->rate);
 }
 
 cc_result SoundContext_PollBusy(struct AudioContext* ctx, cc_bool* isBusy) {
 	int inUse = 1;
 	cc_result res;
-	if ((res = interop_AudioPoll(ctx->contextID, &inUse))) return res;
+	if ((res = CC_audio_poll(ctx->contextID, &inUse))) return res;
 
 	*isBusy = inUse > 0;
 	return 0;
@@ -91,7 +91,7 @@ cc_result SoundContext_PollBusy(struct AudioContext* ctx, cc_bool* isBusy) {
 *#########################################################################################################################*/
 cc_bool Audio_DescribeError(cc_result res, cc_string* dst) {
 	char buffer[NATIVE_STR_LEN];
-	int len = interop_AudioDescribe(res, buffer, NATIVE_STR_LEN);
+	int len = CC_audio_describe(res, buffer, NATIVE_STR_LEN);
 
 	String_AppendUtf8(dst, buffer, len);
 	return len > 0;

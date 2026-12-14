@@ -957,7 +957,7 @@ struct X11Textbox {
 static void X11Textbox_Measure(struct X11Textbox* t, XFontStruct* font) {
 	cc_string str = String_FromCStr(t->text), line;
 	XCharStruct overall;
-	int direction, ascent, descent, lines = 0;
+	int direction, ascent = 0, descent = 0, lines = 0;
 
 	for (; str.length; lines++) {
 		String_UNSAFE_SplitBy(&str, '\n', &line);
