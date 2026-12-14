@@ -36,7 +36,7 @@ int String_Length(const char* raw);
 /* Constructs a string from a (maybe null terminated) buffer. */
 CC_NOINLINE cc_string String_FromRaw(STRING_REF char* buffer, int capacity);
 /* Constructs a string from a null-terminated string. */
-CC_API cc_string String_FromCStr(STRING_REF const char* buffer);
+CC_API cc_string String_FromReadonly(STRING_REF const char* buffer);
 /* Constructs a string from a compile time array, that may have arbitary actual length of data at runtime */
 #define String_FromRawArray(buffer) String_FromRaw(buffer, sizeof(buffer))
 /* Constructs a string from a null-terminated string. */

@@ -13,7 +13,7 @@ mergeInto(LibraryManager.library, {
   },
   CC_socket_create: function() {
     var sock = {
-      error: null, // Used by interop_SocketWritable
+      error: null, // Used by CC_socket_writable
       recv_queue: [],
       socket: null,
     };

@@ -23,7 +23,7 @@ mergeInto(LibraryManager.library, {
       }
       return 0;
     } catch (err) {
-      return _interop_AudioLog(err)
+      return _CC_audio_log(err)
     }
   },
   CC_audio_init__deps: ['CC_audio_log'],
@@ -58,7 +58,7 @@ mergeInto(LibraryManager.library, {
     // do we need to download this file?
     if (!AUDIO.seen.hasOwnProperty(name)) {
       AUDIO.seen[name] = true;
-      _interop_AudioDownload(name);
+      _CC_audio_download(name);
       return 0;
     }
 

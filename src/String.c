@@ -27,7 +27,7 @@ cc_string String_FromRaw(STRING_REF char* buffer, int capacity) {
 	return String_Init(buffer, String_CalcLen(buffer, capacity), capacity);
 }
 
-cc_string String_FromCStr(STRING_REF const char* buffer) {
+cc_string String_FromReadonly(STRING_REF const char* buffer) {
 	int len = String_Length(buffer);
 	return String_Init((char*)buffer, len, len);
 }
