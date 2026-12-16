@@ -1,5 +1,5 @@
 #include "Resources.h"
-#ifdef CC_BUILD_RESOURCES
+#if defined CC_BUILD_RESOURCES && !defined CC_BUILD_NOLAUNCHER
 #include "Funcs.h"
 #include "String_.h"
 #include "Constants.h"

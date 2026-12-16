@@ -176,20 +176,23 @@ static void ButtonWidget_Render(void* widget) {
 }
 
 static PackedCol ButtonWidget_BackColor(struct ButtonWidget* w) {
-	GfxResourceID id = Gui.ClassicTexture ? Gui.GuiClassicTex : Gui.GuiTex;
+	GfxResourceID tex = Gui.ClassicTexture ? Gui.GuiClassicTex : Gui.GuiTex;
 	struct LauncherTheme theme;
+	PackedCol color;
+	if (tex) return w->color;
 
-	if (id) return w->color;
-#ifdef CC_BUILD_WEB /* TODO refactor web handling */
-	return w->color;
+	/* Avoid white button background when no GUI textures */
+#ifdef CC_BUILD_NOLAUNCHER
+	/* Same as Launcher_ClassicTheme */
+	color = PackedCol_Make(111, 111, 111, 255);
 #else
-	/* Avoid white button background */
 	LauncherTheme_Load(&theme);
 
-	return PackedCol_Make(BitmapCol_R(theme.ButtonForeColor), 
+	color = PackedCol_Make(BitmapCol_R(theme.ButtonForeColor), 
 						  BitmapCol_G(theme.ButtonForeColor), 
 						  BitmapCol_B(theme.ButtonForeColor), 255);
 #endif
+	return PackedCol_Tint(color, w->color);
 }
 
 static void ButtonWidget_BuildMesh(void* widget, struct VertexTextured** vertices) {

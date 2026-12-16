@@ -1,5 +1,5 @@
 #include "LWeb.h"
-#ifndef CC_DISABLE_LAUNCHER
+#ifndef CC_BUILD_NOLAUNCHER
 #include "String_.h"
 #include "Launcher.h"
 #include "Platform.h"

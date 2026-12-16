@@ -1,5 +1,5 @@
 #include "Launcher.h"
-#ifndef CC_BUILD_WEB
+#ifndef CC_BUILD_NOLAUNCHER
 #include "String_.h"
 #include "LScreens.h"
 #include "LWidgets.h"

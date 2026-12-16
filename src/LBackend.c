@@ -1,5 +1,5 @@
 #include "LBackend.h"
-#if defined CC_DISABLE_LAUNCHER
+#if defined CC_BUILD_NOLAUNCHER
 /* e.g. web backend doesn't use the launcher */
 #elif defined CC_BUILD_WIN_TEST
 /* Testing windows UI backend */

@@ -300,7 +300,7 @@ typedef cc_uint8  cc_bool;
 	#define CC_BUILD_NOMUSIC
 	#define CC_BUILD_NOSOUNDS
 	#define CC_BUILD_FPU CC_FPU_MODE_MINIMAL
-	#undef  CC_BUILD_RESOURCES
+	#define CC_BUILD_NOLAUNCHER
 	#undef  CC_BUILD_ADVLIGHTING
 	#undef  CC_BUILD_NETWORKING
 	#undef  CC_BUILD_FILESYSTEM
@@ -445,11 +445,10 @@ typedef cc_uint8  cc_bool;
 	#define CC_BUILD_NOMUSIC
 	#define CC_BUILD_MINFILES
 	#define CC_BUILD_COOPTHREADED
+	#define CC_BUILD_NOLAUNCHER
 	#undef  CC_BUILD_FREETYPE
-	#undef  CC_BUILD_RESOURCES
 	#undef  CC_BUILD_PLUGINS
 	#define DEFAULT_GFX_BACKEND CC_GFX_BACKEND_GL2
-	#define CC_DISABLE_LAUNCHER
 #elif defined __GNU__ /* TODO: Update this once Hurd supports Sound, OpenGL */
 	#define CC_BUILD_GNU
 	#define CC_BUILD_POSIX
@@ -554,7 +553,7 @@ typedef cc_uint8  cc_bool;
 	#define CC_BUILD_NOSOUNDS
 	#define CC_BUILD_MAXSTACK (8 * 1024) /* TODO verify */
 	#define CC_BUILD_FPU_MODE CC_FPU_MODE_MINIMAL
-	#undef  CC_BUILD_RESOURCES
+	#define CC_BUILD_NOLAUNCHER
 	#undef  CC_BUILD_NETWORKING
 	#undef  CC_BUILD_ADVLIGHTING
 	#undef  CC_BUILD_FILESYSTEM
@@ -653,7 +652,7 @@ typedef cc_uint8  cc_bool;
 	#define CC_BUILD_NOSOUNDS
 	#define CC_BUILD_MAXSTACK (64 * 1024)
 	#define CC_BUILD_FPU_MODE CC_FPU_MODE_MINIMAL
-	#undef  CC_BUILD_RESOURCES
+	#define CC_BUILD_NOLAUNCHER
 	#undef  CC_BUILD_NETWORKING
 	#undef  CC_BUILD_ADVLIGHTING
 	#undef  CC_BUILD_FILESYSTEM
