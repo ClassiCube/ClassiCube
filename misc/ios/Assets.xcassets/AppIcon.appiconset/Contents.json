@@ -7,9 +7,27 @@
       "scale" : "2x"
     },
     {
+      "size" : "57x57",
+      "idiom" : "iphone",
+      "filename" : "CC_57.png",
+      "scale" : "1x"
+    },
+    {
       "size" : "40x40",
       "idiom" : "iphone",
       "filename" : "CC_80.png",
+      "scale" : "2x"
+    },
+    {
+      "size" : "72x72",
+      "idiom" : "iphone",
+      "filename" : "CC_72.png",
+      "scale" : "1x"
+    },
+    {
+      "size" : "57x57",
+      "idiom" : "iphone",
+      "filename" : "CC_114.png",
       "scale" : "2x"
     },
     {
@@ -22,6 +40,12 @@
       "size" : "60x60",
       "idiom" : "iphone",
       "filename" : "CC_120.png",
+      "scale" : "2x"
+    },
+    {
+      "size" : "72x72",
+      "idiom" : "iphone",
+      "filename" : "CC_144.png",
       "scale" : "2x"
     },
     {

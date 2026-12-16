@@ -27,7 +27,9 @@
 			<key>CFBundleIconFiles</key>
 			<array>
 				<string>AppIcon40x40</string>
+				<string>AppIcon57x57</string>
 				<string>AppIcon60x60</string>
+				<string>AppIcon72x72</string>
 			</array>
 		</dict>
 	</dict>
