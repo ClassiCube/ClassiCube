@@ -1299,7 +1299,7 @@ static void CPE_ExtAddEntity2(cc_uint8* data) {
 static void CPE_BulkBlockUpdate(cc_uint8* data) {
 	cc_int32 indices[BULK_MAX_BLOCKS];
 	BlockID blocks[BULK_MAX_BLOCKS];
-	int index, i;
+	int index, i, volume;
 	int x, y, z;
 	int count = 1 + *data++;
 
@@ -1314,7 +1314,8 @@ static void CPE_BulkBlockUpdate(cc_uint8* data) {
 	data += BULK_MAX_BLOCKS;
 
 	if (IsSupported(extBlocks_Ext)) {
-		for (i = 0; i < count; i += 4) {
+		for (i = 0; i < count; i += 4) 
+		{
 			cc_uint8 flags = data[i >> 2];
 			blocks[i + 0] |= (BlockID)((flags & 0x03) << 8);
 			blocks[i + 1] |= (BlockID)((flags & 0x0C) << 6);
@@ -1324,9 +1325,11 @@ static void CPE_BulkBlockUpdate(cc_uint8* data) {
 		data += BULK_MAX_BLOCKS / 4;
 	}
 
-	for (i = 0; i < count; i++) {
+	volume = World.Width * World.Height * World.Length;
+	for (i = 0; i < count; i++) 
+	{
 		index = indices[i];
-		if (index < 0 || index >= World.Volume) continue;
+		if (index < 0 || index >= volume) continue;
 		World_Unpack(index, x, y, z);
 
 #ifdef EXTENDED_BLOCKS

@@ -11,6 +11,7 @@
 
 static const struct MapGenerator* gen_active;
 BlockRaw* Gen_Blocks;
+static int gen_volume;
 
 volatile float Gen_CurrentProgress;
 volatile const char* Gen_CurrentState;
@@ -90,8 +91,10 @@ void Gen_Start(const struct MapGenerator* gen, int seed,
 	World.Seed = seed;
 
 	gen_active = gen;
+	gen_volume = World_CalcVolume();
+
 	Gen_Reset();
-	Gen_Blocks = (BlockRaw*)Mem_TryAlloc(World.Volume, 1);
+	Gen_Blocks = (BlockRaw*)Mem_TryAlloc(gen_volume, 1);
 
 	if (!Gen_Blocks || !gen->Prepare(seed)) {
 		Window_ShowDialog("Out of memory", "Not enough free memory to generate a map that large.\nTry a smaller size.");
@@ -437,7 +440,7 @@ static void NotchyGen_CarveCaves(void) {
 	int cenX, cenY, cenZ;
 	int i, j;
 
-	cavesCount       = World.Volume / 8192;
+	cavesCount       = gen_volume / 8192;
 	Gen_CurrentState = "Carving caves";
 	for (i = 0; i < cavesCount; i++) {
 		Gen_CurrentProgress = (float)i / cavesCount;
@@ -481,7 +484,7 @@ static void NotchyGen_CarveOreVeins(float abundance, const char* state, BlockRaw
 	float radius;
 	int i, j;
 
-	numVeins         = (int)(World.Volume * abundance / 16384);
+	numVeins         = (int)(gen_volume * abundance / 16384);
 	Gen_CurrentState = state;
 	for (i = 0; i < numVeins; i++) {
 		Gen_CurrentProgress = (float)i / numVeins;
@@ -654,7 +657,7 @@ static void NotchyGen_PlantMushrooms(void) {
 	int i, j, k, index;
 
 	if (Game_Version.Version < VERSION_0023) return;
-	numPatches       = World.Volume / 2000;
+	numPatches       = gen_volume / 2000;
 	Gen_CurrentState = "Planting mushrooms";
 
 	for (i = 0; i < numPatches; i++) {

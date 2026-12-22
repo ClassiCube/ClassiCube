@@ -13,6 +13,7 @@
 
 struct _WorldData World;
 static char nameBuffer[STRING_SIZE];
+
 /*########################################################################################################################*
 *----------------------------------------------------------World----------------------------------------------------------*
 *#########################################################################################################################*/
@@ -67,7 +68,7 @@ void World_SetNewMap(BlockRaw* blocks, int width, int height, int length) {
 	World.Blocks      = blocks;
 	World.Name.length = 0;
 
-	if (!World.Volume) World.Blocks = NULL;
+	if (!World_CalcVolume()) World.Blocks = NULL;
 #ifdef EXTENDED_BLOCKS
 	/* .cw maps may have set this to a non-NULL when importing */
 	if (!World.Blocks2) {
@@ -85,8 +86,7 @@ void World_SetNewMap(BlockRaw* blocks, int width, int height, int length) {
 }
 
 CC_NOINLINE void World_SetDimensions(int width, int height, int length) {
-	World.Width  = width; World.Height = height; World.Length = length;
-	World.Volume = width * height * length;
+	World.Width = width; World.Height = height; World.Length = length;
 
 	World.OneY = width * length;
 	World.MaxX = width  - 1;
@@ -115,7 +115,8 @@ void World_OutOfMemory(void) {
 
 #ifdef EXTENDED_BLOCKS
 static CC_NOINLINE void LazyInitUpper(int i, BlockID block) {
-	BlockRaw* data = (BlockRaw*)Mem_TryAllocCleared(World.Volume, 1);
+	int volume     = World_CalcVolume();
+	BlockRaw* data = (BlockRaw*)Mem_TryAllocCleared(volume, 1);
 	if (!data) { World_OutOfMemory(); return; }
 
 	World_SetMapUpper(data);
@@ -149,6 +150,15 @@ BlockID World_GetPhysicsBlock(int x, int y, int z) {
 
 BlockID World_SafeGetBlock(int x, int y, int z) {
 	return World_Contains(x, y, z) ? World_GetBlock(x, y, z) : BLOCK_AIR;
+}
+
+cc_bool World_CheckVolume(int width, int height, int length) {
+	cc_uint64 volume = (cc_uint64)width * height * length;
+	return volume <= Int32_MaxValue;
+}
+
+int World_CalcVolume(void) {
+	return World.Width * World.Height * World.Length;
 }
 
 
