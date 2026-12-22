@@ -95,14 +95,16 @@ Copyright 2014-2025 ClassiCube | Licensed under BSD-3
 #define JAVA_ERR_JCLASS_REFERENCE    0xCCDED04AUL /* Reference refers to non-existent ClassDescriptor */
 #define JAVA_ERR_JOBJECT_FLAGS       0xCCDED04BUL /* Object class isn't deserialisable */
 #define JAVA_ERR_JVALUE_TYPE         0xCCDED04CUL /* Value data type is invalid */
-/* 4D, 4E currently unassigned */
+/* 4D currently unassigned */
 
-#define SOCK_ERR_UNKNOWN_HOST   0xCCDED04FUL /* Host (e.g. "example.com") was unknown to the DNS server(s) */
+#define NBT_ERR_MAX_DEPTH      0xCCDED04EUL /* NBT tag depth exceeds internal limit */
 
-#define NBT_ERR_UNKNOWN     0xCCDED050UL /* NBT tag has an unknown type */
-#define CW_ERR_ROOT_TAG     0xCCDED051UL /* NBT root tag isn't a Compound tag */
-#define CW_ERR_STRING_LEN   0xCCDED052UL /* NBT string is too long */
-#define CW_ERR_UUID_LEN     0xCCDED053UL /* Map UUID byte array length is not 16 */
+#define SOCK_ERR_UNKNOWN_HOST  0xCCDED04FUL /* Host (e.g. "example.com") was unknown to the DNS server(s) */
+
+#define NBT_ERR_UNKNOWN        0xCCDED050UL /* NBT tag has an unknown type */
+#define CW_ERR_ROOT_TAG        0xCCDED051UL /* NBT root tag isn't a Compound tag */
+#define CW_ERR_STRING_LEN      0xCCDED052UL /* NBT string is too long */
+#define CW_ERR_UUID_LEN        0xCCDED053UL /* Map UUID byte array length is not 16 */
 
 #define AL_ERR_INIT_DEVICE     0xCCDED054UL /* Unknown error occurred creating OpenAL device */
 #define AL_ERR_INIT_CONTEXT    0xCCDED055UL /* Unknown error occurred creating OpenAL context */

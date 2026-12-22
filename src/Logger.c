@@ -82,6 +82,7 @@ static const char* GetCCErrorDesc(cc_result res) {
 	case PNG_ERR_TOO_SMALL:        return "Image <= 0 pixels in size";
 	case PNG_ERR_MULTI_HDRS:       return "Image has more than one header";
 
+	case NBT_ERR_MAX_DEPTH: return "NBT tag depth exceeded";
 	case NBT_ERR_UNKNOWN:   return "Unknown NBT tag type";
 	case CW_ERR_ROOT_TAG:   return "Invalid root NBT tag";
 	case CW_ERR_STRING_LEN: return "NBT string too long";

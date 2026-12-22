@@ -329,6 +329,7 @@ struct NbtTag;
 struct NbtTag {
 	struct NbtTag* parent;
 	cc_uint8  type;
+	cc_uint16 depth;
 	cc_string name;
 	cc_uint32 dataSize; /* size of data for arrays */
 
@@ -417,8 +418,9 @@ static cc_result Nbt_ReadString(struct Stream* stream, cc_string* str) {
 }
 
 typedef void (*Nbt_Callback)(struct NbtTag* tag);
-static cc_result Nbt_ReadTag(cc_uint8 typeId, cc_bool readTagName, struct Stream* stream, 
-							struct NbtTag* parent, Nbt_Callback callback, int listIndex) {
+static cc_result Nbt_ReadTag(cc_uint8 typeId, struct Stream* stream, int depth,
+							struct NbtTag* parent, Nbt_Callback callback,
+							cc_bool readTagName, int listIndex) {
 	struct NbtTag tag;
 	cc_uint8 childType;
 	cc_uint8 tmp[5];	
@@ -426,8 +428,11 @@ static cc_result Nbt_ReadTag(cc_uint8 typeId, cc_bool readTagName, struct Stream
 	cc_uint32 i, count;
 	
 	if (typeId == NBT_END) return 0;
+	if (depth > 32) return NBT_ERR_MAX_DEPTH;
+
 	tag.type      = typeId; 
 	tag.parent    = parent;
+	tag.depth     = depth;
 	tag.dataSize  = 0;
 	tag.listIndex = listIndex;
 	String_InitArray(tag.name, tag._nameBuffer);
@@ -477,18 +482,22 @@ static cc_result Nbt_ReadTag(cc_uint8 typeId, cc_bool readTagName, struct Stream
 		childType = tmp[0];
 		count = Mem_ReadU32_BE(&tmp[1]);
 
-		for (i = 0; i < count; i++) {
-			res = Nbt_ReadTag(childType, false, stream, &tag, callback, i);
+		for (i = 0; i < count; i++) 
+		{
+			res = Nbt_ReadTag(childType, stream, depth + 1, 
+								&tag, callback, false, i);
 			if (res) break;
 		}
 		break;
 
 	case NBT_DICT:
-		for (;;) {
+		for (;;) 
+		{
 			if ((res = stream->ReadU8(stream, &childType))) break;
 			if (childType == NBT_END) break;
 
-			res = Nbt_ReadTag(childType, true, stream, &tag, callback, 0);
+			res = Nbt_ReadTag(childType, stream, depth + 1, 
+								&tag, callback, true, 0);
 			if (res) break;
 		}
 		break;
@@ -529,7 +538,7 @@ static cc_result Nbt_Read(struct Stream* stream, Nbt_Callback callback) {
 	if ((res = compStream.ReadU8(&compStream, &tag))) return res;
 
 	if (tag != NBT_DICT) return CW_ERR_ROOT_TAG;
-	return Nbt_ReadTag(NBT_DICT, true, &compStream, NULL, callback, 0);
+	return Nbt_ReadTag(NBT_DICT, &compStream, 0, NULL, callback, true, 0);
 }
 
 
@@ -860,11 +869,7 @@ static void Cw_Callback_5(struct NbtTag* tag) {
 }
 
 static void Cw_Callback(struct NbtTag* tag) {
-	struct NbtTag* tmp = tag->parent;
-	int depth = 0;
-	while (tmp) { depth++; tmp = tmp->parent; }
-
-	switch (depth) {
+	switch (tag->depth) {
 	case 1: Cw_Callback_1(tag); return;
 	case 2: Cw_Callback_2(tag); return;
 	case 4: Cw_Callback_4(tag); return;
@@ -1459,11 +1464,7 @@ static void MCLevel_Callback_3(struct NbtTag* tag) {
 }
 
 static void MCLevel_Callback(struct NbtTag* tag) {
-	struct NbtTag* tmp = tag->parent;
-	int depth = 0;
-	while (tmp) { depth++; tmp = tmp->parent; }
-
-	switch (depth) {
+	switch (tag->depth) {
 	case 2: MCLevel_Callback_2(tag); return;
 	case 3: MCLevel_Callback_3(tag); return;
 	}
