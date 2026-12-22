@@ -70,10 +70,11 @@ cc_result Map_LoadFrom(const cc_string* path) {
 	struct Stream stream;
 	cc_filepath raw_path;
 	cc_result res;
+	int volume;
 
 	Game_Reset();
 	spawn_point = &update;
-	import_vol  = 0;
+	import_vol  = -1;
 
 	Platform_EncodePath(&raw_path, path);
 	res = Stream_OpenPath(&stream, &raw_path);
@@ -83,6 +84,9 @@ cc_result Map_LoadFrom(const cc_string* path) {
 	if (!imp) {
 		res = ERR_NOT_SUPPORTED;
 	} else if ((res = imp->import(&stream))) {
+		World_Reset();
+	} else if (import_vol != -1 && import_vol != (volume = World_CalcVolume())) {
+		Chat_Add2("&cBlocks array size (%i) does not match volume of map (%i)", &import_vol, &volume);
 		World_Reset();
 	}
 
