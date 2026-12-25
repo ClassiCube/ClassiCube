@@ -12,13 +12,13 @@
 #include "../ExtMath.h"
 #include "../Options.h"
 
+#include "../VirtualCursor.h"
+
 #include <io/pad.h>
-#include <io/kb.h> 
+#include <io/kb.h>
+#include <io/mouse.h>
 #include <sysutil/sysutil.h>
 #include <sysutil/video.h>
-
-static KbInfo   kb_info;
-static KbData   kb_data;
 static KbConfig kb_config;
 
 static void sysutil_callback(u64 status, u64 param, void* usrdata) {
@@ -61,6 +61,8 @@ void Window_Init(void) {
 	ioKbInit(MAX_KB_PORT_NUM);
 	ioKbSetCodeType(0, KB_CODETYPE_RAW);
 	ioKbGetConfiguration(0, &kb_config);
+
+	ioMouseInit(1);
 }
 
 void Window_Free(void) { }
@@ -89,6 +91,7 @@ void Window_RequestClose(void) {
 *#########################################################################################################################*/
 #define MAX_KEYCODE_MAPPINGS 148
 static char now_pressed[MAX_KEYCODE_MAPPINGS], was_pressed[MAX_KEYCODE_MAPPINGS];
+static KbData kb_data;
 
 static int MapKey(int k) {
 	if (k >= KB_RAWKEY_A      && k <= KB_RAWKEY_Z)      return 'A'       + (k - KB_RAWKEY_A);
@@ -230,6 +233,10 @@ static void ProcessKBTextInput(void) {
 }
 
 static void ProcessKBInput(void) {
+	KbInfo info; info.status[0] = 0;
+	ioKbGetInfo(&info);
+	if (!info.status[0]) return;
+
 	int res = ioKbRead(0, &kb_data);
 	Input.Sources |= INPUT_SOURCE_NORMAL;
 
@@ -242,14 +249,34 @@ static void ProcessKBInput(void) {
 
 
 /*########################################################################################################################*
+*----------------------------------------------------Mouse processing-----------------------------------------------------*
+*#########################################################################################################################*/
+static void ProcessMouseInput(float delta) {
+	mouseInfo info; info.status[0] = 0;
+	ioMouseGetInfo(&info);
+	if (!info.status[0]) return;
+
+	mouseData data = { 0 };
+	if (ioMouseGetData(0, &data) || !data.update) return;
+
+	Input_SetNonRepeatable(CCMOUSE_L,  data.buttons & 0x01);
+	Input_SetNonRepeatable(CCMOUSE_R,  data.buttons & 0x02);
+	Input_SetNonRepeatable(CCMOUSE_M,  data.buttons & 0x04);
+	Input_SetNonRepeatable(CCMOUSE_X1, data.buttons & 0x08);
+	Input_SetNonRepeatable(CCMOUSE_X2, data.buttons & 0x10);
+	Mouse_ScrollVWheel(data.wheel * 0.5f);
+
+	VirtualCursor_Update(data.x_axis, data.y_axis, delta);
+}
+
+
+/*########################################################################################################################*
 *----------------------------------------------------Input processing-----------------------------------------------------*
 *#########################################################################################################################*/
 void Window_ProcessEvents(float delta) {
-	ioKbGetInfo(&kb_info);
-	if (kb_info.status[0]) ProcessKBInput();
+	ProcessKBInput();
+	ProcessMouseInput(delta);
 }
-
-void Cursor_SetPosition(int x, int y) { } // Makes no sense for PS Vita
 
 void Window_EnableRawMouse(void)  { Input.RawMode = true; }
 void Window_UpdateRawMouse(void)  {  }
