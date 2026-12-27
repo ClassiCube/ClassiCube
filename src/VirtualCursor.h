@@ -80,6 +80,7 @@ static CC_INLINE void VirtualCursor_Update(int x, int y, float delta) {
 	float scale;
 	if (!vc_hooked) {
 		Pointer_SetPosition(0, Window_Main.Width / 2, Window_Main.Height / 2);
+		Input.Sources |= INPUT_SOURCE_NORMAL;
 	}
 	VirtualCursor_SetPosition(Pointers[0].x + x, Pointers[0].y + y);
 	

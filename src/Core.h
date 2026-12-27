@@ -78,8 +78,8 @@ Copyright 2014-2025 ClassiCube | Licensed under BSD-3
 	#endif
 	
 	#define CC_HAS_MISC
-	#ifdef __BIG_ENDIAN__
-	#define CC_BIG_ENDIAN
+	#if defined(__BIG_ENDIAN__) || (defined(__BYTE_ORDER__) && __BYTE_ORDER__ == __ORDER_BIG_ENDIAN__)
+		#define CC_BIG_ENDIAN
 	#endif
 #elif __MWERKS__
 	/* TODO: Is there actual attribute support for CC_API etc somewhere? */

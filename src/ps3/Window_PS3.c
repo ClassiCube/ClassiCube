@@ -58,11 +58,14 @@ void Window_Init(void) {
 	DisplayInfo.ContentOffsetY = Option_GetOffsetY(20);
 	Window_Main.SoftKeyboard   = SOFT_KEYBOARD_VIRTUAL;
 
-	ioKbInit(MAX_KB_PORT_NUM);
+	int res = ioKbInit(MAX_KB_PORT_NUM);
+	if (res) Platform_Log1("Error %h initing keyboard", &res);
+
 	ioKbSetCodeType(0, KB_CODETYPE_RAW);
 	ioKbGetConfiguration(0, &kb_config);
 
-	ioMouseInit(1);
+	res = ioMouseInit(1);
+	if (res) Platform_Log1("Error %h initing mouse", &res);
 }
 
 void Window_Free(void) { }

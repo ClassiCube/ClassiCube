@@ -704,9 +704,11 @@ void Gfx_SetVSync(cc_bool vsync) {
 static void ResetFrameState(void) {
 	// Seems these states aren't persisted across frames
 	// TODO: Why is that
-	rsxSetAlphaFunc(context, GCM_GREATER, 0.5f);
+	RSX_set_alpha_test_func(context, GCM_GREATER);
+	RSX_set_alpha_test_ref(context,  127);
+
 	rsxSetBlendFunc(context, GCM_SRC_ALPHA, GCM_ONE_MINUS_SRC_ALPHA, GCM_SRC_ALPHA, GCM_ONE_MINUS_SRC_ALPHA);
-        rsxSetBlendEquation(context, GCM_FUNC_ADD, GCM_FUNC_ADD);
+	rsxSetBlendEquation(context, GCM_FUNC_ADD, GCM_FUNC_ADD);
         
 	rsxSetColorMaskMrt(context, 0);
 	rsxSetClearColor(context, clearColor);
