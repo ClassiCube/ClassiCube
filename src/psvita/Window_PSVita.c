@@ -118,12 +118,6 @@ void Window_ProcessEvents(float delta) {
 	// TODO figure out a way to use the back panel
 }
 
-void Cursor_SetPosition(int x, int y) { } // Makes no sense for PS Vita
-
-void Window_EnableRawMouse(void)  { Input.RawMode = true; }
-void Window_UpdateRawMouse(void)  {  }
-void Window_DisableRawMouse(void) { Input.RawMode = false; }
-
 
 /*########################################################################################################################*
 *-------------------------------------------------------Gamepads----------------------------------------------------------*
@@ -280,7 +274,7 @@ static void DisplayDialog(const char* msg) {
 	DQ_OnNextFrame = prevCallback;
 }
 
-void Window_ShowDialog(const char* title, const char* msg) {
+static void ShowDialogCore(const char* title, const char* msg) {
 	/* TODO implement */
 	Platform_LogConst(title);
 	Platform_LogConst(msg);

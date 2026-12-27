@@ -74,12 +74,6 @@ void Window_RequestClose(void) {
 void Window_ProcessEvents(float delta) {
 }
 
-void Cursor_SetPosition(int x, int y) { } // Makes no sense for Xbox
-
-void Window_EnableRawMouse(void)  { Input.RawMode = true;  }
-void Window_DisableRawMouse(void) { Input.RawMode = false; }
-void Window_UpdateRawMouse(void)  { }
-
 
 /*########################################################################################################################*
 *-------------------------------------------------------Gamepads----------------------------------------------------------*
@@ -194,10 +188,6 @@ void Window_FreeFramebuffer(struct Bitmap* bmp) {
 /*########################################################################################################################*
 *-------------------------------------------------------Misc/Other--------------------------------------------------------*
 *#########################################################################################################################*/
-void Window_ShowDialog(const char* title, const char* msg) {
-	VirtualDialog_Show(title, msg, false);
-}
-
 cc_result Window_OpenFileDialog(const struct OpenFileDialogArgs* args) {
 	return ERR_NOT_SUPPORTED;
 }

@@ -1,6 +1,11 @@
 #define CC_ALWAYS_FULLSCREEN
-#define CC_NO_CURSOR
 #define CC_VIRTUAL_KEYBOARD
+
+#include <gccore.h>
+#if !defined HW_RVL
+	#define CC_NO_CURSOR
+#endif
+
 #include "../_WindowBase.h"
 #include "../Platform.h"
 #include "../Input.h"
@@ -14,7 +19,6 @@
 #include "../Options.h"
 #include "../VirtualDialog.h"
 
-#include <gccore.h>
 #if defined HW_RVL
 #include <ogc/usbmouse.h>
 #include <wiiuse/wpad.h>
@@ -320,7 +324,8 @@ static void ProcessWPADDrag(int res, u32 mods) {
 }
 
 #define FACTOR 2
-void Window_UpdateRawMouse(void)  {
+void Window_UpdateRawMouse(void) {
+	CentreMousePosition();
 	if (!dragActive) return;
 	int x, y;
 	ScanAndGetIRPos(&x, &y);
@@ -335,15 +340,7 @@ void Window_UpdateRawMouse(void)  {
 	
 	dragCurX = x; dragCurY = y;
 }
-#else
-void Cursor_SetPosition(int x, int y) { } // No point in GameCube/Wii
-
-void Window_UpdateRawMouse(void) { }
 #endif
-
-// TODO: Display cursor on Wii when not raw mode
-void Window_EnableRawMouse(void)  { Input.RawMode = true;  }
-void Window_DisableRawMouse(void) { Input.RawMode = false; }
 
 
 /*########################################################################################################################*
@@ -573,10 +570,6 @@ void Window_FreeFramebuffer(struct Bitmap* bmp) {
 *#########################################################################################################################*/
 void Clipboard_GetText(cc_string* value)       { }
 void Clipboard_SetText(const cc_string* value) { }
-
-void Window_ShowDialog(const char* title, const char* msg) {
-	VirtualDialog_Show(title, msg, false);
-}
 
 cc_result Window_OpenFileDialog(const struct OpenFileDialogArgs* args) {
 	return ERR_NOT_SUPPORTED;

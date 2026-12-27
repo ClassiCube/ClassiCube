@@ -1,5 +1,4 @@
 #define CC_ALWAYS_FULLSCREEN
-#define CC_NO_CURSOR
 #define CC_VIRTUAL_KEYBOARD
 #include "../_WindowBase.h"
 #include "../Platform.h"
@@ -281,10 +280,6 @@ void Window_ProcessEvents(float delta) {
 	ProcessMouseInput(delta);
 }
 
-void Window_EnableRawMouse(void)  { Input.RawMode = true; }
-void Window_UpdateRawMouse(void)  {  }
-void Window_DisableRawMouse(void) { Input.RawMode = false; }
-
 
 /*########################################################################################################################*
 *-------------------------------------------------------Gamepads----------------------------------------------------------*
@@ -414,7 +409,7 @@ void Window_FreeFramebuffer(struct Bitmap* bmp) {
 /*########################################################################################################################*
 *-------------------------------------------------------Misc/Other--------------------------------------------------------*
 *#########################################################################################################################*/
-void Window_ShowDialog(const char* title, const char* msg) {
+static void ShowDialogCore(const char* title, const char* msg) {
 	/* TODO implement */
 	Platform_LogConst(title);
 	Platform_LogConst(msg);

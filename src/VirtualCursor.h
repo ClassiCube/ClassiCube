@@ -87,11 +87,23 @@ static CC_INLINE void VirtualCursor_Update(int x, int y, float delta) {
 	if (!Input.RawMode) return;
 	scale = (delta * 60.0f) / 2.0f;
 	
-	Event_RaiseRawMove(&PointerEvents.RawMoved, 
-				x * scale, y * scale);
+	Event_RaiseRawMove(&PointerEvents.RawMoved, x * scale, y * scale);
 }
+
 
 void Cursor_SetPosition(int x, int y) {
 	if (vc_hooked) VirtualCursor_SetPosition(x, y);
 }
+
+static void Cursor_DoSetVisible(cc_bool visible) { }
+
+static void Cursor_GetRawPos(int* x, int* y) {
+	*x = Pointers[0].x;
+	*y = Pointers[0].y;
+}
+
+
+void Window_EnableRawMouse(void)  { DefaultEnableRawMouse(); }
+void Window_UpdateRawMouse(void)  { CentreMousePosition(); }
+void Window_DisableRawMouse(void) { DefaultDisableRawMouse(); }  
 

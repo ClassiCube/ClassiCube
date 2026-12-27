@@ -59,17 +59,12 @@ static CC_INLINE void DefaultDisableRawMouse(void) {
 	RegrabMouse();
 	Cursor_SetVisible(true);
 }
+#else
+void Cursor_SetPosition(int x, int y) { }
 
-/* The actual windowing system specific method to display a message box */
-static void ShowDialogCore(const char* title, const char* msg);
-void Window_ShowDialog(const char* title, const char* msg) {
-	/* Ensure cursor is usable while showing message box */
-	cc_bool rawMode = Input.RawMode;
-
-	if (rawMode) Window_DisableRawMouse();
-	ShowDialogCore(title, msg);
-	if (rawMode) Window_EnableRawMouse();
-}
+CC_WEAKFUNC void Window_EnableRawMouse(void)  { Input.RawMode = true; }
+CC_WEAKFUNC void Window_UpdateRawMouse(void)  { }
+CC_WEAKFUNC void Window_DisableRawMouse(void) { Input.RawMode = false; }
 #endif
 
 
@@ -92,6 +87,22 @@ void OnscreenKeyboard_Close(void) {
 	VirtualKeyboard_Close();
 }
 #endif
+
+
+/*########################################################################################################################*
+*--------------------------------------------------------DIALOGS----------------------------------------------------------*
+*#########################################################################################################################*/
+/* The actual windowing system specific method to display a message box */
+static void ShowDialogCore(const char* title, const char* msg);
+
+void Window_ShowDialog(const char* title, const char* msg) {
+	/* Ensure cursor is usable while showing message box */
+	cc_bool rawMode = Input.RawMode;
+
+	if (rawMode) Window_DisableRawMouse();
+	ShowDialogCore(title, msg);
+	if (rawMode) Window_EnableRawMouse();
+}
 
 
 /*########################################################################################################################*

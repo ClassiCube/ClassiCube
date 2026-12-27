@@ -1,5 +1,4 @@
 #define CC_ALWAYS_FULLSCREEN
-#define CC_NO_CURSOR
 #define KB_TILE_WIDTH  16
 #define KB_TILE_HEIGHT 16
 #define CC_VIRTUAL_KEYBOARD
@@ -62,10 +61,6 @@ void Window_RequestClose(void) {
 *#########################################################################################################################*/
 void Window_ProcessEvents(float delta) {
 }
-
-void Window_EnableRawMouse(void)  { Input.RawMode = true;  }
-void Window_DisableRawMouse(void) { Input.RawMode = false; }
-void Window_UpdateRawMouse(void)  { }
 
 static void ProcessMouse(joypad_inputs_t* inputs, float delta) {
 	Input_SetNonRepeatable(CCMOUSE_L, inputs->btn.a);
@@ -188,7 +183,7 @@ void Window_FreeFramebuffer(struct Bitmap* bmp) {
 /*########################################################################################################################*
 *-------------------------------------------------------Misc/Other--------------------------------------------------------*
 *#########################################################################################################################*/
-void Window_ShowDialog(const char* title, const char* msg) {
+static void ShowDialogCore(const char* title, const char* msg) {
 	/* TODO implement */
 	Platform_LogConst(title);
 	Platform_LogConst(msg);

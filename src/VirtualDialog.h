@@ -117,3 +117,11 @@ void VirtualDialog_Show(const char* title, const char* msg, cc_bool oneshot) {
 	Input.DownHook = old_hook;
 	Event_Unregister_(&InputEvents.Down2, NULL, VirtualDialog_OnInputDown);
 }
+
+
+static void ShowDialogCore(const char* title, const char* msg) {
+	Platform_LogConst(title);
+	Platform_LogConst(msg);
+
+	VirtualDialog_Show(title, msg, false);
+}

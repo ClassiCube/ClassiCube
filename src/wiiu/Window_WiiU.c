@@ -143,12 +143,6 @@ void Window_ProcessEvents(float delta) {
 	}
 }
 
-void Window_UpdateRawMouse(void) { }
-
-void Cursor_SetPosition(int x, int y) { }
-void Window_EnableRawMouse(void)  { Input.RawMode = true;  }
-void Window_DisableRawMouse(void) { Input.RawMode = false; }
-
 
 /*########################################################################################################################*
 *-------------------------------------------------------Gamepads----------------------------------------------------------*
@@ -449,7 +443,7 @@ void Window_FreeFramebuffer(struct Bitmap* bmp) {
 void Clipboard_GetText(cc_string* value)       { }
 void Clipboard_SetText(const cc_string* value) { }
 
-void Window_ShowDialog(const char* title, const char* msg) {
+static void ShowDialogCore(const char* title, const char* msg) {
 	/* TODO implement */
 	Platform_LogConst(title);
 	Platform_LogConst(msg);
