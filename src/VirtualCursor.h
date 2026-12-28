@@ -103,7 +103,9 @@ static void Cursor_GetRawPos(int* x, int* y) {
 }
 
 
-CC_WEAKFUNC void Window_EnableRawMouse(void)  { DefaultEnableRawMouse(); }
-CC_WEAKFUNC void Window_UpdateRawMouse(void)  { CentreMousePosition(); }
-CC_WEAKFUNC void Window_DisableRawMouse(void) { DefaultDisableRawMouse(); }  
+void Window_EnableRawMouse(void)  { DefaultEnableRawMouse(); }
+#ifndef CC_MANUAL_UPDATE_RAW_MOUSE
+void Window_UpdateRawMouse(void)  { CentreMousePosition(); }
+#endif
+void Window_DisableRawMouse(void) { DefaultDisableRawMouse(); }  
 

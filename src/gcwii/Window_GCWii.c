@@ -23,6 +23,7 @@
 #include <ogc/usbmouse.h>
 #include <wiiuse/wpad.h>
 #include <wiikeyboard/keyboard.h>
+#define CC_MANUAL_UPDATE_RAW_MOUSE
 #include "../VirtualCursor.h"
 #endif
 
