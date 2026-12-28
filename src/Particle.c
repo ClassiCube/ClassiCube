@@ -184,12 +184,15 @@ static void Rain_RemoveAt(int i) {
 }
 
 static void Rain_Tick(float delta) {
-	int i;
-	for (i = 0; i < rain_count; i++) {
-		if (RainParticle_Tick(&rain_Particles[i], delta)) {
-			Rain_RemoveAt(i); i--;
-		}
+	int i, j;
+	for (i = 0, j = 0; i < rain_count; i++) 
+	{
+		if (RainParticle_Tick(&rain_Particles[i], delta)) continue;
+
+		if (i != j) rain_Particles[j] = rain_Particles[i];
+		j++;
 	}
+	rain_count = j;
 }
 
 void Particles_RainSnowEffect(float x, float y, float z) {
@@ -315,13 +318,15 @@ static void Terrain_RemoveAt(int i) {
 }
 
 static void Terrain_Tick(float delta) {
-	int i;
-	for (i = 0; i < terrain_count; i++) 
+	int i, j;
+	for (i = 0, j = 0; i < terrain_count; i++) 
 	{
-		if (TerrainParticle_Tick(&terrain_particles[i], delta)) {
-			Terrain_RemoveAt(i); i--;
-		}
+		if (TerrainParticle_Tick(&terrain_particles[i], delta)) continue;
+
+		if (i != j) terrain_particles[j] = terrain_particles[i];
+		j++;
 	}
+	terrain_count = j;
 }
 
 void Particles_BreakBlockEffect(IVec3 coords, BlockID old, BlockID now) {
@@ -496,12 +501,15 @@ static void Custom_RemoveAt(int i) {
 }
 
 static void Custom_Tick(float delta) {
-	int i;
-	for (i = 0; i < custom_count; i++) {
-		if (CustomParticle_Tick(&custom_particles[i], delta)) {
-			Custom_RemoveAt(i); i--;
-		}
+	int i, j;
+	for (i = 0, j = 0; i < custom_count; i++) 
+	{
+		if (CustomParticle_Tick(&custom_particles[i], delta)) continue;
+
+		if (i != j) custom_particles[j] = custom_particles[i];
+		j++;
 	}
+	custom_count = j;
 }
 
 void Particles_CustomEffect(int effectID, float x, float y, float z, float originX, float originY, float originZ) {
