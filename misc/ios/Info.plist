@@ -60,6 +60,8 @@
 	<true/>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>Saving screenshot</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Local network access is used to connect to LAN hosted servers.</string>
 	<key>UIFileSharingEnabled</key>
 	<true/>
 	<key>UILaunchStoryboardName</key>

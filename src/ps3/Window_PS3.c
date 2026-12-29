@@ -377,14 +377,12 @@ void Gamepads_Process(float delta) {
 /*########################################################################################################################*
 *------------------------------------------------------Framebuffer--------------------------------------------------------*
 *#########################################################################################################################*/
-static u32 fb_offset;
-
 extern void Gfx_WaitFlip(void);
-extern u32* Gfx_AllocImage(u32* offset, s32 w, s32 h);
-extern void Gfx_TransferImage(u32 offset, s32 w, s32 h);
+extern u32* Gfx_AllocImage(int w, int h);
+extern void Gfx_TransferImage(u32* pixels, int w, int h);
 
 void Window_AllocFramebuffer(struct Bitmap* bmp, int width, int height) {
-	u32* pixels = Gfx_AllocImage(&fb_offset, width, height);
+	u32* pixels = Gfx_AllocImage(width, height);
 	bmp->scan0  = pixels;
 	bmp->width  = width;
 	bmp->height = height;
@@ -396,7 +394,7 @@ void Window_DrawFramebuffer(Rect2D r, struct Bitmap* bmp) {
 	// TODO test
 	Gfx_WaitFlip();
 	// TODO: Only transfer dirty region instead of the entire bitmap
-	Gfx_TransferImage(fb_offset, bmp->width, bmp->height);
+	Gfx_TransferImage(bmp->scan0, bmp->width, bmp->height);
 	Gfx_PresentFrame();
 }
 

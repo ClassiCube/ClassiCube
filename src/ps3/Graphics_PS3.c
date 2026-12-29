@@ -312,13 +312,14 @@ static void Gfx_FreeState(void) {
 }
 
 
-u32* Gfx_AllocImage(u32* offset, s32 w, s32 h) {
-	u32* pixels = (u32*)rsxMemalign(64, w * h * 4);
-	gcmAddressToOffset(pixels, offset);
-	return pixels;
+u32* Gfx_AllocImage(int w, int h) {
+	return rsxMemalign(64, w * h * 4);
 }
 
-void Gfx_TransferImage(u32 offset, s32 w, s32 h) {
+void Gfx_TransferImage(u32* pixels, int w, int h) {
+	u32 offset;
+	gcmAddressToOffset(pixels, &offset);
+
 	rsxSetTransferImage(context, GCM_TRANSFER_LOCAL_TO_LOCAL,
 		color_offset[cur_fb], color_pitch, 0, 0,
 		offset,               w * 4,       0, 0, 

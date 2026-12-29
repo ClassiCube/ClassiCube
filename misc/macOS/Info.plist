@@ -16,11 +16,13 @@
 	<string>APPL</string>
 	<key>CFBundleDisplayName</key>
 	<string>ClassiCube</string>
-	<key>LSApplicationCategoryType</key>
-	<string>public.app-category.games</string>
 	<key>GCSupportsGameMode</key>
 	<true/>
+	<key>LSApplicationCategoryType</key>
+	<string>public.app-category.games</string>
 	<key>LSSupportsGameMode</key>
 	<true/>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Local network access is used to connect to LAN hosted servers.</string>
 </dict>
 </plist>
