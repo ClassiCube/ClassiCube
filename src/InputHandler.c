@@ -455,10 +455,16 @@ static void InputHandler_PickBlock(void) {
 
 #ifdef CC_BUILD_TOUCH
 static cc_bool AnyBlockTouches(void);
+static int  FirstBlockTouch(void);
+static void PickAtTouch(int i);
+static void UpdateTouchPick(void);
 #endif
 void InputHandler_Tick(float delta) {
 	cc_bool left, middle, right;
 	
+#ifdef CC_BUILD_TOUCH
+	UpdateTouchPick();
+#endif
 	input_deltaAcc += delta;
 	if (Gui.InputGrab) return;
 
@@ -478,6 +484,12 @@ void InputHandler_Tick(float delta) {
 		left   = (Input_HoldMode == INPUT_MODE_DELETE) && AnyBlockTouches();
 		right  = (Input_HoldMode == INPUT_MODE_PLACE)  && AnyBlockTouches();
 		middle = false;
+
+		/* Affect the block under the finger, not the block at screen centre */
+		if (left || right) {
+			int idx = FirstBlockTouch();
+			if (idx >= 0) PickAtTouch(idx);
+		}
 	}
 #endif
 
@@ -514,6 +526,35 @@ static cc_bool AnyBlockTouches(void) {
 	return false;
 }
 
+static int FirstBlockTouch(void) {
+	int i;
+	for (i = 0; i < Pointers_Count; i++) {
+		if (touches[i].type & TOUCH_TYPE_BLOCKS) return i;
+	}
+	return -1;
+}
+
+/* Makes block picking use the screen position of the given touch (like Minecraft PE) */
+static void PickAtTouch(int i) {
+	Camera_PickX = Pointers[i].x;
+	Camera_PickY = Pointers[i].y;
+	Camera_PickAtPointer = true;
+	Camera.Active->GetPickedBlock(&Game_SelectedPos);
+}
+
+/* Each frame, the highlighted block follows the finger that is touching the world */
+static void UpdateTouchPick(void) {
+	int i;
+	Camera_PickAtPointer = false;
+	if (!Input_TouchMode) return;
+
+	i = FirstBlockTouch();
+	if (i < 0) return;
+	Camera_PickX = Pointers[i].x;
+	Camera_PickY = Pointers[i].y;
+	Camera_PickAtPointer = true;
+}
+
 /* Quickly tapping should trigger a block place/delete */
 static void CheckBlockTap(int i) {
 	int btn, pressed;
@@ -529,11 +570,14 @@ static void CheckBlockTap(int i) {
 	pressed = input_buttonsDown[btn];
 	MouseStatePress(btn);
 
+	/* Place/delete at the exact spot that was tapped */
+	PickAtTouch(i);
 	if (btn == MOUSE_LEFT) { 
 		InputHandler_DeleteBlock();
 	} else { 
 		InputHandler_PlaceBlock();
 	}
+	Camera_PickAtPointer = false;
 	if (!pressed) MouseStateRelease(btn);
 }
 #endif

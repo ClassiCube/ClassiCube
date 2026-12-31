@@ -61,12 +61,57 @@ static void PerspectiveCamera_GetView(struct Matrix* mat) {
 	if (Game_ViewBobbing) Matrix_MulBy(mat, &Camera.TiltM);
 }
 
+cc_bool Camera_PickAtPointer;
+int Camera_PickX, Camera_PickY;
+
+/* Calculates direction of the ray going through the screen position (Camera_PickX, Camera_PickY) */
+static Vec3 PerspectiveCamera_GetPointerDir(float yaw, float pitch) {
+	const float eps = 0.01f;
+	float halfFov  = Camera.Fov * MATH_DEG2RAD * 0.5f;
+	float tanHalf  = Math_SinF(halfFov) / Math_CosF(halfFov);
+	float aspect   = (float)Game.Width / (float)Game.Height;
+	float ndcX     = (2.0f * Camera_PickX / Game.Width)  - 1.0f;
+	float ndcY     = 1.0f - (2.0f * Camera_PickY / Game.Height);
+	Vec3 f, r, u, d;
+	float sx, sy, len;
+
+	/* Increasing yaw turns camera right, increasing pitch turns camera down */
+	f = Vec3_GetDirVector(yaw, pitch);
+	r = Vec3_GetDirVector(yaw + eps, pitch);
+	u = Vec3_GetDirVector(yaw, pitch - eps);
+
+	r.x -= f.x; r.y -= f.y; r.z -= f.z;
+	len  = Math_SqrtF(r.x * r.x + r.y * r.y + r.z * r.z);
+	if (len > 0) { r.x /= len; r.y /= len; r.z /= len; }
+
+	u.x -= f.x; u.y -= f.y; u.z -= f.z;
+	len  = Math_SqrtF(u.x * u.x + u.y * u.y + u.z * u.z);
+	if (len > 0) { u.x /= len; u.y /= len; u.z /= len; }
+
+	sx = ndcX * aspect * tanHalf;
+	sy = ndcY * tanHalf;
+	d.x = f.x + r.x * sx + u.x * sy;
+	d.y = f.y + r.y * sx + u.y * sy;
+	d.z = f.z + r.z * sx + u.z * sy;
+
+	len = Math_SqrtF(d.x * d.x + d.y * d.y + d.z * d.z);
+	if (len > 0) { d.x /= len; d.y /= len; d.z /= len; }
+	return d;
+}
+
 static void PerspectiveCamera_GetPickedBlock(struct RayTracer* t) {
 	struct LocalPlayer* p = Entities.CurPlayer;
 	struct Entity* e      = &p->Base;
+	float yaw   = e->Yaw * MATH_DEG2RAD;
+	float pitch = e->Pitch * MATH_DEG2RAD + Camera.TiltPitch;
+	Vec3 dir, eyePos;
 
-	Vec3 dir    = Vec3_GetDirVector(e->Yaw * MATH_DEG2RAD, e->Pitch * MATH_DEG2RAD + Camera.TiltPitch);
-	Vec3 eyePos = Entity_GetEyePosition(e);
+	if (Camera_PickAtPointer && !Camera.Active->isThirdPerson) {
+		dir = PerspectiveCamera_GetPointerDir(yaw, pitch);
+	} else {
+		dir = Vec3_GetDirVector(yaw, pitch);
+	}
+	eyePos = Entity_GetEyePosition(e);
 	Picking_CalcPickedBlock(&eyePos, &dir, p->ReachDistance, t);
 }
 

@@ -74,6 +74,11 @@ struct Camera {
 	struct Camera* next;
 };
 
+/* Touch: when true, picking uses the screen position (Camera_PickX, Camera_PickY) */
+/*  instead of the screen centre, so taps/holds affect the block under the finger */
+extern cc_bool Camera_PickAtPointer;
+extern int Camera_PickX, Camera_PickY;
+
 /* Switches to next camera in the list of cameras. */
 void Camera_CycleActive(void);
 /* Registers a camera for use. */
