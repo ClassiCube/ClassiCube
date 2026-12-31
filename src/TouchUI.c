@@ -496,6 +496,13 @@ void TouchMoreScreen_Show(void) {
 *#########################################################################################################################*/
 #define TOUCH_EXTRA_BTNS 2
 #define TOUCH_MAX_BTNS (ONSCREEN_MAX_BTNS + TOUCH_EXTRA_BTNS + 1)
+
+/* MCPE-style D-pad: four arrow buttons in a cross shape */
+#define DPAD_UP    0
+#define DPAD_DOWN  1
+#define DPAD_LEFT  2
+#define DPAD_RIGHT 3
+#define DPAD_NUM_BTNS 4
 struct TouchButtonDesc {
 	const char* text;
 	cc_uint8 bind, x, y;
@@ -507,16 +514,22 @@ static struct TouchScreen {
 	Screen_Body
 	int numOnscreen, numBtns;
 	struct FontDesc font;
-	struct ThumbstickWidget thumbstick;
+	struct ButtonWidget dpad[DPAD_NUM_BTNS];
 	struct ButtonWidget onscreen[ONSCREEN_MAX_BTNS];
 	struct ButtonWidget btns[TOUCH_EXTRA_BTNS], more;
 } TouchScreen;
 
-static struct Widget* touch_widgets[ONSCREEN_MAX_BTNS + TOUCH_EXTRA_BTNS + 2] = {
+static struct Widget* touch_widgets[ONSCREEN_MAX_BTNS + TOUCH_EXTRA_BTNS + DPAD_NUM_BTNS + 1] = {
 	NULL,NULL,NULL,NULL, NULL,NULL,NULL,NULL, NULL,NULL,NULL,NULL, NULL,
-	NULL,NULL, (struct Widget*)&TouchScreen.thumbstick, (struct Widget*)&TouchScreen.more
+	NULL,NULL,
+	(struct Widget*)&TouchScreen.dpad[0], (struct Widget*)&TouchScreen.dpad[1],
+	(struct Widget*)&TouchScreen.dpad[2], (struct Widget*)&TouchScreen.dpad[3],
+	(struct Widget*)&TouchScreen.more
 };
-#define TOUCH_MAX_VERTICES (THUMBSTICKWIDGET_MAX + TOUCH_MAX_BTNS * BUTTONWIDGET_MAX)
+#define TOUCH_MAX_VERTICES ((DPAD_NUM_BTNS + TOUCH_MAX_BTNS) * BUTTONWIDGET_MAX)
+
+static void TouchScreen_DpadClick(void* s,     void* w) { /* movement is polled in TouchScreen_GetMovement */ }
+static const char* const dpadLabels[DPAD_NUM_BTNS] = { "\x18", "\x19", "\x1B", "\x1A" };
 
 static void TouchScreen_ChatClick(void* s,     void* w) { ChatScreen_OpenInput(&String_Empty); }
 static void TouchScreen_MoreClick(void* s,     void* w) { TouchMoreScreen_Show(); }
@@ -638,6 +651,10 @@ static void TouchScreen_ContextRecreated(void* screen) {
 		desc = (struct TouchButtonDesc*)s->btns[i].meta.ptr;
 		ButtonWidget_SetConst(&s->btns[i], desc->text, &s->font);
 	}
+	for (i = 0; i < DPAD_NUM_BTNS; i++) 
+	{
+		ButtonWidget_SetConst(&s->dpad[i], dpadLabels[i], &s->font);
+	}
 	ButtonWidget_SetConst(&s->more, "...", &s->font);
 }
 
@@ -673,7 +690,10 @@ static void TouchScreen_PointerUp(void* screen, int id, int x, int y) {
 	struct TouchButtonDesc* desc;
 	int i;
 	//Chat_Add1("POINTER UP: %i", &id);
-	s->thumbstick.active &= ~id;
+	for (i = 0; i < DPAD_NUM_BTNS; i++) 
+	{
+		s->dpad[i].active &= ~id;
+	}
 	s->more.active       &= ~id;
 
 	for (i = 0; i < s->numBtns; i++) 
@@ -710,6 +730,32 @@ static void TouchScreen_LayoutOnscreen(struct TouchScreen* s, cc_uint8 alignment
 	}
 }
 
+/* Lays out the D-pad as a cross, like Minecraft PE: */
+/*        [ ^ ]        */
+/*     [ < ]   [ > ]   */
+/*        [ v ]        */
+static void TouchScreen_LayoutDpad(struct TouchScreen* s, float scale, int height) {
+	int step = (int)(64 * scale);
+	int x0 = 20, y0 = 5;
+	int col[DPAD_NUM_BTNS], row[DPAD_NUM_BTNS];
+	int i;
+
+	col[DPAD_UP]   = 1; row[DPAD_UP]   = 2;
+	col[DPAD_DOWN] = 1; row[DPAD_DOWN] = 0;
+	col[DPAD_LEFT] = 0; row[DPAD_LEFT] = 1;
+	col[DPAD_RIGHT]= 2; row[DPAD_RIGHT]= 1;
+
+	for (i = 0; i < DPAD_NUM_BTNS; i++) 
+	{
+		Widget_SetLocation(&s->dpad[i], ANCHOR_MIN, ANCHOR_MAX, x0 + col[i] * step, y0 + row[i] * step);
+		s->dpad[i].yOffset += height;
+
+		s->dpad[i].minWidth  = Display_ScaleX(60 * scale);
+		s->dpad[i].minHeight = Display_ScaleY(60 * scale);
+		Widget_Layout(&s->dpad[i]);
+	}
+}
+
 static void TouchScreen_Layout(void* screen) {
 	struct TouchScreen* s = (struct TouchScreen*)screen;
 	struct TouchButtonDesc* desc;
@@ -735,19 +781,21 @@ static void TouchScreen_Layout(void* screen) {
 	TouchScreen_LayoutOnscreen(s, ANCHOR_MAX);
 	Widget_SetLocation(&s->more, ANCHOR_CENTRE, ANCHOR_MIN, 0, 10);
 
-	Widget_SetLocation(&s->thumbstick, ANCHOR_MIN, ANCHOR_MAX, 30, 5);
-	s->thumbstick.yOffset += height;
-	s->thumbstick.scale = scale;
-	Widget_Layout(&s->thumbstick);
+	TouchScreen_LayoutDpad(s, scale, height);
 }
 
 static void TouchScreen_GetMovement(struct LocalPlayer* p, float* xMoving, float* zMoving) {
-	ThumbstickWidget_GetMovement(&TouchScreen.thumbstick, xMoving, zMoving);
+	struct TouchScreen* s = &TouchScreen;
+	if (s->dpad[DPAD_UP].active)    *zMoving -= 0.98f;
+	if (s->dpad[DPAD_DOWN].active)  *zMoving += 0.98f;
+	if (s->dpad[DPAD_LEFT].active)  *xMoving -= 0.98f;
+	if (s->dpad[DPAD_RIGHT].active) *xMoving += 0.98f;
 }
 static struct LocalPlayerInput touchInput = { TouchScreen_GetMovement };
 
 static void TouchScreen_Init(void* screen) {
 	struct TouchScreen* s = (struct TouchScreen*)screen;
+	int i;
 
 	s->widgets     = touch_widgets;
 	s->numWidgets  = Array_Elems(touch_widgets);
@@ -758,7 +806,11 @@ static void TouchScreen_Init(void* screen) {
 	TouchScreen_InitButtons(s);
 	ButtonWidget_Init(&s->more, 40, TouchScreen_MoreClick);
 	s->more.color = TOUCHSCREEN_BTN_COLOR;
-	ThumbstickWidget_Init(&s->thumbstick);
+	for (i = 0; i < DPAD_NUM_BTNS; i++) 
+	{
+		ButtonWidget_Init(&s->dpad[i], 60, TouchScreen_DpadClick);
+		s->dpad[i].color = TOUCHSCREEN_BTN_COLOR;
+	}
 
 	LocalPlayerInput_Add(&touchInput);
 }
